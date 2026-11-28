@@ -3,11 +3,11 @@ name: tidy-the-instructions
 description: "Sweep every instruction an agent loads (CLAUDE.md, AGENTS.md, rules, hook text, skills) for cut limits, conflicts and duplicates, report each with evidence, and apply the fixes the user picks. Use only when the user runs /tidy-the-instructions."
 ---
 
-Instructions pile up: a rule added for an old model, a hook that injects text, a skill copied into a project. This sweep finds where they cut, hide, contradict or repeat each other, proves each finding, and fixes only what the user picks. The sweep is read-only until step 5.
+Find where the instructions an agent loads cut, hide, contradict or repeat each other, prove each finding, and fix only what the user picks. The sweep is read-only until step 5.
 
 ## 1. Take the measured rows
 
-Run `~/Agents-System/install.sh --check` and keep the rows under **Instruction limits**. Each `warn` row is a finding as it stands: a memory index the loader cuts, a CLAUDE.md near its line target, a skill description past a loader's cut, one skill name in two folders one agent loads, or the Codex skill list near its budget. Its row text is the evidence; do not measure those again by hand.
+Where `~/Agents-System/install.sh` exists, run it with `--check` and keep the rows under **Instruction limits**. Each `warn` row is a finding as it stands: a memory index the loader cuts, a CLAUDE.md near its line target, a skill description past a loader's cut, one skill name in two folders one agent loads, or the Codex skill list near its budget. Its row text is the evidence; do not measure those again by hand.
 
 If the installer is absent or the section is missing, say so in the report and go on with step 2.
 
@@ -59,4 +59,4 @@ For each picked fix:
 2. Edit the source of the file, never an installed copy. Where an installer copies the file, run its install afterwards.
 3. A file in another project: ask before the edit. A repo with more than one author in `git log --format='%an' | sort -u` is a team repo; propose a rename or a note to its owners, never a deletion of a shared skill.
 
-Run `~/Agents-System/install.sh --check` again and confirm each fixed `warn` row is gone. Mark each finding in the report as fixed, declined or open.
+If step 1 had the rows, run the check again and confirm each fixed `warn` row is gone. Mark each finding in the report as fixed, declined or open.
