@@ -19,7 +19,12 @@ You can also name it.
 
 ## User-invoked
 
-None.
+Run these by name. Their descriptions say to start them only when you do.
+
+- [`tidy-the-instructions`](tidy-the-instructions/SKILL.md): sweep every
+  instruction your agents load for limits a loader cuts, conflicts, repeats and
+  twin skills. It reports each finding with evidence and applies only the fixes
+  you pick, each one through `check-the-instruction`.
 
 ## Needs
 
@@ -27,6 +32,9 @@ None.
   [mstack](https://github.com/Dhodraj/mstack). When the change is a skill, it
   also uses the skill-writing playbook in `poteto-mode` from
   [pstack](https://github.com/Dhodraj/pstack).
+- `tidy-the-instructions` reads the measured rows from
+  `~/Agents-System/install.sh --check`. Without it, the skill runs only the
+  judgement checks.
 - `tear-it-apart` can use `interrogate` from pstack, for code where only
   findings proven by a run count. This is optional.
 

@@ -22,6 +22,7 @@
     "./review/tear-it-apart",
     "./review/check-the-instruction",
     "./review/to-adr",
+    "./review/tidy-the-instructions",
     "./ui/design-the-ui",
     "./ui/find-a-component",
     "./ui/match-the-prototype",
