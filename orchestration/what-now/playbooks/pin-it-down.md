@@ -1,4 +1,4 @@
-# New feature
+# Pin it down
 
 **Entry.** The behaviour is still undecided: what the user sees, what the rule is, or what counts as done.
 
@@ -11,9 +11,9 @@
 3. `design-the-ui` when the look is not approved, or `match-the-prototype` when an approved prototype draws the screen. Skip both if there is no UI.
 4. `find-a-component`. Skip if there is no UI.
 5. `to-spec`. Skip if the work fits one session.
-6. `to-tickets`. Skip if the work fits one session.
-7. `grill-the-implementation`. Skip if nothing about how it is built is still open.
-8. `implement` per ticket, or `implement-spec` for the whole spec. Both drive `tdd` and end with `code-review`.
+6. `grill-the-implementation`, before the tickets are cut. Skip if nothing about how it is built is still open.
+7. `to-tickets`. Skip if the work fits one session.
+8. `implement` per ticket, or `implement-spec` for the whole spec. Both drive `tdd` and end with `code-review`. Keep steps 1 to 7 in one context. Start each ticket in fresh context: a fresh sub-agent whose brief names the ticket and its principles, or the user clears between tickets. When the user names colony or Herdr, or asks for one batch run across several sessions, run the tickets with `colony:split-the-work` instead; a batch for another agent CLI is `pass-the-ticket`.
 9. `review-the-ui`. Skip if there is no UI.
 10. `commit`, then `pr`.
 
@@ -25,6 +25,6 @@
 
 ## Route back
 
-- The interview settles everything, and the change is small and fully known: route to `small-change`.
-- The behaviour exists and is broken, and the cause is unknown: route to `bug-fix`.
-- The plan rests on how an outside tool or vendor behaves, and nobody has checked: run `tool-setup` for that fact, then come back here.
+- The interview settles everything, and the change is small and fully known: route to `just-do-it`.
+- The behaviour exists and is broken, and the cause is unknown: route to `hunt-the-bug`.
+- The plan rests on how an outside tool or vendor behaves, and nobody has checked: run `poke-it-first` for that fact, then come back here.

@@ -1,18 +1,20 @@
-# New build
+# Find the shape
 
 **Entry.** The behaviour is decided, but the approach, structure or data shape is still open. A refactor, where the structure changes and the behaviour must not, takes the refactor steps below instead.
 
-`implement` ends with `code-review`, which reads the repo's tracker setup: see the tracker line in `new-feature.md`.
+`implement` ends with `code-review`, which reads the repo's tracker setup: see the tracker line in `pin-it-down.md`.
 
 ## Steps
 
 1. `how` over the subsystem the change touches.
-2. `architect`: sketch the types, signatures and module structure. Skip if the change stays inside one function.
+2. `architect`: sketch the types, signatures and module structure, with `principle-model-the-domain` and `principle-type-system-discipline`. Skip if the change stays inside one function.
 3. `grill-the-implementation`. Skip if no integration, storage, auth or failure question is open.
 4. `to-adr`. Skip unless the choice is structural.
-5. `implement` with `tdd`; it ends with `code-review`. Use `arena` instead when several shapes are valid; it runs workers in parallel, so offer it in one line and run it only if the user says yes.
-6. When the design is contested: `tear-it-apart` on the design or ADR, and `interrogate` on the diff. Offer `tear-it-apart` in one line and run it only if the user says yes. Skip both otherwise.
-7. `commit`, then `pr`.
+5. `tear-it-apart` on the design or ADR: offer it in one line and run it only if the user says yes. Skip unless the design is contested.
+6. `implement` with `tdd`; it ends with `code-review`. Use `arena` instead when several shapes are valid; it runs workers in parallel, so offer it in one line and run it only if the user says yes. When the build is hard only because of the current structure, run the refactor steps below first, then build on the new structure.
+7. `interrogate` on the diff. Skip unless the design is contested.
+8. `ego-browser`: check the change on the surface a user reaches, after a server restart. Skip if there is no UI.
+9. `commit`, then `pr`.
 
 ## Refactor steps
 
@@ -27,7 +29,7 @@ Follow `poteto-mode/playbooks/refactoring.md` in the installed skills folder (`~
 
 ## Route back
 
-- The behaviour turns out undecided: route to `new-feature`.
-- The approach rests on how an outside tool or vendor behaves, and nobody has checked: run `tool-setup` for that fact, then come back here.
-- The approach is obvious once read, and the change is small: route to `small-change`.
+- The behaviour turns out undecided: route to `pin-it-down`.
+- The approach rests on how an outside tool or vendor behaves, and nobody has checked: run `poke-it-first` for that fact, then come back here.
+- The approach is obvious once read, and the change is small: route to `just-do-it`.
 - A refactor uncovers a bug or a missing feature: finish the structural change against the pin, then route the bug or feature on its own.

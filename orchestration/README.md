@@ -26,10 +26,14 @@ You can also name it.
   Review and merge its work as for a Claude worker. One adapter per agent:
   Codex commits its work, and for Antigravity (`agy`) the Master commits.
 
-- [`pick-a-workflow`](pick-a-workflow/SKILL.md): before a change or a code
-  question starts, route it by what is still unknown to one of seven
-  playbooks (docs only, bug fix, new feature, new build, tool setup, small
-  change, question), each a chain of existing skills with an exit check.
+- [`what-now`](what-now/SKILL.md): before a change or a code question
+  starts, pick one of ten playbooks. It routes by what is still unknown, or by
+  work that changes the order of steps. The playbooks are put it out (an
+  outage), ship it (a release), fix the words (docs and messages), hunt the bug (a bug
+  whose cause is unknown), pin it down (a new feature), move house (a
+  migration), find the shape (a new build or refactor), poke it first (unchecked
+  tool behaviour), just do it (a small change) and just ask (a question). Each
+  one is a chain of existing skills with an exit check.
 
 ## User-invoked
 
