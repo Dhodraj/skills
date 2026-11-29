@@ -6,8 +6,8 @@
 
 ## Steps
 
-1. `how` over the data and every reader and writer of it.
-2. `architect`: plan the cutover as steps that each can be undone, such as expand, copy, switch, then contract. Write the undo for each step. `grill-the-implementation` when the order, the downtime or the failure handling is still open.
+1. `how` over the data. Then list every reader and writer with `trail callers` or `rg`, and check each at its file and line.
+2. Plan the cutover as steps that each can be undone, such as expand, copy, switch, then contract. Write the undo for each step. Use `architect` only when the target schema or module shape is still open. `grill-the-implementation` when the order, the downtime or the failure handling is still open.
 3. `to-adr`. Skip unless the choice is structural.
 4. Write the data checks before the migration: counts, checksums, sample comparisons and constraints that prove the move kept the data.
 5. `implement` with `tdd`, and with `principle-make-operations-idempotent`: each step can run twice, or resume after it stops halfway. It ends with `code-review`.

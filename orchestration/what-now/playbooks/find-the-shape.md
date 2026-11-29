@@ -18,7 +18,7 @@
 
 ## Refactor steps
 
-Follow `poteto-mode/playbooks/refactoring.md` in the installed skills folder (`~/.claude/skills` in Claude Code, `~/.agents/skills` in Codex), and start each principle skill it names. Three changes: pick a sub-agent's model with `who-builds`, commit with `commit`, and in place of its Opening a PR step run `pr` after the user confirms. Where it sends large or cross-cutting work to `figure-it-out`, offer that in one line and run it only if the user says yes.
+Follow `poteto-mode/playbooks/refactoring.md` in the installed skills folder (`~/.claude/skills` in Claude Code, `~/.agents/skills` in Codex), and start each principle skill it names. Four changes: pick a sub-agent's model with `who-builds`, commit with `commit`, in place of its Opening a PR step run `pr` after the user confirms, and do not put the `Read <path>/worker.md` line in a sub-agent's kickoff; write the brief with `who-builds`. Where it sends large or cross-cutting work to `figure-it-out`, offer that in one line and run it only if the user says yes.
 
 ## Exit check
 

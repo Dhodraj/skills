@@ -48,7 +48,7 @@ Start each named skill with the Skill tool; in Codex, open that skill's `SKILL.m
 
 Branch first when on the default branch, before any step that commits; `implement` commits to the current branch. Run a `commit` step only when the user asked for commits; otherwise leave the change uncommitted and say so.
 
-The user's rules win over any skill a playbook calls: confirm before any outbound send, ask every question with the interactive question tool, write commit messages with `commit`, and pick each sub-agent's model with `who-builds`. Run one implementer at a time, each in its own worktree, unless the tickets are independent and the user asks for speed. Read-only reviewers, such as the two that `code-review` starts, may run in parallel.
+The user's rules win over any skill a playbook calls: confirm before any outbound send, ask every question with the interactive question tool, write commit messages with `commit`, and pick each sub-agent's model with `who-builds`. Run one implementer at a time, each in its own worktree, unless the tickets are independent and the user asks for speed. Read-only reviewers, such as the two that `code-review` starts, may run in parallel. When a skill you start would start `arena`, `swarm` or `figure-it-out`, offer it in one line and run it only if the user says yes.
 
 When a playbook's "Route back" line fires, the work outgrows the scope in the first todo item, or the user changes the subject mid-playbook, stop, say what you learned, and route again from step 1.
 
