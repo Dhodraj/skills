@@ -19,6 +19,7 @@
     "./orchestration/who-builds",
     "./orchestration/keep-a-wiki",
     "./orchestration/pass-the-ticket",
+    "./orchestration/pick-a-workflow",
     "./review/tear-it-apart",
     "./review/check-the-instruction",
     "./review/to-adr",
