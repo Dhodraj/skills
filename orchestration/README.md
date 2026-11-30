@@ -37,7 +37,8 @@ You can also name it.
 
 ## User-invoked
 
-None.
+- [`dhodraj-mode`](dhodraj-mode/SKILL.md): the user's working style. Run it
+  as `/dhodraj-mode`; `what-now` also reads it before it routes.
 
 ## Needs
 
