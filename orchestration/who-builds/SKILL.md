@@ -39,7 +39,7 @@ Haiku never gives a verdict, never writes text a person reads, and never decides
 
 ## A sonnet or haiku brief
 
-- Names every input file and every output path.
+- Names every input file and every output path. A worktree worker writes only inside its worktree, so its report is its final message, and the Master saves that to the durable file.
 - Gives the acceptance check as a command and its expected result.
 - Lists the rules that bind: forbidden paths, test rules, commit format.
 - For haiku, lists the steps in order, one action per step.
