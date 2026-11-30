@@ -20,6 +20,7 @@
     "./orchestration/keep-a-wiki",
     "./orchestration/pass-the-ticket",
     "./orchestration/what-now",
+    "./orchestration/dhodraj-mode",
     "./review/tear-it-apart",
     "./review/check-the-instruction",
     "./review/to-adr",
