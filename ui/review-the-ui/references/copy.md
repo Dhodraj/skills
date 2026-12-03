@@ -20,6 +20,7 @@ Interface strings are checked here; long-form prose goes to the writing skill.
 | A caption that narrates what the element visibly does, a design note, or an instruction on how to read a chart (U4, U5, U13) | gates 51 |
 | Facts chained with `·` or `\|` ("12 items · Updated 2m ago · Synced"): keep the one the customer acts on (U6) | gates 32 |
 | A label that repeats the placeholder, the icon, the button or the heading (U7) | gates 47 |
+| The same fact, name, status or action shown twice on one screen: a breadcrumb level a pill, switcher, tab or heading already shows; a card label repeating the heading; a button doing what a visible tab does | gates 53 |
 | A staccato slogan ("Built different.") (U8) | gates 43 |
 
 ## Decoration

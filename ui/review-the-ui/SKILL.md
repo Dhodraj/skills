@@ -118,8 +118,8 @@ these seven. Each is a failure that renders wrong while the source reads fine.
 2. **Containment.** Does any text, number or label cross or touch the edge of
    its card, column or button? Right-aligned values and long identifiers fail
    first.
-3. **Duplication.** Is the same action offered twice? Does a control the
-   customer had before still exist?
+3. **Duplication.** Is the same action, fact or status shown twice (gates
+   53)? Does a control the customer had before still exist?
 4. **Reachability at 375.** Is every control on screen, each target at least
    24 × 24 (44 × 44 where a thumb is expected), with no horizontal scroll?
 5. **Contrast.** Can you read every label on its own background, including

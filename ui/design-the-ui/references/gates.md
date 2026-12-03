@@ -215,6 +215,15 @@ Each of these is what the training data holds, not what the product needs.
     month"). Gridlines and baselines are hairlines, with no frame, 3D,
     shadow or glow on the marks. Up to four series are labelled at the end of
     the line or beside the bar, not through a legend.
+53. **Said twice.** A screen shows each fact, name, status and action once.
+    A breadcrumb level that a pill, a switcher, a tab or the heading already
+    shows, a card label that repeats the heading, a button that does what a
+    visible tab does: delete the second. A highlighted pill or the selected
+    tab counts as showing it. A repeat stays only where the first is out of
+    view when the second is needed, such as a sticky action bar or a total at
+    the foot of a long form, or where a panel or dialog names its subject.
+    Text that only a screen reader hears is not a repeat. Gate 47 is this
+    rule inside one element.
 
 ## Finish: answer each, never blocked by it
 
