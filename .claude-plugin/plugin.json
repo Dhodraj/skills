@@ -28,6 +28,7 @@
     "./ui/design-the-ui",
     "./ui/find-a-component",
     "./ui/match-the-prototype",
-    "./ui/review-the-ui"
+    "./ui/review-the-ui",
+    "./teaching/explain-it-my-way"
   ]
 }

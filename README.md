@@ -32,6 +32,7 @@ also call it by name.
 | [ui](ui/README.md) | `design-the-ui`, `match-the-prototype`, `find-a-component`, `review-the-ui` | Building and reviewing a product interface. The before-and-after test is in this README |
 | [review](review/README.md) | `tear-it-apart`, `check-the-instruction`, `to-adr`, `tidy-the-instructions` | Checking work before it is handed over |
 | [orchestration](orchestration/README.md) | `remember-my-words`, `grill-the-implementation`, `who-builds`, `keep-a-wiki`, `pass-the-ticket`, `what-now`, `dhodraj-mode` | Keeping long or parallel agent work on track |
+| [teaching](teaching/README.md) | `explain-it-my-way` | Explaining how something works as a lesson page or video |
 
 `split-the-work` is now in the colony plugin,
 [Dhodraj/colony](https://github.com/Dhodraj/colony).
