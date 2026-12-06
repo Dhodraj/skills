@@ -1,0 +1,14 @@
+[
+  "Last week your Claude read 12.6 billion tokens.",
+  "One trick made it 15 times cheaper. Which?",
+  "It remembers your text?",
+  "No. It keeps the maths it already did on your words.",
+  "Same contract. You only changed one word at the top. Still cached?",
+  "Surely yes. The contract did not change.",
+  "No. Each word's maths depends on the words before it.",
+  "Change the top: everything after is new.",
+  "One line can kill your whole cache.",
+  "A timestamp at the top changes every request.",
+  "Move it to the end.",
+  "98.6 percent of your week came from that cache."
+]

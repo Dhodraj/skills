@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How prompt caching cuts LLM cost</title>
+<style>
+  @font-face { font-family: "Space Grotesk"; font-weight: 400; font-display: swap; src: url("../_assets/fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 600; font-display: swap; src: url("../_assets/fonts/space-grotesk-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("../_assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 600; font-display: swap; src: url("../_assets/fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
+  :root {
+    --primary: #EDEEF0; --on-primary: #0A0B0D;
+    --ground: #0A0B0D; --surface: #0F1114; --surface-raised: #111318; --surface-hover: #15181D;
+    --line: #1E2127; --line-strong: #2C3038; --idle: #3A3F49;
+    --text: #EDEEF0; --text-secondary: #A3A8B0; --text-tertiary: #868C96;
+    --accent: #5FB3AA;
+    --story-1: #5FB3AA; --story-2: #8AB4F8; --story-3: #C9A2F0; --story-4: #F2C46D; --story-5: #F09A8A; --story-6: #7BD88F;
+    --ok: #7BD88F; --bad: #FF8A80; --warn: #F2C46D; --info: #8AB4F8;
+    --ok-fill: #16301F; --bad-fill: #3A1B1A; --warn-fill: #332A16; --info-fill: #15213A; --ai-fill: #261C36;
+    --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-full: 9999px;
+    --ease: cubic-bezier(.2,.8,.2,1); --dur-state: 200ms; --dur-enter: 480ms;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 15px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 32px 96px; display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 48px; }
+  .side { position: sticky; top: 24px; align-self: start; font-size: 13px; }
+  .side .mapbtn { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 12px; font-weight: 600; }
+  .side .mapbtn:hover { background: var(--surface-hover); }
+  .prog { margin: 12px 0 16px; color: var(--text-tertiary); }
+  .bar { height: 2px; background: var(--line-strong); margin-top: 6px; }
+  .bar i { display: block; height: 2px; width: 0; background: var(--accent); transition: width var(--dur-state) var(--ease); }
+  .zone-h { font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; margin: 16px 0 6px; color: var(--zc); }
+  .side ul { list-style: none; margin: 0; padding: 0 0 0 0; border-left: 1px solid var(--line); }
+  .side li button { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 2px solid transparent; margin-left: -1px; padding: 5px 10px; color: var(--text-secondary); font-size: 13px; }
+  .side li button:hover { color: var(--text); }
+  .side li button[aria-current="true"] { border-left-color: var(--zc); color: var(--text); font-weight: 600; }
+  .side li button.done::after { content: " \2713"; color: var(--ok); }
+  .navtoggle { display: none; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 12px; }
+  h1 { font-size: 32px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 8px 0 16px; }
+  h2 { font-size: 32px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 8px 0 16px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 32px 0 8px; }
+  p, li { max-width: 75ch; color: var(--text-secondary); }
+  p { margin: 0 0 14px; }
+  .meta { font-size: 13px; color: var(--text-tertiary); }
+  .meta .z, .tile .z { font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--zc); }
+  .lesson { display: none; --zc: var(--accent); }
+  .lesson.on { display: block; animation: enter var(--dur-enter) var(--ease); }
+  @keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  #map { --zc: var(--accent); }
+  #map.off { display: none; }
+  .z1 { --zc: var(--story-2); } .z2 { --zc: var(--story-1); } .z3 { --zc: var(--story-4); } .z4 { --zc: var(--story-5); } .z5 { --zc: var(--story-3); }
+  .btn { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: 8px 16px; transition: background var(--dur-state); }
+  .btn:hover { background: var(--surface-hover); }
+  .btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+  .btn.primary:hover { background: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(6,1fr); grid-auto-rows: minmax(132px,auto); gap: 1px; background: var(--line-strong); border-radius: var(--r-md); overflow: hidden; margin: 24px 0 16px; }
+  .tile { background: var(--surface); padding: 16px; text-align: left; border: 0; border-radius: 0; display: flex; flex-direction: column; gap: 6px; transition: background var(--dur-state); }
+  .tile:hover { background: var(--surface-hover); }
+  .tile .z::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--zc); margin-right: 6px; }
+  .tile b { font-size: 16px; font-weight: 600; }
+  .tile .m { font-size: 13px; color: var(--text-tertiary); margin-top: auto; }
+  .tile .m.done { color: var(--ok); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--text-secondary); }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--zc); }
+  .bluf { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 12px; margin: 16px 0 24px; }
+  .bluf > div { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--zc); border-radius: var(--r-md); padding: 14px 16px; color: var(--text-secondary); }
+  .bluf b { display: block; color: var(--text); margin-bottom: 4px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 12px; margin: 16px 0 24px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; }
+  .stat b { display: block; font-size: 22px; font-weight: 600; color: var(--text); }
+  .stat span { font-size: 13px; color: var(--text-secondary); }
+  .note { font-size: 13px; color: var(--text-tertiary); }
+  code { font: 13px var(--font-mono); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 6px; color: var(--text); }
+  pre { background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: 14px 16px; overflow-x: auto; margin: 16px 0; }
+  pre code { border: 0; padding: 0; background: none; line-height: 1.7; }
+  .svg-scroll { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px; overflow-x: auto; margin: 16px 0; }
+  .svg-scroll svg { display: block; width: 100%; height: auto; min-width: 680px; }
+  svg text { font: 13px var(--font-sans); fill: #EDEEF0; }
+  svg text.b { font-weight: 600; }
+  svg text.s { fill: #A3A8B0; }
+  svg text.m { font-family: var(--font-mono); }
+  .q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; margin-bottom: 12px; max-width: 75ch; }
+  .q p { color: var(--text); margin: 0 0 10px; }
+  .q .ans { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+  .q .ans[hidden] { display: none; }
+  .tag { font: 12px var(--font-mono); border: 1px solid var(--text-tertiary); border-radius: var(--r-full); padding: 1px 8px; color: var(--text-secondary); }
+  .tag.t-inf { border-color: var(--warn); color: var(--warn); }
+  ul.plain { padding-left: 20px; }
+  ul.plain li { margin-bottom: 8px; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .pager small { display: block; font-size: 11px; font-weight: 400; opacity: .75; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; gap: 0; padding: 24px 16px 64px; }
+    .navtoggle { display: block; }
+    .side { position: static; display: none; margin-bottom: 16px; }
+    .side.open { display: block; }
+    h1, h2 { font-size: 26px; }
+  }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .grid .tile { grid-area: auto !important; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  @media print { .side, .navtoggle, #map, .pager { display: none; } .lesson { display: block; page-break-after: always; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" viewBox="0 0 960 10" role="img" aria-label="Shared arrow marker used by the diagrams" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A3A8B0"/></marker></defs></svg>
+<div class="wrap">
+<aside>
+<button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="side">Lessons</button>
+<nav class="side" id="side" aria-label="Lessons"></nav>
+</aside>
+<main>
+<section id="map">
+<div class="meta">Prompt caching, a short course. 10 lessons.</div>
+<h1>How prompt caching cuts LLM cost</h1>
+<p>Cached prompt reads cost a tenth or less: model skips work already done. Lessons run answer, mechanism, money, breaks.</p>
+<button class="btn primary" data-go="1">Start with the bottom line</button>
+<div class="grid" id="grid"></div>
+<div class="legend" id="legend"></div>
+</section>
+</section>
+<section class="lesson z1" id="l1" data-zone="1" data-short="Start here">
+<div class="meta"></div>
+<h2>Cached prompt costs a tenth or less to read: model skips re-reading it.</h2>
+<div class="bluf"><div><b>Bottom line</b>Prompt start processed once, stored, reused for 5 minutes. Reads cost 0.1x input price; first write costs 1.25x.</div></div>
+<div class="stats">
+<div class="stat"><b>1.25x</b><span>price of the first write</span></div>
+<div class="stat"><b>0.1x</b><span>price of a read (0.05x on Sonnet 5.5 and Opus 5.5)</span></div>
+<div class="stat"><b>5 min or 1 h</b><span>how long an entry lives</span></div>
+<div class="stat"><b>4</b><span>breakpoints per request, at most</span></div>
+</div>
+<p>Input price: what you pay per input token. Token: small piece of text, roughly a word or part of one.</p>
+<p>Breakpoint: marker in prompt meaning cache everything up to here. Next: what is stored, why only the start reuses, what it saves.</p>
+</section>
+
+<section class="lesson z2" id="l2" data-zone="2" data-short="What is cached">
+<div class="meta"></div>
+<h2>What is cached is the model's working memory, not your text.</h2>
+<p>Each prompt token gets a key and value vector per layer: K,V. Layer is one model stage; vector is a list of numbers.</p>
+<p>Answer generation needs all K,V. Cache stores these tensors, not your words; tensor is a block of numbers.</p>
+<div class="svg-scroll"><svg viewBox="0 0 960 330" role="img" aria-label="A grid. Prompt tokens run across the top and model layers run down the side. Each cell holds a K,V pair. A bracket around the whole block says this block is what the cache keeps.">
+<text x="20" y="46" class="s">Prompt tokens</text>
+<g fill="#111318" stroke="#2C3038"><rect x="180" y="24" width="100" height="40" rx="8"/><rect x="292" y="24" width="100" height="40" rx="8"/><rect x="404" y="24" width="100" height="40" rx="8"/><rect x="516" y="24" width="100" height="40" rx="8"/><rect x="628" y="24" width="100" height="40" rx="8"/></g>
+<g text-anchor="middle"><text x="230" y="49">token 1</text><text x="342" y="49">token 2</text><text x="454" y="49">token 3</text><text x="566" y="49">token 4</text><text x="678" y="49">token 5</text></g>
+<text x="20" y="116" class="s">Layer 1</text><text x="20" y="174" class="s">Layer 2</text><text x="20" y="232" class="s">Layer 3</text>
+<text x="20" y="284" class="s">and so on, layer after layer</text>
+<g fill="#15213A" stroke="#8AB4F8">
+<rect x="180" y="88" width="100" height="40" rx="8"/><rect x="292" y="88" width="100" height="40" rx="8"/><rect x="404" y="88" width="100" height="40" rx="8"/><rect x="516" y="88" width="100" height="40" rx="8"/><rect x="628" y="88" width="100" height="40" rx="8"/>
+<rect x="180" y="146" width="100" height="40" rx="8"/><rect x="292" y="146" width="100" height="40" rx="8"/><rect x="404" y="146" width="100" height="40" rx="8"/><rect x="516" y="146" width="100" height="40" rx="8"/><rect x="628" y="146" width="100" height="40" rx="8"/>
+<rect x="180" y="204" width="100" height="40" rx="8"/><rect x="292" y="204" width="100" height="40" rx="8"/><rect x="404" y="204" width="100" height="40" rx="8"/><rect x="516" y="204" width="100" height="40" rx="8"/><rect x="628" y="204" width="100" height="40" rx="8"/>
+</g>
+<g text-anchor="middle" class="m">
+<text x="230" y="113" class="m">K,V</text><text x="342" y="113" class="m">K,V</text><text x="454" y="113" class="m">K,V</text><text x="566" y="113" class="m">K,V</text><text x="678" y="113" class="m">K,V</text>
+<text x="230" y="171" class="m">K,V</text><text x="342" y="171" class="m">K,V</text><text x="454" y="171" class="m">K,V</text><text x="566" y="171" class="m">K,V</text><text x="678" y="171" class="m">K,V</text>
+<text x="230" y="229" class="m">K,V</text><text x="342" y="229" class="m">K,V</text><text x="454" y="229" class="m">K,V</text><text x="566" y="229" class="m">K,V</text><text x="678" y="229" class="m">K,V</text>
+</g>
+<rect x="170" y="78" width="568" height="176" rx="14" fill="none" stroke="#7BD88F" stroke-dasharray="6 4"/>
+<path d="M752 78 Q764 78 764 90 V154 Q764 166 776 166 Q764 166 764 178 V242 Q764 254 752 254" fill="none" stroke="#7BD88F" stroke-width="2"/>
+<text x="788" y="160" fill="#7BD88F" style="fill:#7BD88F" class="b">This block is what</text>
+<text x="788" y="180" style="fill:#7BD88F" class="b">the cache keeps</text>
+</svg></div>
+<p class="note">Each cell: K,V pair of one token at one layer.</p>
+<h3>Why this saves money</h3>
+<p>Computing K,V for 50,000 tokens is the costly part. Reading back from memory is cheap.</p>
+</section>
+
+<section class="lesson z2" id="l3" data-zone="2" data-short="Why only the start">
+<div class="meta"></div>
+<h2>Why can only the start of a prompt be reused?</h2>
+<p>Token K,V depends on every token before it. Same word, different position: different K,V.</p>
+<p>Change one early word: every later token gets new K,V. Stored block stops matching at first change.</p>
+<div class="svg-scroll"><svg viewBox="0 0 960 270" role="img" aria-label="Two requests drawn as rows of blocks. Request A is tools, system, document, question A. Request B is tools, system, document, question B. The first three blocks match and are reused. The question blocks differ, and a dashed line marks where the cache stops.">
+<text x="20" y="73" class="b">Request A</text><text x="20" y="163" class="b">Request B</text>
+<g fill="#16301F" stroke="#7BD88F"><rect x="110" y="40" width="130" height="56" rx="8"/><rect x="248" y="40" width="150" height="56" rx="8"/><rect x="406" y="40" width="250" height="56" rx="8"/><rect x="110" y="130" width="130" height="56" rx="8"/><rect x="248" y="130" width="150" height="56" rx="8"/><rect x="406" y="130" width="250" height="56" rx="8"/></g>
+<g fill="#332A16" stroke="#F2C46D"><rect x="664" y="40" width="200" height="56" rx="8"/><rect x="664" y="130" width="200" height="56" rx="8"/></g>
+<g text-anchor="middle"><text x="175" y="73">tools</text><text x="323" y="73">system</text><text x="531" y="73">document</text><text x="764" y="73">question A</text><text x="175" y="163">tools</text><text x="323" y="163">system</text><text x="531" y="163">document</text><text x="764" y="163">question B</text></g>
+<line x1="660" y1="26" x2="660" y2="204" stroke="#EDEEF0" stroke-dasharray="5 4"/>
+<text x="110" y="222" style="fill:#7BD88F">Same start: reused from the cache</text>
+<text x="670" y="222" style="fill:#F2C46D">Differs: computed again</text>
+<text x="660" y="250" text-anchor="middle" class="b">Cache stops here</text>
+</svg></div>
+<h3>What to do with this</h3>
+<p>Put stable parts first: tools, system prompt, long documents. Put changing parts last.</p>
+</section>
+
+<section class="lesson z2" id="l4" data-zone="2" data-short="How a match is found">
+<div class="meta"></div>
+<h2>How does the cache find a match?</h2>
+<p><code>cache_control</code> breakpoint writes one entry: hash of the whole prefix up to that block. Hash: short fingerprint of text; same text always gives same hash.</p>
+<p>Hash is cumulative: any change before the breakpoint gives a new hash. Matching is exact.</p>
+<div class="svg-scroll"><svg viewBox="0 0 960 300" role="img" aria-label="Decision flow. A request arrives, the prefix is hashed at each breakpoint, the hash is looked up. If an entry is found it is a hit, read at 0.1x. If not it is a miss, computed and written at 1.25x. A second strip shows the prefix order: tools, then system, then messages.">
+<g fill="#111318" stroke="#2C3038"><rect x="20" y="40" width="150" height="60" rx="8"/><rect x="230" y="40" width="210" height="60" rx="8"/><rect x="500" y="40" width="200" height="60" rx="8"/></g>
+<g text-anchor="middle"><text x="95" y="75">Request arrives</text><text x="335" y="64">Hash the prefix at</text><text x="335" y="82">each breakpoint</text><text x="600" y="64">Look up the hash:</text><text x="600" y="82">is an entry stored?</text></g>
+<line x1="172" y1="70" x2="228" y2="70" stroke="#A3A8B0" marker-end="url(#ar)"/><line x1="442" y1="70" x2="498" y2="70" stroke="#A3A8B0" marker-end="url(#ar)"/>
+<rect x="420" y="190" width="250" height="60" rx="8" fill="#16301F" stroke="#7BD88F"/><rect x="700" y="190" width="240" height="60" rx="8" fill="#332A16" stroke="#F2C46D"/>
+<g text-anchor="middle"><text x="545" y="214" class="b">Hit</text><text x="545" y="234">Read stored work, 0.1x</text><text x="820" y="214" class="b">Miss</text><text x="820" y="234">Compute and write, 1.25x</text></g>
+<line x1="580" y1="102" x2="545" y2="188" stroke="#A3A8B0" marker-end="url(#ar)"/><line x1="620" y1="102" x2="820" y2="188" stroke="#A3A8B0" marker-end="url(#ar)"/>
+<text x="540" y="150" text-anchor="end" class="s">yes</text><text x="740" y="150" class="s">no</text>
+<text x="20" y="176" class="s">Prefix order that the hash covers</text>
+<g fill="#15213A" stroke="#8AB4F8"><rect x="20" y="198" width="100" height="44" rx="8"/><rect x="150" y="198" width="100" height="44" rx="8"/><rect x="280" y="198" width="100" height="44" rx="8"/></g>
+<g text-anchor="middle"><text x="70" y="225">tools</text><text x="200" y="225">system</text><text x="330" y="225">messages</text></g>
+<line x1="122" y1="220" x2="148" y2="220" stroke="#A3A8B0" marker-end="url(#ar)"/><line x1="252" y1="220" x2="278" y2="220" stroke="#A3A8B0" marker-end="url(#ar)"/>
+</svg></div>
+<h3>Limits</h3>
+<p>Up to 4 breakpoints, 20-block lookback. Minimum length per model: 512 to 4,096 tokens, else nothing cached and no error.</p>
+<p class="note">Open-source example: vLLM hashes fixed 16-token blocks, each hash including its parent's. It evicts least recently used blocks; Anthropic and OpenAI do not publish theirs.</p>
+</section>
+
+<section class="lesson z3" id="l5" data-zone="3" data-short="Lifetime">
+<div class="meta"></div>
+<h2>How long does an entry last?</h2>
+<p>Default lifetime, TTL (time to live): 5 minutes. Set <code>ttl: "1h"</code> for 1 hour; that write costs 2x.</p>
+<p>Each read resets the clock, free. Entry that keeps getting read stays alive.</p>
+<div class="svg-scroll"><svg viewBox="0 0 960 240" role="img" aria-label="Timeline. Requests at 0, 2, 4 and 6 minutes: the first writes, the next three read from the cache. The entry stays alive until 11 minutes because each read restarts the 5 minutes. After a 7-minute gap the request at 13 minutes writes again.">
+<rect x="60" y="30" width="616" height="32" rx="8" fill="#16301F" stroke="#7BD88F"/>
+<text x="72" y="51">Entry alive. Each read restarts the 5 minutes.</text>
+<text x="676" y="82" text-anchor="end" class="s">expires at 11 min</text>
+<line x1="410" y1="124" x2="774" y2="124" stroke="#868C96" stroke-dasharray="5 4"/>
+<text x="592" y="116" text-anchor="middle" class="s">7-minute gap</text>
+<circle cx="60" cy="124" r="10" fill="#332A16" stroke="#F2C46D"/><circle cx="172" cy="124" r="10" fill="#16301F" stroke="#7BD88F"/><circle cx="284" cy="124" r="10" fill="#16301F" stroke="#7BD88F"/><circle cx="396" cy="124" r="10" fill="#16301F" stroke="#7BD88F"/><circle cx="788" cy="124" r="10" fill="#332A16" stroke="#F2C46D"/>
+<g text-anchor="middle"><text x="60" y="154" style="fill:#F2C46D">write</text><text x="172" y="154" style="fill:#7BD88F">read</text><text x="284" y="154" style="fill:#7BD88F">read</text><text x="396" y="154" style="fill:#7BD88F">read</text><text x="788" y="154" style="fill:#F2C46D">write again</text></g>
+<line x1="60" y1="184" x2="900" y2="184" stroke="#2C3038"/>
+<g stroke="#2C3038"><line x1="60" y1="184" x2="60" y2="190"/><line x1="172" y1="184" x2="172" y2="190"/><line x1="284" y1="184" x2="284" y2="190"/><line x1="396" y1="184" x2="396" y2="190"/><line x1="508" y1="184" x2="508" y2="190"/><line x1="620" y1="184" x2="620" y2="190"/><line x1="732" y1="184" x2="732" y2="190"/><line x1="844" y1="184" x2="844" y2="190"/></g>
+<g text-anchor="middle" class="s"><text x="60" y="210" class="s">0</text><text x="172" y="210" class="s">2</text><text x="284" y="210" class="s">4</text><text x="396" y="210" class="s">6</text><text x="508" y="210" class="s">8</text><text x="620" y="210" class="s">10</text><text x="732" y="210" class="s">12</text><text x="844" y="210" class="s">14</text><text x="900" y="210" class="s">min</text></g>
+</svg></div>
+</section>
+
+<section class="lesson z3" id="l6" data-zone="3" data-short="The money">
+<div class="meta"></div>
+<h2>What does it save? A worked example.</h2>
+<div class="stats">
+<div class="stat"><b>50,000</b><span>tokens in the system prompt</span></div>
+<div class="stat"><b>20</b><span>requests within 5 minutes</span></div>
+<div class="stat"><b>$2</b><span>base price per million input tokens, Sonnet 5.5</span></div>
+<div class="stat"><b>$2.50 / $0.10</b><span>write and read price per million</span></div>
+</div>
+<p>No cache: 20 requests x 50,000 tokens = 1,000,000 tokens. At $2 per million: $2.00.</p>
+<p>With cache: one write costs $0.125. 19 reads x 50,000 tokens at $0.10 per million cost $0.095.</p>
+<p>Total $0.22. Saving 89%.</p>
+<div class="svg-scroll"><svg viewBox="0 0 960 210" role="img" aria-label="Two horizontal bars. Without the cache the bar is $2.00. With the cache the bar is $0.22, made of one write at $0.125 and 19 reads at $0.095. The saving is 89%.">
+<text x="20" y="77" class="b">No cache</text><text x="20" y="147" class="b">With cache</text>
+<rect x="180" y="50" width="700" height="44" rx="8" fill="#15213A" stroke="#8AB4F8"/>
+<text x="530" y="77" text-anchor="middle">$2.00: 20 requests at full price</text>
+<rect x="180" y="120" width="44" height="44" rx="8" fill="#332A16" stroke="#F2C46D"/><rect x="226" y="120" width="33" height="44" rx="8" fill="#16301F" stroke="#7BD88F"/>
+<text x="274" y="147" class="b">$0.22 total, 89% less</text>
+<rect x="180" y="184" width="10" height="10" fill="#F2C46D"/><text x="198" y="194">1 write: $0.125</text>
+<rect x="360" y="184" width="10" height="10" fill="#7BD88F"/><text x="378" y="194">19 reads: $0.095</text>
+</svg></div>
+<h3>Break-even</h3>
+<p>5-minute write pays back after one read.</p>
+</section>
+
+<section class="lesson z4" id="l7" data-zone="4" data-short="Where it breaks">
+<div class="meta"></div>
+<h2>Where does caching break?</h2>
+<p>Every break comes from one rule: prefix must match exactly and entry must be alive. Four common cases:</p>
+<div class="svg-scroll"><svg viewBox="0 0 960 250" role="img" aria-label="Four cards. Each gives a cause and a one-line fix. A timestamp early in the system prompt: put changing text last. An edited tool definition: change tools rarely. A gap longer than the TTL: send within 5 minutes or use the 1-hour TTL. Two first requests at once: send one first, then the rest.">
+<g fill="#3A1B1A" stroke="#FF8A80"><rect x="20" y="10" width="210" height="230" rx="8"/><rect x="250" y="10" width="210" height="230" rx="8"/><rect x="480" y="10" width="210" height="230" rx="8"/><rect x="710" y="10" width="210" height="230" rx="8"/></g>
+<g class="b"><text x="34" y="38" class="b">Timestamp early on</text><text x="264" y="38" class="b">Tool definition edited</text><text x="494" y="38" class="b">Gap longer than the TTL</text><text x="724" y="38" class="b">Two first requests</text></g>
+<text x="34" y="66">A timestamp or request id</text><text x="34" y="85">early in the system prompt</text><text x="34" y="104">gives every request a new</text><text x="34" y="123">prefix: no hits.</text>
+<text x="264" y="66">Tools come first, so</text><text x="264" y="85">everything after the edit</text><text x="264" y="104">misses.</text>
+<text x="494" y="66">The entry expired, so the</text><text x="494" y="85">next request pays the</text><text x="494" y="104">write again.</text>
+<text x="724" y="66">The entry is usable only</text><text x="724" y="85">after the first response</text><text x="724" y="104">starts, so both may pay</text><text x="724" y="123">to write (inferred).</text>
+<g style="fill:#7BD88F"><text x="34" y="196" style="fill:#7BD88F">Fix: put changing text</text><text x="34" y="215" style="fill:#7BD88F">last.</text>
+<text x="264" y="196" style="fill:#7BD88F">Fix: change tools rarely.</text>
+<text x="494" y="196" style="fill:#7BD88F">Fix: send within 5 min,</text><text x="494" y="215" style="fill:#7BD88F">or use the 1-hour TTL.</text>
+<text x="724" y="196" style="fill:#7BD88F">Fix: send one first,</text><text x="724" y="215" style="fill:#7BD88F">then the rest.</text></g>
+</svg></div>
+<p class="note">Anthropic names timestamp as a common mistake. Two-first-requests case: inferred, not checked.</p>
+</section>
+
+<section class="lesson z4" id="l8" data-zone="4" data-short="In the response">
+<div class="meta"></div>
+<h2>How do you see a hit in the response?</h2>
+<p>Usage block has three fields: <code>cache_creation_input_tokens</code>, <code>cache_read_input_tokens</code>, <code>input_tokens</code>. They add up to total input.</p>
+<p>On a hit, <code>cache_read_input_tokens</code> holds the reused prompt part; <code>cache_creation_input_tokens</code> is 0.</p>
+<pre><code>"usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 50000,
+  "input_tokens": 40
+}</code></pre>
+<p class="note">Example values, for illustration. 50,000 matches the worked example; 40 stands for a short question.</p>
+</section>
+
+<section class="lesson z5" id="l9" data-zone="5" data-short="Check yourself">
+<div class="meta"></div>
+<h2>Check yourself</h2>
+<p>Answer first, then open the answer.</p>
+<div class="q"><p>1. Why can a cached block not be reused if one word changes before it?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>Token K,V depends on every earlier token: a change alters all later K,V. Entry is a hash of the whole prefix; matching is exact.</p></div>
+<div class="q"><p>2. You add today's date to the top of the system prompt. What happens to cost?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>Prefix changes when date changes: old entry no longer matches. Miss pays write price 1.25x, not read price; value changing every request gives no hits.</p></div>
+<div class="q"><p>3. 20 requests, 50,000 tokens, Sonnet 5.5: what do they cost with and without the cache?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>Without: 1,000,000 tokens at $2 per million = $2.00. With: one write $0.125 plus 19 reads $0.095 = $0.22, 89% less.</p></div>
+<div class="q"><p>4. Which three usage fields show whether a request hit the cache?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden><code>cache_creation_input_tokens</code>, <code>cache_read_input_tokens</code> and <code>input_tokens</code>. They add up to total input.</p></div>
+<div class="q"><p>5. When does the 1-hour TTL pay off over the 5-minute one?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden><span class="tag t-inf">inferred</span> When gaps run longer than 5 minutes: entry expires, next request pays 1.25x write again. 1-hour write costs 2x.</p></div>
+</section>
+
+<section class="lesson z5" id="l10" data-zone="5" data-short="Not checked">
+<div class="meta"></div>
+<h2>What was not checked</h2>
+<ul class="plain">
+<li>Anthropic and OpenAI internal block size and eviction policy: not published.</li>
+<li>Reordering tools breaks cache: follows from exact matching, so inferred.</li>
+<li>Two concurrent first requests both pay a write: inferred.</li>
+<li>OpenAI per-model cached prices.</li>
+</ul>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  var lessons = [].slice.call(document.querySelectorAll('section.lesson'));
+  var zones = {1: 'Start here', 2: 'Under the hood', 3: 'Money', 4: 'Breaks', 5: 'Check'};
+  var areas = ['l1 l1 l2 l2 l3 l3', 'l4 l4 l5 l6 l6 l7', 'l8 l8 l9 l9 l10 l10'];
+  var KEY = 'prompt-caching-course-done';
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var map = document.getElementById('map'), side = document.getElementById('side'), grid = document.getElementById('grid');
+  var cur = 0;
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function words(el) { return (el.textContent || '').trim().split(/\s+/).length; }
+  var mins = lessons.map(function (l) { return Math.max(1, Math.round(words(l) / 200)); });
+  var titles = lessons.map(function (l) { return l.querySelector('h2').textContent; });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
+  lessons.forEach(function (l, i) {
+    var n = i + 1, z = l.dataset.zone;
+    l.querySelector('.meta').innerHTML = '<span class="z">' + zones[z] + '</span> &middot; ' + two(n) + ' &middot; ' + mins[i] + ' min';
+    var pg = document.createElement('div'); pg.className = 'pager';
+    pg.innerHTML = (i > 0 ? '<button class="btn" data-go="' + (n - 1) + '"><small>Back</small>' + lessons[i - 1].dataset.short + '</button>' : '<button class="btn" data-go="0"><small>Back</small>Course map</button>') +
+      '<button class="btn primary" data-done="' + n + '" data-go="' + (n < lessons.length ? n + 1 : 0) + '"><small>Mark done and go to</small>' + (n < lessons.length ? lessons[i + 1].dataset.short : 'the course map') + '</button>';
+    l.appendChild(pg);
+    var t = document.createElement('button');
+    t.className = 'tile z' + z; t.dataset.go = n; t.style.gridArea = 'l' + n;
+    t.innerHTML = '<span class="z">' + zones[z] + '</span><b>' + l.dataset.short + '</b><span class="m" data-m="' + n + '"></span>';
+    grid.appendChild(t);
+  });
+  grid.style.gridTemplateAreas = areas.map(function (a) { return '"' + a + '"'; }).join(' ');
+
+  var html = '<button class="mapbtn" data-go="0">Course map</button><div class="prog"><span id="cnt"></span><div class="bar"><i id="pb"></i></div></div>';
+  [1, 2, 3, 4, 5].forEach(function (z) {
+    html += '<div class="zone-h z' + z + '">' + zones[z] + '</div><ul class="z' + z + '">';
+    lessons.forEach(function (l, i) { if (+l.dataset.zone === z) html += '<li><button data-go="' + (i + 1) + '" data-n="' + (i + 1) + '">' + two(i + 1) + ' ' + l.dataset.short + '</button></li>'; });
+    html += '</ul>';
+  });
+  side.innerHTML = html;
+  document.getElementById('legend').innerHTML = [1, 2, 3, 4, 5].map(function (z) { return '<span class="z' + z + '"><i></i>' + zones[z] + '</span>'; }).join('');
+
+  function refresh() {
+    var c = Object.keys(done).length;
+    document.getElementById('cnt').textContent = c + ' of ' + lessons.length + ' done';
+    document.getElementById('pb').style.width = (100 * c / lessons.length) + '%';
+    [].forEach.call(document.querySelectorAll('[data-m]'), function (m) {
+      var n = +m.dataset.m; m.className = 'm' + (done[n] ? ' done' : '');
+      m.textContent = two(n) + ' · ' + mins[n - 1] + ' min' + (done[n] ? ' · done' : '');
+    });
+    [].forEach.call(side.querySelectorAll('button[data-n]'), function (b) {
+      b.classList.toggle('done', !!done[b.dataset.n]);
+      b.setAttribute('aria-current', String(+b.dataset.n === cur));
+    });
+  }
+  function show(n) {
+    n = Math.max(0, Math.min(lessons.length, n)); cur = n;
+    map.classList.toggle('off', n !== 0);
+    lessons.forEach(function (l, i) { l.classList.toggle('on', i + 1 === n); });
+    if (location.hash !== '#' + (n ? 'l' + n : 'map')) history.replaceState(null, '', '#' + (n ? 'l' + n : 'map'));
+    refresh(); window.scrollTo(0, 0);
+    side.classList.remove('open'); document.getElementById('navtoggle').setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.done) { done[b.dataset.done] = 1; save(); }
+    if (b.dataset.go !== undefined) show(+b.dataset.go);
+    else if (b.id === 'navtoggle') { var o = side.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); }
+    else if (b.closest('.q')) { var a = b.parentNode.querySelector('.ans'); a.hidden = !a.hidden; b.setAttribute('aria-expanded', String(!a.hidden)); b.textContent = a.hidden ? 'Show answer' : 'Hide answer'; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+  window.addEventListener('hashchange', function () { var m = /^#l(\d+)$/.exec(location.hash); show(m ? +m[1] : 0); });
+  var m0 = /^#l(\d+)$/.exec(location.hash); show(m0 ? +m0[1] : 0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* Extracted from https://timechat-test-plan-a31e1e88cc.surge.sh (inline <style>, :root block, 53 properties). Values copied unchanged. */
+:root {
+  --primary: #EDEEF0;
+  --on-primary: #0A0B0D;
+  --ground: #0A0B0D;
+  --surface: #0F1114;
+  --surface-raised: #111318;
+  --surface-hover: #15181D;
+  --line: #1E2127;
+  --line-strong: #2C3038;
+  --idle: #3A3F49;
+  --text: #EDEEF0;
+  --text-secondary: #A3A8B0;
+  --text-tertiary: #868C96;
+  --accent: #5FB3AA;
+  --story-1: #5FB3AA;
+  --story-2: #8AB4F8;
+  --story-3: #C9A2F0;
+  --story-4: #F2C46D;
+  --story-5: #F09A8A;
+  --story-6: #7BD88F;
+  --ok: #7BD88F;
+  --bad: #FF8A80;
+  --warn: #F2C46D;
+  --info: #8AB4F8;
+  --ok-fill: #16301F;
+  --bad-fill: #3A1B1A;
+  --warn-fill: #332A16;
+  --info-fill: #15213A;
+  --ai-fill: #261C36;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-full: 9999px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --dur-state: 200ms;
+  --dur-enter: 480ms;
+  --det: var(--info);
+  --det-bg: var(--info-fill);
+  --ai: var(--story-3);
+  --ai-bg: var(--ai-fill);
+  --ok-bg: var(--ok-fill);
+  --bad-bg: var(--bad-fill);
+  --warn-bg: var(--warn-fill);
+  --ink: var(--text);
+  --muted: var(--text-secondary);
+  --bg: var(--ground);
+  --card: var(--surface);
+  --z-start: var(--story-2);
+  --z-evidence: var(--story-1);
+  --z-answers: var(--story-3);
+  --z-choose: var(--story-4);
+  --z-reference: var(--text-tertiary);
+
+  /* Measured from rules elsewhere in the same stylesheet; not :root properties on the site. */
+  --wrap-max: 1280px;
+  --side-w: 220px;
+  --wrap-gap: 48px;
+  --prose-max: 75ch;
+  --body-size: 15px;
+  --body-leading: 1.6;
+  --h1-size: 32px;
+  --h3-size: 16px;
+  --small-size: 13px;
+  --mono-label-size: 11px;
+}
