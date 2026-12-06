@@ -1,3 +1,5 @@
+// Revideo sends usage events to PostHog unless this is set; it reads it at send time.
+process.env.DISABLE_TELEMETRY = 'true';
 import {homedir} from 'os';
 import {renderVideo} from '@revideo/renderer';
 
