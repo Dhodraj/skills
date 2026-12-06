@@ -16,7 +16,7 @@ Stakes, the big question and the head fake are the three moves that run this loo
 ## Write the explanation first
 
 1. **Concept inventory.** List every mechanism claim the lesson page's under-the-hood lessons teach, one row each, with its fact number. This list is what the video must teach.
-2. **Explanation script.** Write the whole explanation in caveman style, complete and in order, before any story beat.
+2. **Explanation script.** Write the whole explanation in whole plain sentences, complete and in order, before any story beat.
 3. **Story pass.** Split the explanation into chapters of 60 to 90 seconds, each with its own question and a loop every 6 to 10 seconds inside it, and wrap the stake, big question and head fake around the whole. This pass adds beats; it never removes an explanation step.
 4. **Coverage matrix.** Map each inventory row to the captions that teach it. The script is done when every row has a caption.
 5. **Sync.** While a caption is spoken, the frame shows the same step: the diagram moves with the words.
@@ -32,7 +32,7 @@ The structure is the user's: **stakes**, then the **big question**, then the **h
 | 0-5 | 1: stake | The viewer's own number, true and specific, moving on screen. |
 | 5-10 | 1: big question | The question the whole video answers, with the size of the prize. |
 | 10-20 | name and ground | Name and ground (see Loop craft). |
-| 20-30 | 2: guess and reveal | The naive model shown as if right, then broken. The head fake begins: the reveal leads into the mechanism. |
+| 20-30 | 2: guess and reveal | The naive model shown as if right, then broken; with no real naive model, an open question instead. The head fake begins: the reveal leads into the mechanism. |
 | 30-42 | 3: question and reveal | A question the reveal raised, answered by the mechanism on the worked example in motion. |
 | 42-52 | 4: cliffhanger and reveal | A danger named, then shown, with its fix. |
 | 52-58 | payoff | The opening number again, now explained. |
@@ -41,17 +41,17 @@ The **head fake** is Randy Pausch's idea. The viewer thinks they are learning on
 
 ## Loop craft
 
-A loop is one question, the viewer's guess, and a reveal that breaks the guess. One loop runs the dopamine cycle once; a video runs it four or five times.
+A loop is one question, the viewer's guess, and a reveal that breaks the guess or answers the open question. One loop runs the dopamine cycle once; a video runs it four or five times.
 
 - **Stake from the viewer's own world.** Measure it where you can: their usage, their bill, their error count. A number about someone else is not a stake.
-- **Name it, then ground it, right after the big question.** Say the mechanism's real name and where it lives in the viewer's own tool ("Prompt caching. It's built into Claude."). Then show where its input comes from in their own workflow ("Every turn, Claude re-sends the whole chat: what you typed, and what it wrote back.") and what exactly is kept ("the maths it did on every word: a key and a value"). The mystery lasts one loop; the depth comes after.
-- **A real question, as a situation.** Put the viewer in a concrete case they can picture and bet on, with a yes/no or pick-one answer ("Same contract, one word changed at the top. Still cached?"). The question never gives away its answer ("why can't it..." already says it can't) and never uses a term the video has not shown yet. A rhetorical question opens no gap.
+- **Name it, then ground it, right after the big question.** Say the mechanism's real name and where it lives in the viewer's own tool ("Prompt caching is built into Claude."). Then show where its input comes from in their own workflow ("Every turn, Claude re-sends the whole chat: what you typed, and what it wrote back.") and what exactly is kept ("the maths it did on every word: a key and a value"). The mystery lasts one loop; the depth comes after.
+- **A real question, as a situation.** Put the viewer in a concrete case they can picture and bet on, with a yes/no or pick-one answer. Show every object the question names on screen before the question. The question never gives away its answer ("why can't it..." already says it can't) and never uses a term the video has not shown yet. A rhetorical question opens no gap.
 - **Every caption passes the cold read**: a viewer who saw only the frames before it understands it. Name the thing ("the maths it already did on your words"), not a label for it ("its maths").
-- **Make them bet.** Show the tempting guess as if it were right for a beat, then break it. The reveal must contradict the guess; a reveal that confirms it fires nothing.
+- **Make them bet on a real belief.** Use a guess only when a smart newcomer would hold it: the page's naive model. Show it as if it were right for a beat, then break it. Never invent a guess nobody holds to fill a beat; ask an open question instead. The reveal must contradict the guess; a reveal that confirms it fires nothing.
 - **A new question within seconds of each reveal.** The middle of the video is loops, never a lecture.
 - **One cliffhanger before the payoff**: name a danger, then show it.
 - **Close every loop and end on the opening number**, now explained.
-- Captions are caveman-style and at most 12 words; split a longer line at its full stop. Each caption says exactly what the voice says.
+- Each caption is one whole sentence in plain English, at most 16 words. Rewrite a longer line as two whole sentences; never cut a thought in two. Each caption says exactly what the voice says. `python3 -I scripts/measure.py captions FILE` must return an empty `fail` list.
 - Pace the loop by the content: no study fixes a payoff every N seconds, and an open question helps only until it is answered, so answer every question the video opens.
 
 ## Engine: Revideo

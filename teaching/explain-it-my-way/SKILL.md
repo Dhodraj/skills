@@ -5,7 +5,7 @@ description: Lesson page that explains how something works, the mechanism drawn 
 
 # Explain it my way
 
-The output is one HTML **lesson page**: a map of lessons, one lesson on screen at a time, answer first, the **mechanism** drawn, caveman text. The worked example `assets/example-prompt-caching.html` is the template: its look, layout, navigation and diagram style are the target for every page.
+The output is one HTML **lesson page**: a map of lessons, one lesson on screen at a time, answer first, the **mechanism** drawn, short plain sentences. The worked example `assets/example-prompt-caching.html` is the template: its look, layout, navigation and diagram style are the target for every page.
 
 The point of every page is the mechanism: the engine underneath, named by its real name and drawn on one real example. A page that tours features and commands without it has failed, however polished.
 
@@ -40,7 +40,7 @@ One markdown file, one heading per lesson, in this order (drop a lesson only whe
 8. **Check yourself**: 3 to 5 questions that make the reader retrieve the mechanism, each with a hidden answer.
 9. **Not checked**: the not-confirmed list, in plain words.
 
-Write every page caveman-style: drop articles and filler, fragments are fine, one idea per sentence, about 12 words a sentence and at most 2 sentences a paragraph. Technical terms, numbers, names and code stay exact; keep `not`, `only` and `never`. Headings are claims or questions. Give every term the reader may not know a one-line meaning where it first appears. Short words never drop the mechanism: depth stays, length goes.
+Write every page in plain English and whole sentences. Keep one idea per sentence, at most 20 words a sentence and at most 2 sentences a paragraph. Never drop articles or write fragments to meet a limit; split the idea or cut a clause instead. Technical terms, numbers, names and code stay exact. Headings are claims or questions. Give every term the reader may not know a one-line meaning where it first appears. Short words never drop the mechanism: depth stays, length goes.
 
 Done when each lesson names its diagram (or says none) and its facts.
 

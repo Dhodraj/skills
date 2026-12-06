@@ -119,7 +119,7 @@
 <section id="map">
 <div class="meta">Prompt caching, a short course. 10 lessons.</div>
 <h1>How prompt caching cuts LLM cost</h1>
-<p>Cached prompt reads cost a tenth or less: model skips work already done. Lessons run answer, mechanism, money, breaks.</p>
+<p>A cached prompt costs a tenth or less to read, because the model skips work it already did. The lessons cover the answer, the mechanism, the money and the ways it breaks.</p>
 <button class="btn primary" data-go="1">Start with the bottom line</button>
 <div class="grid" id="grid"></div>
 <div class="legend" id="legend"></div>
@@ -127,23 +127,23 @@
 </section>
 <section class="lesson z1" id="l1" data-zone="1" data-short="Start here">
 <div class="meta"></div>
-<h2>Cached prompt costs a tenth or less to read: model skips re-reading it.</h2>
-<div class="bluf"><div><b>Bottom line</b>Prompt start processed once, stored, reused for 5 minutes. Reads cost 0.1x input price; first write costs 1.25x.</div></div>
+<h2>A cached prompt costs a tenth or less to read, because the model skips re-reading it.</h2>
+<div class="bluf"><div><b>Bottom line</b>The model processes the start of the prompt once, stores it and reuses it for 5 minutes. A read costs 0.1x the input price, and the first write costs 1.25x.</div></div>
 <div class="stats">
 <div class="stat"><b>1.25x</b><span>price of the first write</span></div>
 <div class="stat"><b>0.1x</b><span>price of a read (0.05x on Sonnet 5.5 and Opus 5.5)</span></div>
 <div class="stat"><b>5 min or 1 h</b><span>how long an entry lives</span></div>
 <div class="stat"><b>4</b><span>breakpoints per request, at most</span></div>
 </div>
-<p>Input price: what you pay per input token. Token: small piece of text, roughly a word or part of one.</p>
-<p>Breakpoint: marker in prompt meaning cache everything up to here. Next: what is stored, why only the start reuses, what it saves.</p>
+<p>The input price is what you pay for each input token. A token is a small piece of text, roughly a word or part of one.</p>
+<p>A breakpoint is a marker in the prompt that means: cache everything up to here. The next lessons show what is stored, why only the start is reused and what it saves.</p>
 </section>
 
 <section class="lesson z2" id="l2" data-zone="2" data-short="What is cached">
 <div class="meta"></div>
 <h2>What is cached is the model's working memory, not your text.</h2>
-<p>Each prompt token gets a key and value vector per layer: K,V. Layer is one model stage; vector is a list of numbers.</p>
-<p>Answer generation needs all K,V. Cache stores these tensors, not your words; tensor is a block of numbers.</p>
+<p>At every layer, each prompt token gets a key vector and a value vector, called K and V. A layer is one stage of the model, and a vector is a list of numbers.</p>
+<p>The model needs all of these K and V vectors to write its answer. The cache stores them as tensors, which are blocks of numbers, not your words.</p>
 <div class="svg-scroll"><svg viewBox="0 0 960 330" role="img" aria-label="A grid. Prompt tokens run across the top and model layers run down the side. Each cell holds a K,V pair. A bracket around the whole block says this block is what the cache keeps.">
 <text x="20" y="46" class="s">Prompt tokens</text>
 <g fill="#111318" stroke="#2C3038"><rect x="180" y="24" width="100" height="40" rx="8"/><rect x="292" y="24" width="100" height="40" rx="8"/><rect x="404" y="24" width="100" height="40" rx="8"/><rect x="516" y="24" width="100" height="40" rx="8"/><rect x="628" y="24" width="100" height="40" rx="8"/></g>
@@ -165,16 +165,16 @@
 <text x="788" y="160" fill="#7BD88F" style="fill:#7BD88F" class="b">This block is what</text>
 <text x="788" y="180" style="fill:#7BD88F" class="b">the cache keeps</text>
 </svg></div>
-<p class="note">Each cell: K,V pair of one token at one layer.</p>
+<p class="note">Each cell is the K and V pair of one token at one layer.</p>
 <h3>Why this saves money</h3>
-<p>Computing K,V for 50,000 tokens is the costly part. Reading back from memory is cheap.</p>
+<p>Computing K and V for 50,000 tokens is the costly part. Reading them back from memory is cheap.</p>
 </section>
 
 <section class="lesson z2" id="l3" data-zone="2" data-short="Why only the start">
 <div class="meta"></div>
 <h2>Why can only the start of a prompt be reused?</h2>
-<p>Token K,V depends on every token before it. Same word, different position: different K,V.</p>
-<p>Change one early word: every later token gets new K,V. Stored block stops matching at first change.</p>
+<p>The K and V of a token depend on every token before it. The same word in a different position gets a different K and V.</p>
+<p>If you change one early word, every later token gets a new K and V. The stored block stops matching at the first change.</p>
 <div class="svg-scroll"><svg viewBox="0 0 960 270" role="img" aria-label="Two requests drawn as rows of blocks. Request A is tools, system, document, question A. Request B is tools, system, document, question B. The first three blocks match and are reused. The question blocks differ, and a dashed line marks where the cache stops.">
 <text x="20" y="73" class="b">Request A</text><text x="20" y="163" class="b">Request B</text>
 <g fill="#16301F" stroke="#7BD88F"><rect x="110" y="40" width="130" height="56" rx="8"/><rect x="248" y="40" width="150" height="56" rx="8"/><rect x="406" y="40" width="250" height="56" rx="8"/><rect x="110" y="130" width="130" height="56" rx="8"/><rect x="248" y="130" width="150" height="56" rx="8"/><rect x="406" y="130" width="250" height="56" rx="8"/></g>
@@ -186,14 +186,14 @@
 <text x="660" y="250" text-anchor="middle" class="b">Cache stops here</text>
 </svg></div>
 <h3>What to do with this</h3>
-<p>Put stable parts first: tools, system prompt, long documents. Put changing parts last.</p>
+<p>Put the parts that stay the same first: tools, the system prompt and long documents. Put the parts that change last.</p>
 </section>
 
 <section class="lesson z2" id="l4" data-zone="2" data-short="How a match is found">
 <div class="meta"></div>
 <h2>How does the cache find a match?</h2>
-<p><code>cache_control</code> breakpoint writes one entry: hash of the whole prefix up to that block. Hash: short fingerprint of text; same text always gives same hash.</p>
-<p>Hash is cumulative: any change before the breakpoint gives a new hash. Matching is exact.</p>
+<p>A <code>cache_control</code> breakpoint writes one entry, which is a hash of the whole prefix up to that block. A hash is a short fingerprint of text, and the same text always gives the same hash.</p>
+<p>The hash covers everything before the breakpoint, so any change there gives a new hash. Matching is exact.</p>
 <div class="svg-scroll"><svg viewBox="0 0 960 300" role="img" aria-label="Decision flow. A request arrives, the prefix is hashed at each breakpoint, the hash is looked up. If an entry is found it is a hit, read at 0.1x. If not it is a miss, computed and written at 1.25x. A second strip shows the prefix order: tools, then system, then messages.">
 <g fill="#111318" stroke="#2C3038"><rect x="20" y="40" width="150" height="60" rx="8"/><rect x="230" y="40" width="210" height="60" rx="8"/><rect x="500" y="40" width="200" height="60" rx="8"/></g>
 <g text-anchor="middle"><text x="95" y="75">Request arrives</text><text x="335" y="64">Hash the prefix at</text><text x="335" y="82">each breakpoint</text><text x="600" y="64">Look up the hash:</text><text x="600" y="82">is an entry stored?</text></g>
@@ -208,15 +208,15 @@
 <line x1="122" y1="220" x2="148" y2="220" stroke="#A3A8B0" marker-end="url(#ar)"/><line x1="252" y1="220" x2="278" y2="220" stroke="#A3A8B0" marker-end="url(#ar)"/>
 </svg></div>
 <h3>Limits</h3>
-<p>Up to 4 breakpoints, 20-block lookback. Minimum length per model: 512 to 4,096 tokens, else nothing cached and no error.</p>
-<p class="note">Open-source example: vLLM hashes fixed 16-token blocks, each hash including its parent's. It evicts least recently used blocks; Anthropic and OpenAI do not publish theirs.</p>
+<p>A prompt can have up to 4 breakpoints, and each one looks back at most 20 blocks. A prompt shorter than the model's minimum of 512 to 4,096 tokens is not cached, and no error says so.</p>
+<p class="note">The open-source server vLLM hashes fixed blocks of 16 tokens, and each hash includes its parent's hash. It evicts the least recently used blocks; Anthropic and OpenAI do not publish their own method.</p>
 </section>
 
 <section class="lesson z3" id="l5" data-zone="3" data-short="Lifetime">
 <div class="meta"></div>
 <h2>How long does an entry last?</h2>
-<p>Default lifetime, TTL (time to live): 5 minutes. Set <code>ttl: "1h"</code> for 1 hour; that write costs 2x.</p>
-<p>Each read resets the clock, free. Entry that keeps getting read stays alive.</p>
+<p>An entry lives for 5 minutes by default; this lifetime is the TTL (time to live). Set <code>ttl: "1h"</code> for 1 hour, but that write costs 2x.</p>
+<p>Each read resets the clock at no extra cost. An entry that keeps getting read stays alive.</p>
 <div class="svg-scroll"><svg viewBox="0 0 960 240" role="img" aria-label="Timeline. Requests at 0, 2, 4 and 6 minutes: the first writes, the next three read from the cache. The entry stays alive until 11 minutes because each read restarts the 5 minutes. After a 7-minute gap the request at 13 minutes writes again.">
 <rect x="60" y="30" width="616" height="32" rx="8" fill="#16301F" stroke="#7BD88F"/>
 <text x="72" y="51">Entry alive. Each read restarts the 5 minutes.</text>
@@ -240,9 +240,9 @@
 <div class="stat"><b>$2</b><span>base price per million input tokens, Sonnet 5.5</span></div>
 <div class="stat"><b>$2.50 / $0.10</b><span>write and read price per million</span></div>
 </div>
-<p>No cache: 20 requests x 50,000 tokens = 1,000,000 tokens. At $2 per million: $2.00.</p>
-<p>With cache: one write costs $0.125. 19 reads x 50,000 tokens at $0.10 per million cost $0.095.</p>
-<p>Total $0.22. Saving 89%.</p>
+<p>Without the cache, 20 requests x 50,000 tokens = 1,000,000 tokens. At $2 per million, that costs $2.00.</p>
+<p>With the cache, one write costs $0.125. Then 19 reads x 50,000 tokens at $0.10 per million cost $0.095.</p>
+<p>The total is $0.22, which saves 89%.</p>
 <div class="svg-scroll"><svg viewBox="0 0 960 210" role="img" aria-label="Two horizontal bars. Without the cache the bar is $2.00. With the cache the bar is $0.22, made of one write at $0.125 and 19 reads at $0.095. The saving is 89%.">
 <text x="20" y="77" class="b">No cache</text><text x="20" y="147" class="b">With cache</text>
 <rect x="180" y="50" width="700" height="44" rx="8" fill="#15213A" stroke="#8AB4F8"/>
@@ -253,13 +253,13 @@
 <rect x="360" y="184" width="10" height="10" fill="#7BD88F"/><text x="378" y="194">19 reads: $0.095</text>
 </svg></div>
 <h3>Break-even</h3>
-<p>5-minute write pays back after one read.</p>
+<p>A 5-minute write pays for itself after one read.</p>
 </section>
 
 <section class="lesson z4" id="l7" data-zone="4" data-short="Where it breaks">
 <div class="meta"></div>
 <h2>Where does caching break?</h2>
-<p>Every break comes from one rule: prefix must match exactly and entry must be alive. Four common cases:</p>
+<p>Every break comes from one rule: the prefix must match exactly, and the entry must still be alive. Here are four common cases.</p>
 <div class="svg-scroll"><svg viewBox="0 0 960 250" role="img" aria-label="Four cards. Each gives a cause and a one-line fix. A timestamp early in the system prompt: put changing text last. An edited tool definition: change tools rarely. A gap longer than the TTL: send within 5 minutes or use the 1-hour TTL. Two first requests at once: send one first, then the rest.">
 <g fill="#3A1B1A" stroke="#FF8A80"><rect x="20" y="10" width="210" height="230" rx="8"/><rect x="250" y="10" width="210" height="230" rx="8"/><rect x="480" y="10" width="210" height="230" rx="8"/><rect x="710" y="10" width="210" height="230" rx="8"/></g>
 <g class="b"><text x="34" y="38" class="b">Timestamp early on</text><text x="264" y="38" class="b">Tool definition edited</text><text x="494" y="38" class="b">Gap longer than the TTL</text><text x="724" y="38" class="b">Two first requests</text></g>
@@ -272,41 +272,41 @@
 <text x="494" y="196" style="fill:#7BD88F">Fix: send within 5 min,</text><text x="494" y="215" style="fill:#7BD88F">or use the 1-hour TTL.</text>
 <text x="724" y="196" style="fill:#7BD88F">Fix: send one first,</text><text x="724" y="215" style="fill:#7BD88F">then the rest.</text></g>
 </svg></div>
-<p class="note">Anthropic names timestamp as a common mistake. Two-first-requests case: inferred, not checked.</p>
+<p class="note">Anthropic names a timestamp in the prompt as a common mistake. The case of two first requests is inferred, not checked.</p>
 </section>
 
 <section class="lesson z4" id="l8" data-zone="4" data-short="In the response">
 <div class="meta"></div>
 <h2>How do you see a hit in the response?</h2>
-<p>Usage block has three fields: <code>cache_creation_input_tokens</code>, <code>cache_read_input_tokens</code>, <code>input_tokens</code>. They add up to total input.</p>
-<p>On a hit, <code>cache_read_input_tokens</code> holds the reused prompt part; <code>cache_creation_input_tokens</code> is 0.</p>
+<p>The usage block has three fields: <code>cache_creation_input_tokens</code>, <code>cache_read_input_tokens</code>, <code>input_tokens</code>. They add up to the total input.</p>
+<p>On a hit, <code>cache_read_input_tokens</code> holds the reused part of the prompt, and <code>cache_creation_input_tokens</code> is 0.</p>
 <pre><code>"usage": {
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 50000,
   "input_tokens": 40
 }</code></pre>
-<p class="note">Example values, for illustration. 50,000 matches the worked example; 40 stands for a short question.</p>
+<p class="note">These values are examples. The 50,000 matches the worked example, and 40 stands for a short question.</p>
 </section>
 
 <section class="lesson z5" id="l9" data-zone="5" data-short="Check yourself">
 <div class="meta"></div>
 <h2>Check yourself</h2>
-<p>Answer first, then open the answer.</p>
-<div class="q"><p>1. Why can a cached block not be reused if one word changes before it?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>Token K,V depends on every earlier token: a change alters all later K,V. Entry is a hash of the whole prefix; matching is exact.</p></div>
-<div class="q"><p>2. You add today's date to the top of the system prompt. What happens to cost?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>Prefix changes when date changes: old entry no longer matches. Miss pays write price 1.25x, not read price; value changing every request gives no hits.</p></div>
-<div class="q"><p>3. 20 requests, 50,000 tokens, Sonnet 5.5: what do they cost with and without the cache?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>Without: 1,000,000 tokens at $2 per million = $2.00. With: one write $0.125 plus 19 reads $0.095 = $0.22, 89% less.</p></div>
-<div class="q"><p>4. Which three usage fields show whether a request hit the cache?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden><code>cache_creation_input_tokens</code>, <code>cache_read_input_tokens</code> and <code>input_tokens</code>. They add up to total input.</p></div>
-<div class="q"><p>5. When does the 1-hour TTL pay off over the 5-minute one?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden><span class="tag t-inf">inferred</span> When gaps run longer than 5 minutes: entry expires, next request pays 1.25x write again. 1-hour write costs 2x.</p></div>
+<p>Answer each question first, then open the answer.</p>
+<div class="q"><p>1. Why can a cached block not be reused if one word changes before it?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>A token's K and V depend on every earlier token, so a change alters all later ones. The entry is a hash of the whole prefix, and matching is exact.</p></div>
+<div class="q"><p>2. You add today's date to the top of the system prompt. What happens to cost?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>When the date changes, the prefix changes and the old entry no longer matches. Each miss pays the 1.25x write price, so a value that changes every request never gets a hit.</p></div>
+<div class="q"><p>3. 20 requests, 50,000 tokens, Sonnet 5.5: what do they cost with and without the cache?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden>Without the cache, 1,000,000 tokens at $2 per million cost $2.00. With it, one write ($0.125) plus 19 reads ($0.095) cost $0.22, which is 89% less.</p></div>
+<div class="q"><p>4. Which three usage fields show whether a request hit the cache?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden><code>cache_creation_input_tokens</code>, <code>cache_read_input_tokens</code> and <code>input_tokens</code>. They add up to the total input.</p></div>
+<div class="q"><p>5. When does the 1-hour TTL pay off over the 5-minute one?</p><button class="btn" aria-expanded="false">Show answer</button><p class="ans" hidden><span class="tag t-inf">inferred</span> It pays off when gaps run longer than 5 minutes. The entry expires by then, so the next request pays the 1.25x write again.</p></div>
 </section>
 
 <section class="lesson z5" id="l10" data-zone="5" data-short="Not checked">
 <div class="meta"></div>
 <h2>What was not checked</h2>
 <ul class="plain">
-<li>Anthropic and OpenAI internal block size and eviction policy: not published.</li>
-<li>Reordering tools breaks cache: follows from exact matching, so inferred.</li>
-<li>Two concurrent first requests both pay a write: inferred.</li>
-<li>OpenAI per-model cached prices.</li>
+<li>Anthropic and OpenAI do not publish their block size or eviction policy.</li>
+<li>Reordering tools breaks the cache. This follows from exact matching, so it is inferred.</li>
+<li>Two first requests sent at the same time both pay a write. This is inferred.</li>
+<li>OpenAI's cached prices for each model.</li>
 </ul>
 </section>
 </main>
