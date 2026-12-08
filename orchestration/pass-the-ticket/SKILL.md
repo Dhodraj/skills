@@ -17,6 +17,12 @@ Each agent has an adapter in `adapters/<agent>.md`: its model table, start comma
 - About to start the first worker of a batch → in `queue.md`, list the checks the agent's sandbox cannot run in this repo (guard hooks, browser tests, process inspection) and whether a new worktree has its dependencies installed. Put both in every prompt. The opus review runs those checks.
 - The watcher for `<agent>-NN` ends → read its last line with `hc read <agent>-NN`. A `done` line names the result file. A `question` line needs an answer: send it with `hc send <agent>-NN` (`--if idle` only when the state is `idle`; a `done` worker takes input without `--if`), or bring it to the user if the choice is theirs, then start the wait again.
 - The watcher prints `stalled` or `no-status`, or `hc read` shows no `done` or `question` line → the worker is stuck or stopped for another reason. If `hc get` still shows `working` and the working timer is moving, start the watcher again. Check the adapter's known failures, then read more of its screen. Do not resend the prompt blindly.
+- The worker must search a repo with no `.trail` folder, its own or another → do not run `trail build` there: it writes `graft/` and edits `.gitignore`. Map a copy of its committed files instead. For the worker's own repo, `<repo>` is its worktree.
+  ```bash
+  top=$(git -C "<repo>" rev-parse --show-toplevel) && map=~/.cache/trail-maps/"$(basename "$top")" &&
+    rm -rf "$map" && mkdir -p "$map" && git -C "$top" archive HEAD | tar -x -C "$map" && trail build "$map"
+  ```
+  Add to prompt step 1: "For <repo>, pass <map> as the last argument of each trail command. Its paths match the repo's. It holds only committed files, so search the files you changed with rg."
 
 ## Start one worker
 
@@ -26,7 +32,7 @@ Run from the repo root. `RUN` is the run folder that holds the ticket, `queue.md
    ```bash
    git fetch origin
    git worktree add ".claude/worktrees/<agent>-NN" -b "worktree-<agent>-NN" origin/main
-   # A new worktree has no trail code map; build it so the worker can search with trail.
+   # Map the worktree only when the repo is mapped. For a repo with no .trail, see the Trigger.
    (cd ".claude/worktrees/<agent>-NN" && [ -d .trail ] && trail build)
    ```
 2. Start the worker with the adapter's start command, named `<agent>-NN`, in that worktree. The adapter says what the worker can reach; use no wider access than it gives.
