@@ -8,7 +8,7 @@ Change no file in the repo. A written report is the one exception: write it wher
 
 1. `trail ask "<question>" --source` where the repo has a trail map. `how` when that does not settle it. Ask its explainer to cite a file and line for each claim, and check each citation before the reply.
 2. `why`: for a question about motivation, history or a regression. Skip otherwise.
-3. `research`. Skip unless the answer needs outside sources. It writes its findings to a file: ask the user where that file goes, and keep it out of the repo unless they choose the repo.
+3. `research`. Skip unless the answer needs one outside lookup. For more, open `dig-it-up.md` instead. It writes its findings to a file: ask the user where that file goes, and keep it out of the repo unless they choose the repo.
 4. `recall`. Skip unless the question is about earlier sessions.
 5. Reply with the answer first. Say whether each claim the answer rests on was measured, read or inferred.
 

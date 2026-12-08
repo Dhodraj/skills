@@ -1,6 +1,6 @@
 ---
 name: what-now
-description: "Pick the workflow before a change or a code question starts: an outage, docs or wording only, a bug whose cause is unknown, behaviour still undecided, a build or refactor whose approach is open, a data migration, a release, a change resting on unchecked tool or vendor behaviour, a small fully known change, or a read-only question."
+description: "Pick the workflow before a change or a code question starts: an outage, docs or wording only, a bug whose cause is unknown, behaviour still undecided, a build or refactor whose approach is open, a data migration, a release, a change resting on unchecked tool or vendor behaviour, a small fully known change, a read-only question, or research."
 ---
 
 Route the work, then follow one playbook. If the user named a skill, a playbook or `poteto-mode`, run that instead. A worker started on a ticket or brief follows that ticket and skips this router. When a prompt states no request, ask the user what to do.
@@ -11,7 +11,7 @@ A message that steers work already under way is not a new route: keep the runnin
 
 ## 1. Route
 
-Answer question 1 first. If it is no, and the user asks only how, why, whether or which option, for a PR review, or for a written report, audit or ledger of findings, and names nothing else to change, open `playbooks/just-ask.md`.
+Answer question 1 first. If it is no, and the user asks only how, why, whether or which option, for a PR review, or for a written report, audit or ledger of findings, and names nothing else to change, open `playbooks/just-ask.md`. If the user asks for research, or the answer rests on outside sources that one doc lookup does not settle, open `playbooks/dig-it-up.md` instead.
 
 Otherwise answer each question below from what the request, the code and a quick check show now, before any change. A cause found later routes back; it does not change the first route. Where an answer is still a guess, that thing is unknown: answer yes. Ask in order; the first yes picks the playbook.
 

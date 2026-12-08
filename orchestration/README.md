@@ -27,12 +27,13 @@ You can also name it.
   Codex commits its work, and for Antigravity (`agy`) the Master commits.
 
 - [`what-now`](what-now/SKILL.md): before a change or a code question
-  starts, pick one of ten playbooks. It routes by what is still unknown, or by
+  starts, pick one of eleven playbooks. It routes by what is still unknown, or by
   work that changes the order of steps. The playbooks are put it out (an
   outage), ship it (a release), fix the words (docs and messages), hunt the bug (a bug
   whose cause is unknown), pin it down (a new feature), move house (a
   migration), find the shape (a new build or refactor), poke it first (unchecked
-  tool behaviour), just do it (a small change) and just ask (a question). Each
+  tool behaviour), just do it (a small change), just ask (a question) and dig it up
+  (research). Each
   one is a chain of existing skills with an exit check.
 
 ## User-invoked
