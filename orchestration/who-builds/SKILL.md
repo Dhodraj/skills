@@ -39,7 +39,7 @@ Haiku never gives a verdict, never writes text a person reads, and never decides
 
 ## A sonnet or haiku brief
 
-- Names every input file and every output path. A worktree worker writes only inside its worktree, so its report is its final message, and the Master saves that to the durable file.
+- Names every input file and every output path. A sub-agent started with the Agent tool returns its report as its final message, not as a file. The parent saves that message to the durable file. A worker in its own terminal writes the result file the brief names.
 - Gives the acceptance check as a command and its expected result.
 - Lists the rules that bind: forbidden paths, test rules, commit format.
 - For haiku, lists the steps in order, one action per step.
@@ -54,4 +54,4 @@ Paste these lines word for word:
 > - A finding is partly right, or fits no verdict cleanly → use the verdict the brief defines for that case. Do not invent a middle verdict.
 > - A choice the brief does not settle changes what you build or conclude → do not pick. Finish the parts it does not touch, then report it as Situation, Background, Assessment, Recommendation.
 > - Reporting a check → give the command you ran and its result. Do not claim a check you did not run.
-> - The brief sets a reply format → keep it. Put these reports in the result file the brief names.
+> - The brief sets a reply format → keep it, and put the report where the brief says.
