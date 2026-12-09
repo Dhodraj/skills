@@ -32,7 +32,7 @@ disable-model-invocation: true
 
 ## Skills and rules
 
-- A correction → save the feedback memory as CLAUDE.md says. Memory reaches only this project's sessions, so when the lesson must reach every project or Codex, also propose a rule or skill line through **check-the-instruction**.
+- A correction → save the feedback memory as the **Coverage and corrections** rule says. Memory reaches only this project's sessions, so when the lesson must reach every project or Codex, also propose a rule or skill line through **check-the-instruction**.
 - A change to how agents behave, or a new tool or default → make it reach Claude and Codex, new sessions, worktrees and sub-agents without the user repeating it. Say whether open sessions need a restart, and give the command that shows the change took.
 - Naming a skill, package or repo → mstack style (`what-now`, `to-tickets`, `grilling`), centred on the owner ("Dhodraj's setup"), not on a team.
 
