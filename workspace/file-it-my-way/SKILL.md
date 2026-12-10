@@ -26,12 +26,12 @@ Done when every item has a reader and a status, or a fixed mark.
 
 Apply these rules at every level, from the top down to the deepest folder:
 
-- Group by reader first, then by the question or task the reader brings. Group by file type only at the last level, inside one piece of work.
+- Group by reader first, then by the question or task the reader brings. Group by file type only at the last level.
 - Name each folder in the owner's words for what it holds. Never use `misc`, `other`, `stuff`, `new` or `old`.
-- Split a folder when it holds more than about 10 items that fall into 2 or more groups of 2 or more. Leave a folder alone when its items do not group.
+- Split a folder when it holds more than about 10 items that fall into 2 or more groups of 2 or more. When they do not group by topic, split the folder by file type, such as `html/` and `pdf/`.
 - Never make a folder for one file, except an `archive` folder, and never a folder that holds only one folder. A folder for one piece of work, such as one HTML and its PDF, is allowed.
 - Keep the tree to about 3 levels below the starting folder. Go deeper only when a level would pass about 10 items.
-- Keep a piece of work together. Where pieces group, give each group a folder holding one HTML and one PDF per piece. When one file of a piece is fixed, keep its partners beside it. Offer the owner the move with that reference rewritten.
+- Keep a piece of work together, unless its folder is split by file type. Where pieces group, give each group a folder holding one HTML and one PDF per piece. When one file of a piece is fixed, keep its partners beside it. Offer the owner the move with that reference rewritten.
 - At the root, keep only the top group folders, fixed items, one entry point such as a README, and the top `archive` folder.
 - Move finished items into an `archive` folder inside their group. Items with no group go to an `archive` folder at the top. Never delete a file. List exact duplicates (same hash in a `snap`) for the owner, and keep each copy where the plan puts it.
 
