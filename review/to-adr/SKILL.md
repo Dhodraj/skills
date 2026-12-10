@@ -48,11 +48,12 @@ Use `references/adr-template.md` as the skeleton. Use the ID and file name patte
 
 Every record meets these rules:
 
-- **Decision and reasons only.** Each sentence states the decision, a reason, a consequence or an open point. The record has no sentence about itself, its history, its sources, a merge, who wrote it or what changed.
+- **No meta commentary.** Each sentence states the decision, a reason, a consequence or an open point. The record has no sentence about itself, its history, how it was written, a merge, who wrote it or what changed.
 - **No tautology.** No heading, label, table row or sentence restates its own name or the line above it. Cut the row, or replace it with what it was standing in for.
 - **Legend.** In the body, cite another record by its ID only. A record that cites any ends with a `Records named here` table: ID, title, kind.
 - **Steelman every option.** Each option, chosen or rejected, has a `Steelman` line that argues for it as its champion would. Each rejected option also has a `Why it lost` line. A case against an option is never its steelman.
-- **True now.** Read the code before you state what it does. Where the code does not yet do what the decision says, say so in plain words, and add the gap as an open step in the implementation plan and as a loose point, each with `file:line`. No sentence claims the code does what it does not.
+- **True now.** Read the code before you state what it does. Where the code does not yet do what the decision says, say so in plain words, and add the gap as an open step in the implementation plan and as a loose point. No sentence claims the code does what it does not.
+- **No code or file references.** Name no file, path, function, line or commit ID in the record, and quote no code. Describe the code by what it does. Link the pull request as evidence; with no pull request, give the date you read the code.
 - **Evidence label on every number.** Each number carries one of: Measured (you ran the command or query), Reported (a named person or document states it), Inferred (derived; give the reasoning), Open (not known yet).
 - **Cast from the user.** Decision maker, authored, reviewed, consulted and informed name only the people the user names. Leave out any role the user names nobody for. Never fill a role from git history, an owners file, or yourself.
 - **Writing check.** Save the record, run `node ~/.claude/scripts/writing-check.js FILE`, and fix every flag. Name any flag you leave, with the reason, in your reply.
@@ -62,7 +63,8 @@ Every record meets these rules:
 Before you deliver a record, or a review of records, check each item and fix what fails:
 
 - [ ] Every option has a steelman that argues **for** it. A chosen option with only a case against it fails.
-- [ ] Every claim about current code matches the code at the `file:line` you read. A claim the code contradicts fails.
+- [ ] Every claim about current code matches the code you read.
+- [ ] No sentence names a file, path, function, line or commit ID, or quotes code. A claim the code contradicts fails.
 - [ ] Every fact this record shares with another record agrees with it: the same number, name, component or status. Where two disagree, find the true one in the code or ask the user, and fix both.
 - [ ] Nothing in the record failed the gate: no product, convention or ops content left in it.
 - [ ] Goals classified, non-goals stated, each load-bearing assumption has a risk, the decider is named or open.

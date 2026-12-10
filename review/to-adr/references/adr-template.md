@@ -74,15 +74,15 @@
 
 ## 3. Implementation plan
 
-1. <step done, with `file:line` where the code does it>
-2. **Open:** <step the code does not do yet, with `file:line` of the gap>
+1. <step done, described by what the code does, with the link of the pull request>
+2. **Open:** <step the code does not do yet, described by what is missing>
 
 ## 4. Loose points and accepted risks
 
 ### 4.1 <loose point>
 
 - **Assumption:** <what is taken as true now>
-- **Risk:** <what is unresolved or knowingly accepted; a code gap gives its `file:line`>
+- **Risk:** <what is unresolved or knowingly accepted; a code gap says in plain words what the code does not do yet>
 - **Resolution:** <the condition that resolves it, or the mitigation if it fires>
 
 ## Records named here
