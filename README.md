@@ -6,7 +6,7 @@
 
 ![A stock agent and the same agent with these skills, side by side, on three requests: build a screen, approve a change, and keep a limit through compaction](shared/brand/readme.gif)
 
-Fourteen skills for Claude Code. Each one adds a habit that a careful engineer
+Seventeen skills for Claude Code. Each one adds a habit that a careful engineer
 already has, and that a coding agent skips when nobody tells it otherwise.
 
 ## The difference
@@ -25,7 +25,7 @@ already has, and that a coding agent skips when nobody tells it otherwise.
 Each skill starts on its own when the work matches its description. You can
 also call it by name.
 
-## Three kits
+## Five kits
 
 | Kit | Skills | For |
 |---|---|---|
@@ -33,6 +33,7 @@ also call it by name.
 | [review](review/README.md) | `tear-it-apart`, `check-the-instruction`, `to-adr`, `tidy-the-instructions` | Checking work before it is handed over |
 | [orchestration](orchestration/README.md) | `remember-my-words`, `grill-the-implementation`, `who-builds`, `keep-a-wiki`, `pass-the-ticket`, `what-now`, `dhodraj-mode` | Keeping long or parallel agent work on track |
 | [teaching](teaching/README.md) | `explain-it-my-way` | Explaining how something works as a lesson page or video |
+| [workspace](workspace/README.md) | `file-it-my-way` | Reorganising a folder by who reads it, without losing a file or a link |
 
 `split-the-work` is now in the colony plugin,
 [Dhodraj/colony](https://github.com/Dhodraj/colony).
