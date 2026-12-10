@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root { --ground:#0A0B0D; --surface:#0F1114; --raised:#111318; --line:#1E2127; --line-strong:#2C3038;
+    --text:#EDEEF0; --text-2:#A3A8B0; --text-3:#868C96; --ok:#7BD88F; --bad:#FF8A80; --warn:#F2C46D; --info:#8AB4F8;
+    --ok-bg:#16301F; --bad-bg:#3A1B1A; --warn-bg:#332A16; --info-bg:#15213A;
+    --sans:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font:16px/1.55 var(--sans); }
+  main { max-width:1040px; margin:0 auto; padding:32px 20px 80px; min-width:0; }
+  h1 { font-size:28px; line-height:1.2; margin:8px 0 4px; } h2 { font-size:20px; margin:40px 0 12px; } h3 { font-size:16px; margin:20px 0 8px; }
+  p { margin:8px 0; max-width:72ch; } .meta { color:var(--text-3); font:13px var(--mono); }
+  code, pre { font-family:var(--mono); font-size:13px; } code { background:var(--raised); border:1px solid var(--line); border-radius:6px; padding:1px 5px; overflow-wrap:anywhere; }
+  pre { background:var(--raised); border:1px solid var(--line-strong); border-radius:8px; padding:12px 14px; overflow-x:auto; }
+  .verdict { border-radius:12px; padding:16px 20px; margin:16px 0; border:1px solid; }
+  .verdict b { font-size:20px; display:block; } .approve { background:var(--ok-bg); border-color:var(--ok); }
+  .change { background:var(--warn-bg); border-color:var(--warn); } .block { background:var(--bad-bg); border-color:var(--bad); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0; }
+  .tile { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .tile b { font-size:22px; display:block; } .tile span { color:var(--text-2); font-size:13px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .card h3 { margin-top:0; }
+  .tw { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--text-2); font-weight:600; background:var(--raised); }
+  .add { color:var(--ok); } .del { color:var(--bad); } .chg { color:var(--warn); } .same { color:var(--text-3); }
+  .tag { display:inline-block; font:12px var(--mono); border-radius:9999px; padding:1px 8px; border:1px solid var(--line-strong); color:var(--text-2); }
+  .tag.high { color:var(--bad); border-color:var(--bad); } .tag.med { color:var(--warn); border-color:var(--warn); } .tag.low { color:var(--ok); border-color:var(--ok); }
+  details { margin:12px 0; } summary { cursor:pointer; color:var(--text-2); }
+  .svg { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px; margin:12px 0; }
+  .svg svg { display:block; min-width:640px; width:100%; height:auto; }
+  @media (max-width:600px) { h1 { font-size:22px; } main { padding:20px 14px 64px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- Fill each section from the skill's steps. Delete a section's placeholder line, never the heading, when it has nothing: write "None" instead. -->
+<div class="meta">{{REPO}} · {{RANGE}} · {{DATE}}</div>
+<h1>{{ONE_LINE_WHAT}}</h1>
+<div class="verdict {{VERDICT_CLASS}}"><b>{{VERDICT}}</b>{{VERDICT_REASON}}</div>
+<div class="tiles">{{TILES}}</div>
+
+<h2>Check first</h2>
+{{CHECK_FIRST}}
+
+<h2>Waits on you</h2>
+{{WAITS_ON_YOU}}
+
+<h2>Why this change</h2>
+{{INTENT}}
+
+<h2>What changes, aspect by aspect</h2>
+{{PROJECTIONS}}
+
+<h2>Risk signals</h2>
+{{RISKS}}
+
+<h2>What the tests prove</h2>
+{{TESTS}}
+
+<h2>Read these lines</h2>
+{{READ_THESE}}
+
+<h2>Not checked</h2>
+{{NOT_CHECKED}}
+
+<details><summary>Every file in the change</summary>
+{{FILES}}
+</details>
+</main>
+</body>
+</html>
