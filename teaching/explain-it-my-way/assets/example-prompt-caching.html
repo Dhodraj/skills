@@ -97,13 +97,13 @@
   .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
   .pager small { display: block; font-size: 11px; font-weight: 400; opacity: .75; }
   @media (max-width: 900px) {
-    .wrap { grid-template-columns: 1fr; gap: 0; padding: 24px 16px 64px; }
+    .wrap { grid-template-columns: minmax(0,1fr); gap: 0; padding: 24px 16px 64px; }
     .navtoggle { display: block; }
     .side { position: static; display: none; margin-bottom: 16px; }
     .side.open { display: block; }
     h1, h2 { font-size: 26px; }
   }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .grid .tile { grid-area: auto !important; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; grid-template-areas: none !important; } .grid .tile { grid-area: auto !important; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   @media print { .side, .navtoggle, #map, .pager { display: none; } .lesson { display: block; page-break-after: always; } }
 </style>
