@@ -1,0 +1,31 @@
+teaching/explain-it-my-way/assets/video-revideo/package.json
+  s_a78b65d303c009::t_07d90707d35271 32
+teaching/explain-it-my-way/assets/video-revideo/patches/@revideo__ffmpeg@0.11.0.patch
+  s_a78b65d303c009::t_c87ca9b88ed82d 1-13
+teaching/explain-it-my-way/assets/video-revideo/pnpm-lock.yaml
+  s_a78b65d303c009::t_a518e11825d5d2 178-2162
+teaching/explain-it-my-way/assets/video-revideo/pnpm-workspace.yaml
+  s_a78b65d303c009::t_b439d2109e4cae 1-8
+teaching/explain-it-my-way/assets/video-revideo/src/scenes/caching.tsx
+  s_a78b65d303c009::t_4741e3e043772e 15
+teaching/explain-it-my-way/references/video.md
+  s_a78b65d303c009::t_78843adcf37777 61,71-85
+teaching/explain-it-my-way/scripts/narrate.py
+  s_a78b65d303c009::t_e6c470747c1100 1-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8697db2c0ea4c257252caba54c8d171df9cbee3b",
+  "prompts": {},
+  "sessions": {
+    "s_a78b65d303c009": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90630e32-b153-4b2a-9163-a35795c44958",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
