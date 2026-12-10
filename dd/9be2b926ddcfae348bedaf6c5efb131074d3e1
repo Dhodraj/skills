@@ -1,0 +1,19 @@
+teaching/explain-it-my-way/assets/example-prompt-caching.html
+  s_a78b65d303c009::t_d65b349b453e05 100,106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dd9be2b926ddcfae348bedaf6c5efb131074d3e1",
+  "prompts": {},
+  "sessions": {
+    "s_a78b65d303c009": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90630e32-b153-4b2a-9163-a35795c44958",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
