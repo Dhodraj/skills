@@ -1,0 +1,21 @@
+review/to-adr/SKILL.md
+  s_1b2d3d1260ed08::t_7030de5b6fdcf5 51,55-56,66-67
+review/to-adr/references/adr-template.md
+  s_1b2d3d1260ed08::t_7f3c203abc0304 77-78,85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0e576ca3a245572158cc52ea35be7214c3fd0f9c",
+  "prompts": {},
+  "sessions": {
+    "s_1b2d3d1260ed08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c509468f-2ef7-4442-9b8c-18f927346078",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
