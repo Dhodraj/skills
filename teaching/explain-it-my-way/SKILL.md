@@ -17,12 +17,15 @@ Name, before writing anything else:
 - one **worked example**: a real input small enough to draw whole (one file, one request, one row);
 - the **naive model**: what a smart newcomer would guess happens, and the one fact that breaks it.
 - **where it lives for the reader**: the tool they use where this happens, and what of theirs feeds it (for example: Claude re-sends the whole chat, what they typed and what it wrote back, on every turn, and that is what gets cached).
+- the **story**, when the thing was built or chosen: the problem, the options weighed, and why this one won. Write "none" otherwise.
 
-Done when all four are written down in one line each, before the first draft. If you cannot name the engine yet, research until you can; ask the user only about scope.
+Done when all five are written down in one line each, before the first draft. If you cannot name the engine yet, research until you can; ask the user only about scope.
 
 ## 2. Collect facts from primary sources
 
 Read the official docs, specs, papers or source code. Write a facts file beside the page: numbered facts, each with its URL and the quoted line. Every number on the page traces to a fact. Anything you infer is marked *inferred*; anything you could not confirm goes on a **not confirmed** list.
+
+Where the engine runs on this machine, test each mechanism claim on the worked example: a round trip, a part removed, or an input swapped. Record each result as a fact. A maker's description proves only what the maker says; when an experiment contradicts it, teach the result.
 
 Done when every claim you plan to make has a fact number or an *inferred* tag.
 
@@ -31,7 +34,7 @@ Done when every claim you plan to make has a fact number or an *inferred* tag.
 One markdown file, one heading per lesson, in this order (drop a lesson only when the topic has nothing for it):
 
 1. **Start here**: the answer as a claim heading, a bottom-line card (one or two sentences) that names the mechanism and where it lives in the reader's own tool, and stat tiles for the key numbers.
-2. **Under the hood**: one or more lessons on the engine from step 1, each with a diagram of the worked example. This is the lesson the user reads first, so it is never thin.
+2. **Under the hood**: one or more lessons on the engine from step 1, each with a diagram of the worked example. Walk the example through every transformation, from the raw input to the output the reader sees. For each step, show what goes in, what the step does and what comes out, with real values. A step stated only by its result (for example "the clip becomes a grid of codes") is a gap. This is the lesson the user reads first, so it is never thin.
 3. **Why not the obvious way**: the naive model, and the fact that breaks it.
 4. **How it is decided or matched**: the rule or algorithm the engine follows, as a decision flow.
 5. **Impact**: the worked example with real numbers and the arithmetic shown.
@@ -39,6 +42,8 @@ One markdown file, one heading per lesson, in this order (drop a lesson only whe
 7. **Seeing it**: where the effect shows up for the user (a field, a log line, a command).
 8. **Check yourself**: 3 to 5 questions that make the reader retrieve the mechanism, each with a hidden answer.
 9. **Not checked**: the not-confirmed list, in plain words.
+
+When step 1 found a story, tell it after Start here. Give the problem, the options weighed, why this one won, then what it does for the reader. Under the hood follows. With more than one problem, give each problem its own run, from the problem to its Under the hood.
 
 Write every page in plain English and whole sentences. Keep one idea per sentence, at most 20 words a sentence and at most 2 sentences a paragraph. Never drop articles or write fragments to meet a limit; split the idea or cut a clause instead. Technical terms, numbers, names and code stay exact. Headings are claims or questions. Give every term the reader may not know a one-line meaning where it first appears. Short words never drop the mechanism: depth stays, length goes.
 
@@ -71,9 +76,10 @@ Run each, and fix what fails:
 
 1. `python3 -I scripts/measure.py prose PAGE` and `... svgs PAGE`: `fail` list empty; one SVG per lesson that names a diagram, each `viewBox="0 0 960 H"`.
 2. Extract the visible text to a file and run `node ~/.claude/scripts/writing-check.js FILE`; fix flags in prose (diagram labels joined into one line are not prose).
-3. Open the page with the **ego-browser** skill, check the console is empty, screenshot the map and every lesson, and look at each screenshot: labels inside their boxes, nothing clipped, arrows pointing at what they name.
+3. Give the page text alone, diagram labels included, to a fresh sub-agent. Ask it to explain each transformation step by step and to quote every sentence where it had to guess. Fix each gap.
+4. Open the page with the **ego-browser** skill, check the console is empty, screenshot the map and every lesson, and look at each screenshot: labels inside their boxes, nothing clipped, arrows pointing at what they name.
 
-Done when all three pass and every screenshot has been looked at. Report the page path, the facts file path and the not-confirmed list.
+Done when all four pass and every screenshot has been looked at. Report the page path, the facts file path and the not-confirmed list.
 
 ## Video, only on request
 

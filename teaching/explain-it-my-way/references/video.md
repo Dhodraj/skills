@@ -16,7 +16,7 @@ Stakes, the big question and the head fake are the three moves that run this loo
 ## Write the explanation first
 
 1. **Concept inventory.** List every mechanism claim the lesson page's under-the-hood lessons teach, one row each, with its fact number. This list is what the video must teach.
-2. **Explanation script.** Write the whole explanation in whole plain sentences, complete and in order, before any story beat.
+2. **Explanation script.** Write the whole explanation in whole plain sentences, complete and in the page's lesson order, before any story beat. Each chapter opens where the last one ended. Leave out version numbers and release details unless the lesson is about them.
 3. **Story pass.** Split the explanation into chapters of 60 to 90 seconds, each with its own question and a loop every 6 to 10 seconds inside it, and wrap the stake, big question and head fake around the whole. This pass adds beats; it never removes an explanation step.
 4. **Coverage matrix.** Map each inventory row to the captions that teach it. The script is done when every row has a caption.
 5. **Sync.** While a caption is spoken, the frame shows the same step: the diagram moves with the words.
