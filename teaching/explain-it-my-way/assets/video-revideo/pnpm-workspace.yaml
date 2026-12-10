@@ -1,0 +1,8 @@
+allowBuilds:
+  '@ffmpeg-installer/darwin-arm64': true
+  '@ffprobe-installer/darwin-arm64': true
+  '@revideo/telemetry': true
+  esbuild: true
+  puppeteer: true
+patchedDependencies:
+  '@revideo/ffmpeg@0.11.0': patches/@revideo__ffmpeg@0.11.0.patch

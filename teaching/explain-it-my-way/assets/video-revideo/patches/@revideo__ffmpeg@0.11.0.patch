@@ -1,0 +1,13 @@
+diff --git a/dist/generate-audio.js b/dist/generate-audio.js
+index 18fb4b5582ebcd59fe6f476cb67f5ef22bf61169..16177dd2761f7d1ebacfd783c298c9f0cdbf8bfc 100644
+--- a/dist/generate-audio.js
++++ b/dist/generate-audio.js
+@@ -173,7 +173,7 @@ async function mergeAudioTracks(tempDir, audioFilenames) {
+         });
+         command
+             .complexFilter([
+-            `amix=inputs=${audioFilenames.length}:duration=longest,volume=${audioFilenames.length}`,
++            `amix=inputs=${audioFilenames.length}:duration=longest:normalize=0`,
+         ])
+             .outputOptions(['-c:a', 'pcm_s16le'])
+             .on('end', () => {

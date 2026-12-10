@@ -12,7 +12,7 @@ const FS = 30, CW = FS * 0.6, SENT = WORDS.join(' ').length;
 const sentX = WORDS.map((w, i) => -SENT * CW / 2 + ((i ? WORDS.slice(0, i).join(' ').length + 1 : 0) + w.length / 2) * CW);
 const rnd = (i: number, k: number) => Math.sin(i * 12.9898 + k * 78.233) * 0.5;
 
-// Captions are the exact text spoken by `say -v Samantha` in public/caching-beat-N.wav.
+// Captions are the exact text spoken in public/caching-beat-N.wav.
 const CAPTIONS: string[] = captions;
 const PAD = 1.3;
 

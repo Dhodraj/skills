@@ -58,7 +58,7 @@ A loop is one question, the viewer's guess, and a reveal that breaks the guess o
 
 Build with Revideo (MIT). `assets/video-revideo/` holds a working project to copy: `src/theme.tsx` (tokens, fonts, caption), `src/scenes/caching.tsx` (a full beat sheet with narration), `src/scenes/breaks.tsx` (a reusable card scene), `render.ts`.
 
-- Render in the workbench `~/.local/share/explain-it-my-way/video-workbench/`. On first use, ask the user, then copy `assets/video-revideo/` there and run `pnpm install`; `package.json` already lists the packages allowed to run build scripts. Every later video reuses that install.
+- Render in the workbench `~/.local/share/explain-it-my-way/video-workbench/`. On first use, ask the user, then copy `assets/video-revideo/` there and run `pnpm install`; `pnpm-workspace.yaml` lists the packages allowed to run build scripts and patches Revideo's audio mix. Every later video reuses that install.
 - Every render script starts with `process.env.DISABLE_TELEMETRY = 'true';` (Revideo otherwise sends usage events to PostHog); the samples do.
 - Per video, add files beside the samples and leave the samples untouched: `src/scenes/<topic>.tsx`, `src/project-<topic>.tsx` and `src/render-<topic>.ts` (copy `caching.tsx`, `project.tsx` and `render.ts` and rename), plus `src/<topic>-captions.json` (copy `captions.json`), which the scene and the narration both read. Run `pnpm exec tsx src/render-<topic>.ts`; output goes to `output/<topic>.mp4`.
 - Frame grabs use `ffmpeg -y`, which overwrites, so the workflow deletes nothing and needs no permission prompt. Finish with `ffmpeg -y -i output/<topic>.mp4 -c copy -movflags +faststart <bundle>/video.mp4`, so it starts playing before it has fully downloaded, then save a poster frame from a beat whose numbers have settled, not mid-animation. Put frames in `<bundle>/_make/frames/`.
@@ -68,7 +68,21 @@ Build with Revideo (MIT). `assets/video-revideo/` holds a working project to cop
 
 ## Narration
 
-Record or generate one clip per caption into `public/<topic>-beat-N.wav` (the topic prefix keeps videos from overwriting each other's clips), add each as an `<Audio>` node with the path `/<topic>-beat-N.wav`, read its length with `getDuration()` after a short `waitFor`, and let that length set the beat and its caption. The user's own voice is the target; until it is set up, macOS `say -v Samantha -o beat-N.aiff "<narration>"` stands in.
+Make one clip per caption in the user's own voice. Run in the workbench, outside any sandbox, because the script needs the GPU and uv's cache:
+
+```bash
+uv run --script <this skill's folder>/scripts/narrate.py src/<topic>-captions.json <topic> public
+```
+
+It writes `public/<topic>-beat-N.wav` (the topic prefix keeps videos from overwriting each other's clips). A speech recogniser listens to every clip, and the script reads a misheard one again, up to 5 times. Narration is done when the script prints its JSON and every clip in `check` is settled:
+
+- `heard` differs only in spelling or number form → keep the clip.
+- A word is wrong, missing or extra → reword the caption and run `--only N` again. If the word must stay, such as a product name, tell the user which clip to listen to.
+- The script stops before the JSON → do what its message says. `public/` can now mix old and new clips, so run the same command again before you render. If the voice is missing or memory stays low, tell the user and wait.
+
+Keep `~/voice-samples/` and the clips on this machine, out of every repository and upload. Use the voice only for the user's own videos.
+
+Add each clip as an `<Audio>` node with the path `/<topic>-beat-N.wav`, read its length with `getDuration()` after a short `waitFor`, and let that length set the beat and its caption.
 
 Every caption obeys the facts file: a fact marked *inferred* is said as inferred ("likely", "can"), never as certain.
 

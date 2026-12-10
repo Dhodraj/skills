@@ -28,14 +28,5 @@
     "@revideo/vite-plugin": "^0.11.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@ffmpeg-installer/darwin-arm64",
-      "@ffprobe-installer/darwin-arm64",
-      "@revideo/telemetry",
-      "esbuild",
-      "puppeteer"
-    ]
   }
 }
