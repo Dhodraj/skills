@@ -1,0 +1,16 @@
+teaching/explain-it-my-way/SKILL.md
+  h_58f6c52efce567 20,22,28-29,37,46-47,79-80,82
+teaching/explain-it-my-way/references/video.md
+  h_58f6c52efce567 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "68bd67541f70aec21195064b388fe38e06c07398",
+  "prompts": {},
+  "humans": {
+    "h_58f6c52efce567": {
+      "author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
