@@ -273,7 +273,9 @@ def cmd_build(a):
             for b in bad:
                 print(f"FAIL {name}: {b}")
         sys.exit(1)
-    open(a.o, "w", encoding="utf-8").write(out)
+    tmp = a.o + ".tmp"
+    open(tmp, "w", encoding="utf-8").write(out)
+    os.replace(tmp, a.o)  # a killed build leaves no half-written page
 
 
 def cmd_check(a):
@@ -310,6 +312,10 @@ def self_test():
         assert not ok(re.sub(r'<details class="card" ' + last + r'.*?</details>', "", page, count=1, flags=re.S))
         assert not ok(page + "<pre><span>+DB_PASSWORD=hunter22</span></pre>")
         assert not ok(page.replace("<b>2</b>", "<b>3</b>", 1))
+        assert not ok(page + "{{X}}")
+        assert not ok(page + '<svg viewBox="0 0 1 1"><rect fill="#ff0000"/></svg>')
+        assert not ok(page + '<svg><rect/></svg>')
+        assert not ok(page.replace('id="c2"', 'id="c3"', 1))
         bad_src = json.loads(json.dumps(data)); bad_src["cards"][0]["findings"][0]["src"] = "no/such/file.py:3"
         assert not ok(page, bad_src)
     assert "s3cretValue" not in mask("+DB_PASSWORD=s3cretValue")
