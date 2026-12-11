@@ -42,36 +42,6 @@ look picked by eye from live variants before any code is written.
 One of those stages is a hard stop. On a new surface, the agent does not
 build past a look that nobody picked.
 
-## The same prompt, with and without the skill
-
-> Build a data platform observability console. It should show pipeline runs,
-> data lineage, table freshness, and incidents.
-
-Same model, same prompt. Once on a stock install, once with `design-the-ui`.
-This is the first thing each screen tells an on-call engineer.
-
-**Without the skill:** four equal tiles. No tile says what to do now.
-
-![Without the skill: four equal tiles for success rate, runs, tables breaching SLA and open incidents](../shared/docs/images/first-glance-without.png)
-
-**With the skill:** one fact, the reason it matters, and two actions.
-
-![With the skill: 4 tables past their deadline, so the 09:00 finance pack is not safe](../shared/docs/images/first-glance-with.png)
-
-A browser measured both pages at 1440 px:
-
-| Measured in the browser | Without | With |
-|---|---|---|
-| Text below its contrast floor | 23 | 0 |
-| Text under 12 px | 47 | 0 |
-| Console errors on load | 1 | 0 |
-| Level 1 heading | 1 | 0 (a miss) |
-
-The last row went the wrong way. This is one run per arm, not a benchmark,
-and it ran an earlier version of the skill. The full screens, the method and
-every caveat are in
-[the A/B write-up](../shared/docs/research/ab-test.md).
-
 ## Sources and what the agent may copy
 
 42 curated design sources, each with a reuse tier. Each licence was read at
@@ -163,8 +133,7 @@ side by side.
 - The Storybook path in `review-the-ui` has not been run against a real
   Storybook.
 - `pnpm dlx @google/design.md lint` has not been run against a file these
-  skills generated. The one at `shared/demo/ab/with-skill/DESIGN.md` was written
-  without network access.
+  skills generated.
 - No component has been installed into a project through `find-a-component`, and no
   application with a dev server, sign-in and live data has been driven.
 - Walking a journey is not customer research. It finds friction. It says

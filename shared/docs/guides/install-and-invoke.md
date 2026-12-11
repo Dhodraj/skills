@@ -65,8 +65,7 @@ shared/
     link-skills.sh                 symlink every skill into the local skill directories
     list-skills.sh                 print every SKILL.md path
   brand/
-    banner.svg                     the README banner
-    social-preview.png             the same design, for GitHub's social preview
+    social-preview.png             the image GitHub shows when the repo is shared
   docs/
     decisions/
       adr-0001-architecture.md     why this shape
@@ -78,11 +77,9 @@ shared/
       maintenance.md               adding a source, refreshing the research
     research/
       source-research.md           every supplied url, read on 2026-10-27, with four later rounds
-      ab-test.md                   one prompt built with and without design-the-ui
       testing-report.md            what was run and what came back
     images/                        figures the docs and READMEs show
   demo/
-    ab/                            the two A/B builds and their screenshots
     console/
       console.html                 a dispatch console built through the stages
       landing.html                 its public page, same direction
