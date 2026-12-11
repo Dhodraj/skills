@@ -19,7 +19,7 @@ You can also name it.
 - [`see-the-change`](see-the-change/SKILL.md): turn a pull request, branch or
   commit range into one local page that sorts what changed into review cards,
   each with a picture and its proof, code last. A video on request.
-  Example: [the page for commit 6eaa38b](../examples/see-the-change-6eaa38b.html).
+  Example: [the page for commit 6eaa38b](https://dhodraj.github.io/skills/examples/see-the-change-6eaa38b.html).
 
 ## User-invoked
 
