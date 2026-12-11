@@ -5,7 +5,10 @@ Usage: python3 -I check_page.py page.html FINDINGS.json --repo REPO --base BASE 
 
 Prints "ok <check>" or "FAIL <reason>" per check. Exit 1 on any FAIL.
 """
-import json, re, subprocess, sys
+import html, json, re, subprocess, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from build_page import mask
 
 HEX = re.compile(r"(?<!&)#[0-9a-fA-F]{3,8}\b")
 
@@ -41,7 +44,7 @@ def check(page, data, repo, base, head):
             m = re.match(r"([\w./@+-]+):\d+", f["src"])
             if not m:
                 continue
-            gone = f.get("at") == "base" or (f.get("at") != "head" and re.search(r"removed|deleted", f["title"] + " " + f["why"], re.I))
+            gone = f.get("at") == "base"
             rev = base if gone else head
             if rev == "ROOT" or not exists(repo, rev, m[1]):
                 bad.append(f"card {n}: {m[1]} not found at {'BASE' if gone else 'HEAD'}")
@@ -53,6 +56,9 @@ def check(page, data, repo, base, head):
         if HEX.search(s):
             bad.append(f"svg has fixed colour {HEX.search(s)[0]}")
     res.append(("svg viewBox and no fixed colour", bad))
+    text = html.unescape(re.sub(r"<[^>]+>", "\n", page))
+    leaks = [f"text line {i}" for i, l in enumerate(text.splitlines(), 1) if mask(l) != l]
+    res.append(("no unmasked secret value", [f"value after {x!r}" for x in leaks[:5]]))
     return res
 
 
@@ -79,6 +85,7 @@ def self_test():
     assert not ok(page + '<svg viewBox="0 0 1 1"><rect fill="#ff0000"/></svg>')
     assert not ok(page + '<svg><rect/></svg>')
     assert not ok(page.replace('id="c2"', 'id="c3"', 1))
+    assert not ok(page + "<pre><span>+DB_PASSWORD=hunter22</span></pre>")
     data["cards"][0]["findings"][0]["src"] = "no/such/file.py:3"
     assert not ok(page)
     print("check_page.py self-test ok")

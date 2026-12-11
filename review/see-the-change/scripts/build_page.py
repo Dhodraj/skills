@@ -93,6 +93,25 @@ def git(repo, *a):
                           errors="replace", check=True).stdout
 
 
+# A value after a secret-looking name, a URL password, a Bearer token, or a long quoted literal mixing letters and digits.
+# shortcut: one line at a time, so PEM blocks and positional arguments (new PDO($dsn, "root", "pw")) are not caught; add stateful masking if those appear.
+NAME = r"[\w.-]*(?:pass(?:wd|word)?|pwd|secret|token|api[_-]?key|private[_-]?key|access[_-]?key|auth[_-]?key|signing[_-]?key|creds?|credentials?|dsn)(?:[_-]?key)?"
+SECRET_RE = re.compile(r"""(?ix)
+    (\b""" + NAME + r"""\b(?:["']\]?\s*(?:,|=>|[:=](?!=))|\s*(?:=>|[:=](?!=)))\s*)
+    ((["'])[^"'\n]+\3|[\[{].*$|[^\s"'(),;]+(?=\s*[,;]?\s*(?:\#.*|//.*)?$))""")
+URL_RE = re.compile(r"(\b[a-z][\w+.-]*://[^\s/:@]+:)[^\s/@]+(@)", re.I)
+BEARER_RE = re.compile(r"(\b(?:Bearer|Basic)\s+)[\w+/=.-]{8,}", re.I)
+LONG_RE = re.compile(r"""(["'])(?![0-9a-fA-F-]+\1)(?![\w.-]+/[\w./-]+\1)(?=[^"'\s]*\d)(?=[^"'\s]*[A-Za-z])([^"'\s]{24,})\1""")
+
+
+def mask(line):
+    """Replace secret values in one diff line with <redacted>; the page must never carry them."""
+    line = SECRET_RE.sub(lambda m: m[1] + (m[3] + "<redacted>" + m[3] if m[3] else "<redacted>"), line)
+    line = URL_RE.sub(r"\1<redacted>\2", line)
+    line = BEARER_RE.sub(r"\1<redacted>", line)
+    return LONG_RE.sub(lambda m: m[1] + "<redacted>" + m[1], line)
+
+
 def code_section(repo, base, head, proven_src):
     base = EMPTY_TREE if base == "ROOT" else base
     chunks = re.split(r"(?m)^diff --git ", git(repo, "diff", "-M", "--no-color", base, head))[1:]
@@ -125,7 +144,7 @@ def code_section(repo, base, head, proven_src):
             st = "submodule" if sub else "binary"
         else:
             shown = hunks[:300]
-            spans = "".join(f'<span class="{"a" if l.startswith("+") else "d" if l.startswith("-") else "h" if l.startswith("@@") else ""}">{E(l)}</span>' for l in shown)
+            spans = "".join(f'<span class="{"a" if l.startswith("+") else "d" if l.startswith("-") else "h" if l.startswith("@@") else ""}">{E(mask(l))}</span>' for l in shown)
             if len(hunks) > 300: spans += f'<span class="h">… {len(hunks) - 300} more lines</span>'
             body, st = f"<pre>{spans}</pre>", f"+{add} −{dele}"
         first = 0 if (new in proven_src or old in proven_src) else 1
@@ -184,6 +203,14 @@ def self_test():
                     lambda: data["cards"].pop(), lambda: data["cards"][0]["findings"][0].update(mark="x")):
             try: bad(); build(data, "HEAD~1", "HEAD", d); assert False, "no exit"
             except SystemExit as e: assert e.code == 2
+    assert "s3cretValue" not in mask("+DB_PASSWORD=s3cretValue")
+    assert "abc123" not in mask("+  'api_key' => 'abc123xyz',")
+    assert "Zx9" not in mask('+$k = "Zx9aQ2mN7pL4kR8tW1yV6bC3";')
+    assert mask("+is_deleted = false") == "+is_deleted = false"
+    assert "hunter2" not in mask('+CREDS_KEY=[["u", "hunter2_A"]]')
+    assert mask("+if user.password == h:") == "+if user.password == h:"
+    assert "hunter2" not in mask("+u=postgres://a:hunter2@h/db")
+    assert "hunter2" not in mask('+define("DB_PASSWORD", "hunter2");')
     print("build_page.py self-test ok")
 
 
