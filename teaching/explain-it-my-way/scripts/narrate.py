@@ -12,12 +12,14 @@ again, up to TRIES times, and the closest reading is kept. Prints JSON; "check"
 lists each clip that still differs. Everything runs on this Mac. The voice is ref.wav, with
 its exact words in ref.txt, in $VOICE_DIR (default ~/voice-samples/voice).
 """
-import argparse, difflib, gc, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+import argparse, gc, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # python3 -I drops the script folder
+from captions import match, read_captions
 
 TTS = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
 STT = "mlx-community/whisper-large-v3-turbo"
 TRIES = 5
-SOUND_ALIKE = {"cash": "cache", "clawed": "claude"}  # the recogniser cannot tell these apart
 MIN_FREE = 15  # percent of memory; below this the Mac starts to stall
 
 
@@ -26,11 +28,6 @@ def check_memory(floor=MIN_FREE):
     free = int(re.search(r"free percentage: (\d+)%", out)[1])
     if free < floor:
         sys.exit(f"Stopped: only {free}% of memory is free. Close some apps and run again.")
-
-
-def words(text):
-    found = re.findall(r"[a-z0-9']+", text.lower().replace("%", " percent"))
-    return [SOUND_ALIKE.get(w, w) for w in found]
 
 
 def loudness(src, dst):
@@ -53,7 +50,7 @@ def main():
     for f in (voice / "ref.wav", voice / "ref.txt"):
         if not f.is_file():
             sys.exit(f"No voice: {f} is missing.")
-    texts = [c["caption"] if isinstance(c, dict) else c for c in json.load(open(a.captions))]
+    texts = read_captions(a.captions)
     beats = a.only or list(range(1, len(texts) + 1))
     if bad := [n for n in beats if not 1 <= n <= len(texts)]:
         sys.exit(f"No such beat: {bad}. The file has {len(texts)} captions.")
@@ -92,9 +89,9 @@ def main():
             gc.collect(); mx.clear_cache()  # one model in memory at a time
             for n in todo:
                 heard = listen(pathlib.Path(tmp) / f"{n}.wav")
-                match = difflib.SequenceMatcher(None, "".join(words(heard)), "".join(words(texts[n - 1])), autojunk=False).ratio()  # spacing does not count
-                if n not in best or match > best[n][0]:
-                    best[n] = match, heard
+                score = match(heard, texts[n - 1])
+                if n not in best or score > best[n][0]:
+                    best[n] = score, heard
                     shutil.copyfile(pathlib.Path(tmp) / f"{n}.wav", a.public / f"{a.topic}-beat-{n}.wav")
             ModelHolder.model = None
             gc.collect(); mx.clear_cache()

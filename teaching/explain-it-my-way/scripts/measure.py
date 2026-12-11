@@ -1,7 +1,10 @@
 """Usage: python3 -I measure.py html PAGE | svgs PAGE | prose PAGE | captions FILE   (prints JSON). Reads only; executes nothing."""
-import sys, re, json, statistics as st
+import sys, re, json, pathlib, statistics as st
 from collections import Counter
 from html.parser import HTMLParser
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # python3 -I drops the script folder
+import captions as cap
 
 def pct(xs, p):
     xs = sorted(xs)
@@ -9,9 +12,6 @@ def pct(xs, p):
 
 def wstats(xs):
     return {"n": len(xs), "median": st.median(xs) if xs else None, "p90": pct(xs, .9), "max": max(xs) if xs else None}
-
-def words(t):
-    return len(re.sub(r'<[^>]+>', ' ', t).replace('&amp;', '&').split())
 
 # ---------- HTML (static pages) ----------
 VOID = {'br','hr','img','input','meta','link','area','base','col','embed','source','track','wbr'}
@@ -120,12 +120,10 @@ def prose(f):
 MAX_CAPTION_WORDS = 16
 
 def captions(f):
-    items = json.load(open(f, encoding='utf8'))
     fail = []
-    for i, c in enumerate(items, 1):
-        text = c['caption'] if isinstance(c, dict) else c
+    for i, text in enumerate(cap.read_captions(f), 1):
         sents = [x for x in re.split(r'(?<=[.!?])\s+', text.strip()) if x.strip()]
-        n = len(text.split())
+        n = len(cap.words(text))
         if len(sents) > 1: fail.append({"line": i, "why": "%d sentences" % len(sents), "text": text})
         if n > MAX_CAPTION_WORDS: fail.append({"line": i, "why": "%d words" % n, "text": text})
     return {"limits": {"sentences": 1, "words_max": MAX_CAPTION_WORDS}, "fail_count": len(fail), "fail": fail}
