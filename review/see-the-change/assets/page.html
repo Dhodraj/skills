@@ -85,9 +85,10 @@ svg .src{fill:var(--text-3)}
 .ba .fig svg{min-width:0}
 .body.stack{grid-template-columns:minmax(0,1fr)}
 .body.stack .finds{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-@media (max-width:900px){.ba{grid-template-columns:1fr}}
+@media (max-width:900px){.ba{grid-template-columns:1fr}.ba .fig svg{min-width:520px}}
 .head{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.head span{font-size:14px;color:var(--text-2);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
 .fig .was{margin-top:10px}.fig .was>summary{cursor:pointer;font-size:14px;color:var(--text-2)}
+.legend{margin:16px 0 0;font-size:14px;color:var(--text-3)}.legend .mk{margin-left:12px}.legend .mk:first-child{margin-left:0}
 </style><script>
 (function(){var k='stc-theme',r=document.documentElement,s=localStorage.getItem(k);if(s)r.dataset.theme=s;
 document.addEventListener('click',function(e){if(!e.target.closest('.theme'))return;
@@ -102,6 +103,7 @@ var n=cur==='light'?'dark':'light';r.dataset.theme=n;localStorage.setItem(k,n);}
 <p class="what">{{WHAT}}</p>
 <div class="head">{{HEADER}}</div>
 </div><button class="theme" type="button">Light / dark</button></header>
+<p class="legend"><span class="mk proven">proven</span>a command shows it <span class="mk read">read</span>the code shows it <span class="mk open">open</span>needs what the review could not see</p>
 <nav class="bar">{{BAR}}<a class="chip" href="#code">Code <b>↓</b></a></nav>
 <!--
 HEADER: one <span> per fact, e.g. <span>install.sh changed 43 times in 180 days</span>

@@ -51,6 +51,8 @@ Fill `assets/page.html`:
 
 Save as `review/<PR, branch or short commit>.html`, or where the user says. In a repo, add `review/` to `.git/info/exclude`.
 
+In every value you fill in, write `{` as `&#123;`.
+
 Done when no `{{` is left in the page.
 
 ## 5. Check
