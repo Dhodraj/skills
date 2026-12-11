@@ -14,7 +14,7 @@ leaves its place empty, so the Before and After panels keep every part in the sa
   stack     parts [[n, state, name]], total_label
 States: same add del mod mv open bad (boxes); pass fail none open (matrix cells); ok bad open (timeline dots).
 """
-import html, json, re, sys
+import html, json, re, sys, textwrap
 
 W = 960
 
@@ -29,11 +29,27 @@ def svg(h, body, label):
             '<path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>' + body + "</svg>")
 
 
+def fit(text, px, char, most=3):
+    """Wrap text to the box width; SVG text never wraps itself. char is the average glyph width in px."""
+    lines = textwrap.wrap(str(text), max(int(px / char), 4)) or [""]
+    if len(lines) > most:
+        lines = lines[:most]; lines[-1] = lines[-1][: max(len(lines[-1]) - 1, 1)] + "…"
+    return lines
+
+
+def tlines(x, y, lines, cls, lh=18):
+    return f'<text x="{x}" y="{y}" class="{cls}">' + "".join(f'<tspan x="{x}" dy="{0 if i == 0 else lh}">{E(l)}</tspan>' for i, l in enumerate(lines)) + "</text>"
+
+
+SANS, MONO, SMALL = 8.2, 8.3, 6.9  # average glyph widths at the page's .t, .mono and .t3 sizes
+
+
 def node(x, y, w, h, state, kind, title, sub=""):
     s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" class="nd {E(state)}"/>'
     s += f'<text x="{x+14}" y="{y+20}" class="k {E(state)}">{E(kind)}</text>'
-    s += f'<text x="{x+14}" y="{y+42}" class="t {state}">{E(title)}</text>'
-    if sub: s += f'<text x="{x+14}" y="{y+62}" class="t3">{E(sub)}</text>'
+    t = fit(title, w - 28, SANS, 2)
+    s += tlines(x + 14, y + 40, t, f"t {E(state)}")
+    if sub: s += tlines(x + 14, y + 40 + 18 * len(t) + 2, fit(sub, w - 28, SMALL, 1), "t3")
     return s
 
 
@@ -42,7 +58,7 @@ def edge(x1, y1, x2, y2, state=""):
     return f'<path d="M{x1} {y1}C{mx} {y1} {mx} {y2} {x2} {y2}" class="eg {E(state)}" marker-end="url(#ar)"/>'
 
 
-def flow(s, nh=74, gap=22, top=40):
+def flow(s, nh=92, gap=22, top=40):
     cols = s["cols"]; ncol = len(cols); cw = (W - 40) / ncol; bw = cw - 70
     pos, body = {}, []
     rows = max(s.get("rows", 0), max(len(c) for c in cols))
@@ -65,18 +81,23 @@ def flow(s, nh=74, gap=22, top=40):
 
 def compare(s):
     left, right = s["left"], s["right"]
-    rh, top = 40, 54
-    n = max(len(left), len(right)); h = top + n * (rh + 8) + 20
+    top, gap = 54, 8
+    n = max(len(left), len(right))
     bw = (W - 40 - 60) / 2; xr = W - 20 - bw
+    cell = lambda rows, i: fit(rows[i][1], bw - 28, MONO) if i < len(rows) and rows[i] else []
+    hs = [22 + 18 * max(len(cell(left, i)), len(cell(right, i)), 1) for i in range(n)]
     b = [f'<text x="20" y="26" class="k">{E(s.get("lt", "Before"))}</text><text x="{xr}" y="26" class="k">{E(s.get("rt", "After"))}</text>']
     for x, rows in ((20, left), (xr, right)):
-        for i, r in enumerate(rows):
-            if r is None: continue
-            y = top + i * (rh + 8)
-            b.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{rh}" rx="6" class="nd {E(r[0])}"/><text x="{x+14}" y="{y+25}" class="t mono">{E(r[1])}</text>')
-    my = top + (n * (rh + 8)) / 2 - 4
+        y = top
+        for i in range(n):
+            r = rows[i] if i < len(rows) else None
+            if r is not None:
+                b.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{hs[i]}" rx="6" class="nd {E(r[0])}"/>' + tlines(x + 14, y + 25, cell(rows, i), "t mono"))
+            y += hs[i] + gap
+    h = top + sum(hs) + gap * n + 12
+    my = top + (sum(hs) + gap * (n - 1)) / 2
     b.append(edge(20 + bw + 8, my, xr - 8, my))
-    if s.get("link"): b.append(f'<text x="{W/2}" y="{my-14}" text-anchor="middle" class="t3">{E(s["link"])}</text>')
+    if s.get("link"): b.append(f'<text x="{W/2}" y="{my-12}" text-anchor="middle" class="t3">{E(s["link"])}</text>')
     return svg(h, "".join(b), s["label"]), h
 
 
@@ -146,15 +167,24 @@ def stack(s):
 
 def listing(s):
     items = s["items"]
-    rh, top = 54, 40 if s.get("heading") else 14
-    h = top + max(s.get("n", 0), len(items)) * (rh + 10) + 6
-    b = [f'<text x="20" y="24" class="k">{E(s["heading"])}</text>'] if s.get("heading") else []
-    for i, it in enumerate(items):
-        if it is None: continue
+    top, gap = (40 if s.get("heading") else 14), 10
+    rows = []
+    for it in items:
+        if it is None:
+            rows.append(None); continue
         st, t, sub = (list(it) + [""])[:3]
-        y = top + i * (rh + 10)
-        b.append(f'<rect x="20" y="{y}" width="{W-40}" height="{rh}" rx="8" class="nd {E(st)}"/><text x="36" y="{y+23}" class="t {st}">{E(t)}</text>')
-        if sub: b.append(f'<text x="36" y="{y+42}" class="t3">{E(sub)}</text>')
+        rows.append((st, fit(t, W - 72, SANS, 2), fit(sub, W - 72, SMALL, 2) if sub else []))
+    hs = [max(54, 22 + 18 * len(r[1]) + 16 * len(r[2])) if r else 54 for r in rows]
+    hs += [54] * (s.get("n", 0) - len(hs))
+    h = top + sum(hs) + gap * len(hs) + 6
+    b = [f'<text x="20" y="24" class="k">{E(s["heading"])}</text>'] if s.get("heading") else []
+    y = top
+    for i, r in enumerate(rows):
+        if r:
+            st, t, sub = r
+            b.append(f'<rect x="20" y="{y}" width="{W-40}" height="{hs[i]}" rx="8" class="nd {E(st)}"/>' + tlines(36, y + 23, t, f"t {E(st)}"))
+            if sub: b.append(tlines(36, y + 23 + 18 * len(t), sub, "t3", 16))
+        y += hs[i] + gap
     return svg(h, "".join(b), s["label"]), h
 
 
@@ -188,6 +218,9 @@ def self_test():
     a = render({"kind": "listing", "label": "l", "items": [["same", "t", ""], None]}, 600)
     b = render({"kind": "listing", "label": "l", "items": [["same", "t", ""], ["add", "u", ""]]}, 600)
     assert a.split('viewBox="0 0 600 ')[1].split('"')[0] == b.split('viewBox="0 0 600 ')[1].split('"')[0]
+    long = "PostgreSQL service speaks the same SOAP contract, numbers and dates"
+    out = render({"kind": "compare", "label": "c", "left": [["add", long]], "right": [["open", "x"]]}, 960)
+    assert out.count("<tspan") >= 2, "long compare text must wrap"
     print("draw.py self-test ok")
 
 

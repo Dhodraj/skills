@@ -84,8 +84,8 @@ def figure(pic):
                 '</div><div class="fig after"><span class="lbl">After</span>' + draw.render(pic["after"], 600) + '</div></div>'), "stack"
     if "marked" in pic:
         return ('<div class="fig">' + draw.render(pic["marked"], 960) + '<details class="was"><summary>Show before</summary>' +
-                draw.render(pic["before"], 960) + '</details></div>'), ""
-    return '<div class="fig">' + draw.render(pic["single"], 960) + '</div>', ""
+                draw.render(pic["before"], 960) + '</details></div>'), "stack"
+    return '<div class="fig">' + draw.render(pic["single"], 960) + '</div>', "stack"  # full width keeps picture text readable
 
 
 def git(repo, *a):
