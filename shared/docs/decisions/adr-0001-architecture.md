@@ -135,7 +135,7 @@ Plus `scripts/check-sources.js` and `tests/run.sh`.
 - Superseded by [ADR 0003](adr-0003-pick-the-look-from-live-variants.md):
   nothing enforces `craft.md` or `gates.md`. Both are read at stage 7 and
   then relied on. The demo in `shared/demo/` was built to them by hand, and the
-  difference is visible against `shared/demo/console/console-plain.html`. An agent that
+  difference is visible against `shared/demo/bike-share/board-plain.html`. An agent that
   skips those files produces the plain version and still passes every
   automated check. `DESIGN.md` is the one exception, because
   `pnpm dlx @google/design.md lint` is a real gate with a non-zero exit code.

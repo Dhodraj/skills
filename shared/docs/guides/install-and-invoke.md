@@ -80,12 +80,12 @@ shared/
       testing-report.md            what was run and what came back
     images/                        figures the docs and READMEs show
   demo/
-    console/
-      console.html                 a dispatch console built through the stages
+    bike-share/
+      board.html                   a bike-share fleet board built through the stages
       landing.html                 its public page, same direction
-      console-shot.png             the console, used as the landing page's proof
-      console-plain.html           the same console before the craft pass
-      console-light.html           the craft pass before the dark band
+      board-shot.png               the board, used as the landing page's proof
+      board-plain.html             the same board before the craft pass
+      mock/                        the chosen variant's mock
 ```
 
 Some skills call skills from the mstack and pstack packages. The README's
@@ -93,12 +93,12 @@ Install section lists which. When one is missing, the skill does that step
 itself and says which skill was missing.
 
 `shared/demo/` is not part of the skill. It is what the skill produced, kept so the
-output can be looked at, and so `console-plain.html` can be put beside
-`console.html` to see what the craft pass changed. Serve it over HTTP — the
+output can be looked at, and so `board-plain.html` can be put beside
+`board.html` to see what the craft pass changed. Serve it over HTTP — the
 Playwright MCP server blocks `file:` urls:
 
 ```bash
-cd shared/demo/console && python3 -I -m http.server 8731 --bind 127.0.0.1
+cd shared/demo/bike-share && python3 -I -m http.server 8731 --bind 127.0.0.1
 ```
 
 ## Install
@@ -172,7 +172,7 @@ Or in plain words, which is what the descriptions are written for:
 
 | Say | What runs |
 |---|---|
-| "Build the run list screen for dispatchers" | the entry point, at screen depth |
+| "Build the station list screen for the fleet team" | the entry point, at screen depth |
 | "Find me a timeline component with expandable logs" | `find-a-component` |
 | "Does the signup flow work on a phone?" | `review-the-ui`, which walks it |
 | "Audit this dashboard" | `review-the-ui`, review-only |

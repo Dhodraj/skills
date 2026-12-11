@@ -192,8 +192,8 @@ arbitrary.
 
 **Known gap, recorded rather than fixed.** Nothing enforces this file. Stage
 9 tells the agent to check the built screen against it, then relies on that. The
-demo in `shared/demo/` was built to it by hand. `shared/demo/console/console-plain.html` is the
-same screen without it, and both pass every automated check. To close this,
+demo in `shared/demo/` was built to it by hand. `shared/demo/bike-share/board-plain.html` is the
+same screen without it. To close this,
 make the agent judge the result cold against a list of default looks before
 calling it done.
 

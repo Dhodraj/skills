@@ -143,18 +143,18 @@ Skip this only for a single static element. Write the journey down **before**
 opening the browser, so what you expected is recorded apart from what happened:
 
 ```
-JOURNEY: reassign a late run
-ENTRY:   /runs, signed in as a dispatcher, 40 open runs seeded
-GOAL:    the late run is assigned to another operator
-STEPS:   1 find the late run  2 open it  3 choose an operator  4 confirm
-MISTAKES TO TRY: confirm with nobody chosen; reassign a finished run;
+JOURNEY: send a van to a station about to run empty
+ENTRY:   /stations, signed in as a fleet lead, 40 stations seeded
+GOAL:    a van is sent to the station at risk
+STEPS:   1 find the station at risk  2 open it  3 choose a van  4 confirm
+MISTAKES TO TRY: confirm with no van chosen; send a van to a station that already has one on the way;
          lose the connection mid-save
 ```
 
 Then walk it, recording what the customer meets, not what the code intends:
 
 ```
-STEP 2: open the late run
+STEP 2: open the station at risk
   SEES:     <what is on screen, from the snapshot or the screenshot>
   EXPECTS:  <what a customer would assume happens next>
   HAPPENS:  <what actually happened>
@@ -283,10 +283,10 @@ Kind:   accessibility
 Principle: 1.4.1  (optional: the principles.md row the finding breaks)
 Found:  status is a coloured dot with no word or shape; green and amber
         measure 2.9:1 against the row background
-Why:    a colour-blind dispatcher cannot tell a late run from a running one,
+Why:    a colour-blind fleet lead cannot tell a station about to run empty from a healthy one,
         which is the screen's whole job
 Fix:    add the status word beside the dot and give each status its own shape
-Evidence: shots/1440-runs.png, measure-1440.json contrastFailures[3]
+Evidence: shots/1440-stations.png, measure-1440.json contrastFailures[3]
 ```
 
 One line each for Polish. Keep `Found` and `Why` to one or two lines. In a

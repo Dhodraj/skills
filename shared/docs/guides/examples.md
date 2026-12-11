@@ -4,8 +4,9 @@ Each shows what to say, what the skill does, and what comes back.
 
 ## 1. A new product surface
 
-> Build the operations console for Consign. Dispatchers watch runs against a
-> schedule and move the ones that are slipping.
+> Build the fleet board for Acme Bike Share. The fleet team watches stations
+> and sends rebalancing vans to the ones that will run empty or full within
+> the hour.
 
 **Depth**: a new surface, so stages 0 to 10 in full. Nothing is built until the
 user picks a live variant.
@@ -16,11 +17,11 @@ its repository or a brand file.
 **Stage 2** writes the outcome and criteria a browser can check:
 
 ```
-Outcome    A dispatcher sees which run is late and reassigns it without
-           leaving the list.
-Accept  1  The late count is the largest thing on the screen.
-        2  Every run's status is readable without colour.
-        3  At 375px every run's reassign control is reachable, no sideways
+Outcome    A fleet lead on shift sees which station will run empty or full
+           within the hour and sends a van to it without leaving the list.
+Accept  1  The at-risk count is the largest thing on the screen.
+        2  Every station's status is readable without colour.
+        3  At 375px every station's Send van control is reachable, no sideways
            scroll.
         4  The empty state says what to do first.
 ```
@@ -32,9 +33,9 @@ marked as sample. Each variant has its own layout, hierarchy and primary
 action:
 
 ```
-A  Control room   one dense table, late runs pinned on top, reassign in the row
-B  Timeline       runs on a schedule axis, the late ones drawn past their deadline
-C  Inbox          one late run at a time, with its reassign choices beside it
+A  Shortage list  one dense table sorted by time left
+B  City map       stations at risk on a map, plus a next-to-act list (the one picked)
+C  Van lanes      the next hour as a timeline, one lane per van
 ```
 
 The skill gives the address and stops. The user flips through the variants in
@@ -47,7 +48,7 @@ the project's own components. Last, every state from stage 4 is built: empty,
 one item, many, loading, partial failure, error, no permission.
 
 **Stages 8 and 9** start the application and walk the journey as a
-dispatcher. The review reads `gates.md`, `craft.md` and `markup.md`, and
+fleet lead. The review reads `gates.md`, `craft.md` and `markup.md`, and
 checks the built screen against them. It measures, then fixes in severity
 order until a pass finds nothing new.
 
@@ -56,7 +57,7 @@ what was not.
 
 ### The build matches the mock
 
-> Build the runs screen from the approved mock.
+> Build the station board from the approved mock.
 
 `match-the-prototype` lists every state from the mock and from the product,
 then builds from the mock's markup, styles and words. `plan.js` prints the
@@ -65,7 +66,7 @@ difference:
 
 ```
 | state | width | frame   | element         | prototype | product | difference                    |
-| many  | 1280  | settled | late count: font-size | 40px | 32px    | not the same                  |
+| many  | 1280  | settled | at-risk count: font-size | 40px | 32px    | not the same                  |
 | many  | 1280  | first   | first row       | drawn     | absent  | product lacks it              |
 ```
 
@@ -135,19 +136,19 @@ journey, and reports findings in severity order, each with its kind and its
 evidence:
 
 ```
-C1. Run status shown by colour alone  (.run-row .dot, 40 rows)  [accessibility]
+C1. Station status shown by colour alone  (.station-row .dot, 40 rows)  [accessibility]
 Found:  a coloured dot with no word or shape; amber measures 2.9:1 against
         the row background
-Why:    a colour-blind dispatcher cannot tell a late run from a running one,
+Why:    a colour-blind fleet lead cannot tell a station about to run empty from a healthy one,
         which is the screen's whole job
 Fix:    add the status word beside the dot, and give each status its own shape
 Evidence: .pxe-audit/shot-1440.png, measure-1440.json contrastFailures[3]
 
 W2. Twelve equal tiles, nothing dominant  (.tiles)  [product]
-Found:  twelve figures at one size; the late count is the fourth of twelve
-Why:    the screen does not say what to do first, so the dispatcher scans
+Found:  twelve figures at one size; the at-risk count is the fourth of twelve
+Why:    the screen does not say what to do first, so the fleet lead scans
         instead of acting
-Fix:    make the late count the dominant figure; the rest become one quiet row
+Fix:    make the at-risk count the dominant figure; the rest become one quiet row
 ```
 
 It ends with what is sound, so the next session does not undo it, and at most
@@ -168,9 +169,9 @@ STEP 1  hero "Start a 14-day trial"   -> moves to the form           friction no
 STEP 2  submit empty                  -> two messages beside their
                                          own fields, focus moves to
                                          the first                    friction none
-STEP 3  submit dispatch@yourdepot     -> "missing an @ or a domain",
+STEP 3  submit fleet@yourzone     -> "missing an @ or a domain",
                                          with an example              friction none
-STEP 4  submit a valid address        -> success, names the depot,
+STEP 4  submit a valid address        -> success, names the zone,
                                          says nothing is charged      friction none
 
 STATES: empty n/a · loading not reachable (no request) · error verified ·

@@ -11,7 +11,7 @@ are derived from them, and stage 10 reports against them.
 ### Business
 
 - What outcome should this produce for the business? Name it as something that
-  changes: fewer support tickets about late runs, a trial that reaches first
+  changes: fewer support tickets about empty stations, a trial that reaches first
   value, a plan upgrade.
 - Who is the intended customer, in their role, not as a demographic?
 - What makes this worth more to them than what they do today?

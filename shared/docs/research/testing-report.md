@@ -186,7 +186,7 @@ which made `@reui` unsearchable.
 ## Scenario B — an existing bad dashboard
 
 **Input**: `tests/fixtures/dashboard-before.html`, a plausible machine-built
-freight dispatch dashboard, served at `http://127.0.0.1:8731` because the
+operations dashboard, served at `http://127.0.0.1:8731` because the
 Playwright MCP server blocks `file:` urls.
 
 **Process**: measured with `scripts/measure.js` through `browser_evaluate` at
@@ -211,16 +211,16 @@ The worst contrast was `p.sub` at **2.44:1** where 4.5 is required, and the
 tile labels at **2.64:1**. The overflow traced to `table { min-width: 760px }`.
 
 **Found by looking, which the script cannot see**: twelve equal tiles with
-nothing dominant, so the screen does not say what to do first; run status
+nothing dominant, so the screen does not say what to do first; status
 carried by a coloured dot alone; two identical blue buttons side by side,
-"Create run" and "New run"; a grey placeholder image carrying nothing; and
-"Updated a while ago" where a dispatcher needs a time.
+"Create item" and "New item"; a grey placeholder image carrying nothing; and
+"Updated a while ago" where an operator needs a time.
 
 **Fixed**, in `tests/fixtures/dashboard-after.html`: status became a word
-plus its own shape, the table became one block per run below 760px, the greys
+plus its own shape, the table became one block per row below 760px, the greys
 were darkened, the two header controls and every row control were named and
 grown past 24px, the search field got a real label, the twelve tiles became
-one dominant figure — 38 runs are late — plus six quiet ones, the duplicate
+one dominant figure — 38 items are late — plus six quiet ones, the duplicate
 button went, the heading skip was closed, the type scale went from ten sizes
 to four, and the decorative image was removed rather than given alt text it
 did not deserve.
@@ -257,11 +257,11 @@ including the fact that the first fix caused it.
 
 ## Scenario D — a landing page and its conversion journey
 
-**Input**: a brief for a freight dispatch product, written into
+**Input**: a brief for an operations product, written into
 `tests/fixtures/landing.html`. The page's idea comes from the subject — the
-run sheet the dispatcher already keeps — rather than from the SaaS category,
+working sheet the operator already keeps — rather than from the SaaS category,
 and the page's one large figure is a real sheet rather than a stock
-illustration. Every run, depot and figure on it is sample content, and the
+illustration. Every item, zone and figure on it is sample content, and the
 footer says so. No customer, logo, quotation or statistic appears, because
 there are none.
 
@@ -271,8 +271,8 @@ there are none.
 |---|---|
 | Hero "Start a 14-day trial" | Moved to the trial form |
 | Submit empty | Rejected. Two messages beside their own fields, `aria-invalid="true"`, `aria-describedby` extended to the error, focus moved to the first bad field |
-| Submit `dispatch@yourdepot` | Rejected with "That address is missing an @ or a domain", and an example |
-| Submit a valid address and depot | Success state shown, form hidden, focus moved to the result, which names the depot and the address and says nothing is charged |
+| Submit `ops@yourzone` | Rejected with "That address is missing an @ or a domain", and an example |
+| Submit a valid address and zone | Success state shown, form hidden, focus moved to the result, which names the zone and the address and says nothing is charged |
 
 Console messages during the walk: **0 errors, 0 warnings**.
 
@@ -295,7 +295,7 @@ shadows.
    pushed the page to **444px in a 375px viewport**. Scoping the rule to
    desktop brought it to 413px — still scrolling, which showed the overflow
    was partly pre-existing and not only my own doing. The sheet now becomes
-   one block per run below 760px, as the dashboard does, and the document
+   one block per row below 760px, as the dashboard does, and the document
    width at 375 is **375**. The whole conversion journey was then walked
    again at 375 and still completes.
 
@@ -361,25 +361,24 @@ What was therefore **not** exercised: the approval gate at stage 3,
 component installation into a real project, and a build on a real stack with
 a dev server. These remain unverified.
 
-## Scenario A, second attempt — a dispatch console and its public page
+## Scenario A, second attempt — the first worked example's console and its public page
 
 Run after the first build was judged "fine, not great". The first attempt is
 recorded above as partly executed; this one starts from a direction rather
 than from repairing a bad fixture.
 
 **Direction, decided before any markup.** First an inventory of the subject:
-run sheets, depot clocks, planned against actual times, kraft and signal
+working sheets, zone clocks, planned against actual times, kraft and signal
 amber. From that: ink on warm paper, one accent, and display numerals
 carrying the hierarchy. The signature element on both surfaces is the
-product's own output, the planned window drawn against where the run has got
+product's own output, the planned window drawn against where the item has got
 to. Rejected by name: a dark theme as the default, and the grid of equal
 cards.
 
-**Built**: `shared/demo/console/console.html` and `shared/demo/console/landing.html`, one visual system
-across both. Two earlier states are kept beside them, so the difference can
-be looked at rather than described. `shared/demo/console/console-plain.html` is the console
-before the craft pass. `shared/demo/console/console-light.html` is the craft pass before the
-dark band.
+**Built**: the first worked example's console and landing page, since replaced by the bike-share board in `shared/demo/bike-share/`, one visual system
+across both. One earlier state is kept beside them, so the difference can
+be looked at rather than described. `shared/demo/bike-share/board-plain.html` is the plain board
+before the craft pass. The craft pass before the dark band is not kept.
 
 ### What the measurement found, and what only the look found
 
@@ -455,8 +454,8 @@ visible.
 - Landing, 375 × 812, with real clicks and typing. The hero action reaches
   the form. An empty submit is rejected, with a message beside each field,
   `aria-invalid` set, `aria-describedby` extended to the error, and focus
-  moved to the first bad field. `dispatch@yourdepot` is rejected with an
-  example. A valid submit reaches a success state that names the depot and
+  moved to the first bad field. `ops@yourzone` is rejected with an
+  example. A valid submit reaches a success state that names the zone and
   says nothing is charged. Console: **0 errors, 0 warnings**.
 - The landing page's live element, driven at 07:00, 11:00, 16:00 and 20:00.
   The headline count reads "every run will make its window", then "1 run will
@@ -495,6 +494,6 @@ visible.
   content and not the routing.
 - **`references/craft.md` is unenforced.** The demo was built to it by hand.
   Nothing checks that a later session reads it, and an agent that skips it
-  produces `console-plain.html`, which passes every automated check.
+  produces the plain version.
 - **Simulation is not research.** Everything above is a walk by an agent. It
   found friction. It says nothing about what customers do.

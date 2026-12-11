@@ -116,11 +116,11 @@ the user picks a variant.
 Look at the demo yourself:
 
 ```bash
-cd ../shared/demo/console && python3 -m http.server 8731
-# then open http://127.0.0.1:8731/console.html
+cd ../shared/demo/bike-share && python3 -m http.server 8731
+# then open http://127.0.0.1:8731/board.html
 ```
 
-`shared/demo/console/console-plain.html` is the same console before the craft pass. Put them
+`shared/demo/bike-share/board-plain.html` is the same board before the craft pass. Put them
 side by side.
 
 ## Limits
@@ -139,5 +139,5 @@ side by side.
 - Walking a journey is not customer research. It finds friction. It says
   nothing about what customers do.
 
-Every figure, run, depot and customer in `shared/demo/` is sample data, and the pages
+Every figure, station, zone and customer in `shared/demo/` is sample data, and the pages
 say so on their own face.

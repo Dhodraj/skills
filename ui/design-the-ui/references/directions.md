@@ -26,9 +26,9 @@ each in four lines:
 
 ```
 NAME        Control room
-STRUCTURE   One dense table; late runs pinned on top; reassign inside the row
+STRUCTURE   One dense table; stations about to run empty pinned on top; send van inside the row
 DENSITY     High. 32px rows, hairlines, no card ever
-SIGNATURE   The late count is the largest thing on the screen, always
+SIGNATURE   The at-risk count is the largest thing on the screen, always
 ```
 
 Rules for the three:
@@ -195,7 +195,7 @@ and mixing them is why design feedback gets ignored:
 6. **Implementation** — the code behind one of the above.
 
 Then recommend a specific change and say which customer problem it removes.
-"Improve the hierarchy" is not a recommendation. "Make the late-run count the
+"Improve the hierarchy" is not a recommendation. "Make the at-risk count the
 one dominant figure, drop the other eleven tiles to a single row of labels"
 is. `review-the-ui` holds the severity model and the report format.
 

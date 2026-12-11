@@ -83,11 +83,11 @@ pnpm dlx @google/design.md lint DESIGN.md
 [references/product-thinking.md](references/product-thinking.md) holds the
 method. Write the outcome as something observable:
 
-> A dispatcher with 40 open runs can see which run is late and reassign it
-> without leaving the list.
+> A fleet lead with 40 stations on the board can see which station will run
+> empty within the hour and send a van to it without leaving the list.
 
 Then acceptance criteria, each checkable in a browser. "Looks good" is not one.
-"At 375px every run's status and its reassign control are reachable without
+"At 375px every station's status and its send-van control are reachable without
 horizontal scrolling" is. Where there is no evidence, write the assumption and
 label it.
 

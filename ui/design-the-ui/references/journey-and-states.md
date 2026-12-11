@@ -10,11 +10,11 @@ the gap the customer will fall into.
 
 | # | The customer does | They know | They must decide | They see | Can go wrong |
 |---|---|---|---|---|---|
-| 0 | Trigger: a run goes late | an alert arrived | whether it matters | the alert | the alert is noise |
-| 1 | opens the run list | the run id | which run is late | 40 rows | late is not visible |
-| 2 | opens the run | its id and state | who to reassign to | operator list | nobody is free |
-| 3 | confirms | the new operator | nothing | a confirmation | the save fails |
-| 4 | after | it is reassigned | what next | the updated row | no sign it worked |
+| 0 | Trigger: a station is about to run empty | an alert arrived | whether it matters | the alert | the alert is noise |
+| 1 | opens the station list | the station id | which station is about to run empty | 40 rows | the risk is not visible |
+| 2 | opens the station | its id and state | which van to send | van list | no van is free |
+| 3 | confirms | the chosen van | nothing | a confirmation | the save fails |
+| 4 | after | the van is sent | what next | the updated row | no sign it worked |
 
 Then answer three questions about the whole journey:
 
@@ -87,7 +87,7 @@ state, not the populated screenshot in the design. Check:
 Turn each row of the table into something checkable in a browser. These are
 what stage 10 reports against.
 
-Good: "At 375px, a dispatcher can see which of 40 runs is late and reach its
-reassign control without horizontal scrolling."
+Good: "At 375px, a fleet lead can see which of 40 stations will run empty and
+reach its send-van control without horizontal scrolling."
 
-Not: "The run list is clear and easy to use."
+Not: "The station list is clear and easy to use."
