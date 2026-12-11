@@ -1,0 +1,11 @@
+{
+  "name": "dhodraj-skills-tests",
+  "private": true,
+  "description": "Test setup for the skills in this repo. No skill folder ships it.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

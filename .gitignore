@@ -13,3 +13,6 @@
 
 # trail cache, written per folder on this machine.
 /graft/.cache/
+
+# Test dependencies.
+/node_modules/
