@@ -11,6 +11,7 @@ consider writing one.
 
 ## Triggers
 
+- `<this skill's folder>/../design-the-ui/` missing → stop and tell the user to install `design-the-ui`. The registry search runs its `find-components.js`, and the tiers come from its `sources.json`.
 - Tempted to write the component from scratch → only after naming each candidate read and why it failed.
 - A script needs a project-specific setting → pass it as a flag. Never edit the script's file, nor its installed copy under `~/.claude/skills/`.
 - The project already has one that is close → use or extend it. A second copy of a component the product already has is a defect, not a choice.
