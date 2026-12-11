@@ -1,0 +1,19 @@
+shared/demo/bike-share/mock/city-map-2026-12-12.html
+  s_a78b65d303c009::t_c0187e8f240bd7 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a1d25503c0da07145f6672613366fcd27a73d753",
+  "prompts": {},
+  "sessions": {
+    "s_a78b65d303c009": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90630e32-b153-4b2a-9163-a35795c44958",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
