@@ -7,6 +7,7 @@ description: "Review an existing UI, or what a change did to one, and report har
 
 ## Triggers
 
+- `<this skill's folder>/../design-the-ui/` missing → stop and tell the user to install `design-the-ui`. This skill runs its scripts and reads its references.
 - Asked to "review", "audit", "critique", "what is wrong with" or "is this ready" → review only. Change no files, however bad the findings. Where fixing is the obvious next step, finish the report and offer it.
 - Asked to "review and fix", "find and fix" or "improve", or the user says yes to the offer → review and fix (section 11).
 - The request names no scope, and the tree is dirty or ahead of its base → ask whether they mean the surface or the change. The two reports are not interchangeable.

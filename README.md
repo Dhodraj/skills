@@ -46,7 +46,8 @@ Install one skill with [APM](https://github.com/microsoft/apm):
 apm install -g Dhodraj/skills/review/tear-it-apart
 ```
 
-Change the path for another skill. Add `#<commit>` to pin a version. Without
+Change the path for another skill. Add `#<commit>` to pin a version. `review-the-ui` and `find-a-component`
+run scripts from `design-the-ui`, so install it with them. Without
 APM, clone the repo and copy a skill folder into `~/.claude/skills/`. The full
 setup is in [install and invoke](shared/docs/guides/install-and-invoke.md).
 
