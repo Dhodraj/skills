@@ -1,19 +1,23 @@
-"""Build the review page from a findings file, so the layout never depends on hand-written HTML.
+"""Build the review page from a findings file, check it, and write it only when every check passes.
 
-Usage: python3 -I build_page.py FINDINGS.json BASE HEAD --repo REPO > page.html
-       python3 -I build_page.py --self-test
+Commands:
+  python3 -I page.py build FINDINGS.json BASE HEAD --repo REPO -o PAGE
+      Build the page, run the checks, write PAGE. A failed check prints FAIL lines, writes nothing, exits 1.
+  python3 -I page.py check PAGE FINDINGS.json --repo REPO --base BASE --head HEAD
+      Re-check an existing page. Prints "ok <check>" or "FAIL <reason>" per check. Exit 1 on any FAIL.
+  python3 -I page.py --self-test
 
 FINDINGS.json: {"title", "meta", "what", "header": [..], "not_checked": [..],
-  "cards": [{"n": 1..12, "state": "hit|none|nc", "note": "text for none and nc",
+  "cards": [{"n": 1..N, "state": "hit|none|nc", "note": "text for none and nc",
              "picture": {"before": SPEC, "after": SPEC} | {"single": SPEC} | {"marked": SPEC, "before": SPEC} | null,
              "findings": [{"mark": "proven|read|open", "title", "why", "src", "at"?}]}]}
 title, meta, what, header, notes, titles and why are page text; write `x` for code.
 src: "path:line", then " · command" for a Proven finding. The path is checked at HEAD,
 or at BASE when "at" is "base" (cite removed lines that way).
-SPEC is a draw.py picture spec. Card names and questions come from references/cards.md.
+SPEC is a draw.py picture spec. Card names, questions and the card count (N) come from references/cards.md.
 Exits 2 on a bad findings file or an unfilled placeholder.
 """
-import collections, html, json, os, re, subprocess, sys, tempfile
+import argparse, collections, html, json, os, re, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,10 +26,11 @@ import draw
 
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 MARKS = ["proven", "read", "open"]
+HEX = re.compile(r"(?<!&)#[0-9a-fA-F]{3,8}\b")
 
 
 def fail(msg):
-    print(f"build_page: {msg}", file=sys.stderr)
+    print(f"page: {msg}", file=sys.stderr)
     sys.exit(2)
 
 
@@ -68,6 +73,21 @@ def validate(data, names):
             if x.get("mark") not in MARKS:
                 fail(f"card {n}: unknown mark {x.get('mark')!r}")
     return seen
+
+
+def check_src(data, repo, base, head):
+    """Return the failures for findings whose src path is missing at HEAD (or at BASE when "at" is "base")."""
+    bad = []
+    for c in data["cards"]:
+        for f in c.get("findings") or []:
+            m = re.match(r"([\w./@+-]+):\d+", f["src"])
+            if not m:
+                continue
+            gone = f.get("at") == "base"
+            rev = base if gone else head
+            if rev == "ROOT" or subprocess.run(["git", "-C", repo, "cat-file", "-e", f"{rev}:{m[1]}"], capture_output=True).returncode != 0:
+                bad.append(f"card {c['n']}: {m[1]} not found at {'BASE' if gone else 'HEAD'}")
+    return bad
 
 
 def finding(x):
@@ -184,25 +204,114 @@ def build(data, base, head, repo):
     return out
 
 
+def read_page(page):
+    """Read back what build() wrote: card ids in order, chip text by card, findings shown by card."""
+    page = re.sub(r"<!--.*?-->", "", page, flags=re.S)  # the template's help comment shows sample markup
+    ids = [int(x) for x in re.findall(r'<details class="card" id="c(\d+)"', page)]
+    chips = {int(n): b for n, b in re.findall(r'<a class="chip \w+" href="#c(\d+)">.*?<b>(.*?)</b></a>', page)}
+    bodies = re.split(r'<details class="card" id="c\d+"', page)[1:]
+    shown = {n: b.split("</details>\n<details class=\"card\"")[0].count('class="find"') for n, b in zip(ids, bodies)}
+    return page, ids, chips, shown
+
+
+def check(page, data, repo, base, head):
+    """Return a list of (name, [failure reasons])."""
+    page, ids, chips, shown = read_page(page)
+    names = load_cards()
+    res = [("no {{ left", ["{{ found"] if "{{" in page else []),
+           (f"{len(names)} cards in order", [] if ids == list(names) else [f"card ids {ids}"])]
+    cards = {c["n"]: c for c in data["cards"]}
+    bad = []
+    for n in names:
+        want = len(cards.get(n, {}).get("findings") or [])
+        got = chips.get(n)
+        if got is None or (int(got) if got.isdigit() else 0) != want:
+            bad.append(f"card {n}: chip {got!r}, findings {want}")
+    for n, k in shown.items():
+        if k != len(cards.get(n, {}).get("findings") or []):
+            bad.append(f"card {n}: page shows {k} findings")
+    res.append(("chip counts equal finding counts", bad))
+    res.append(("src paths exist", check_src(data, repo, base, head)))
+    bad = []
+    for s in re.findall(r"<svg\b.*?</svg>", page, flags=re.S):
+        if "viewBox=" not in s.split(">", 1)[0]:
+            bad.append("svg without viewBox")
+        if HEX.search(s):
+            bad.append(f"svg has fixed colour {HEX.search(s)[0]}")
+    res.append(("svg viewBox and no fixed colour", bad))
+    text = html.unescape(re.sub(r"<[^>]+>", "\n", page))
+    leaks = [f"text line {i}" for i, l in enumerate(text.splitlines(), 1) if mask(l) != l]
+    res.append(("no unmasked secret value", [f"value after {x!r}" for x in leaks[:5]]))
+    return res
+
+
+def report(results):
+    """Print ok/FAIL lines; return 1 when any check failed."""
+    code = 0
+    for name, bad in results:
+        print("ok " + name if not bad else "".join(f"FAIL {name}: {b}\n" for b in bad).rstrip())
+        code |= bool(bad)
+    return code
+
+
+def load_findings(path):
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        fail(f"cannot read findings file {path}: {e}")
+    if not isinstance(data, dict) or not isinstance(data.get("cards"), list):
+        fail(f"findings file {path}: no cards list")
+    return data
+
+
+def cmd_build(a):
+    data = load_findings(a.findings)
+    out = build(data, a.base, a.head, a.repo)
+    res = check(out, data, a.repo, a.base, a.head)
+    if any(bad for _, bad in res):
+        for name, bad in res:
+            for b in bad:
+                print(f"FAIL {name}: {b}")
+        sys.exit(1)
+    open(a.o, "w", encoding="utf-8").write(out)
+
+
+def cmd_check(a):
+    sys.exit(report(check(open(a.page, encoding="utf-8").read(), load_findings(a.findings), a.repo, a.base, a.head)))
+
+
 def self_test():
     with tempfile.TemporaryDirectory() as d:
         run = lambda *a: subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True)
         run("init", "-q"); open(f"{d}/a.txt", "w").write("one\n"); run("add", "."); run("commit", "-qm", "1")
         open(f"{d}/a.txt", "w").write("one\ntwo {{x}}\n"); run("commit", "-qam", "2")
+        names = load_cards()
         pic = {"kind": "listing", "label": "l", "items": [["same", "a", ""]]}
         f = lambda n, st="none": {"n": n, "state": st, "note": "ok {{x}}"}
         data = {"title": "T {{", "meta": "m", "what": "w `c`", "header": ["h"], "not_checked": ["n"],
-                "cards": [f(n) for n in range(1, 13)]}
+                "cards": [f(n) for n in names]}
         data["cards"][0] = {"n": 1, "state": "hit", "picture": {"before": pic, "after": pic},
                             "findings": [{"mark": "read", "title": "r", "why": "w", "src": "a.txt:1"}, {"mark": "proven", "title": "p", "why": "w", "src": "a.txt:2"}]}
         out = build(data, "HEAD~1", "HEAD", d)
         out = re.sub(r"<!--.*?-->", "", out, flags=re.S)
-        assert "{{" not in out and out.count('<details class="card"') == 12 and out.count('class="file"') == 1
+        assert "{{" not in out and out.count('<details class="card"') == len(names) and out.count('class="file"') == 1
         assert out.index("mk proven") < out.index("mk read")
         for bad in (lambda: data["cards"][0].update(findings=[data["cards"][0]["findings"][0]] * 6),
                     lambda: data["cards"].pop(), lambda: data["cards"][0]["findings"][0].update(mark="x")):
             try: bad(); build(data, "HEAD~1", "HEAD", d); assert False, "no exit"
             except SystemExit as e: assert e.code == 2
+        data["cards"][0] = {"n": 1, "state": "hit", "picture": {"before": pic, "after": pic},
+                            "findings": [{"mark": "read", "title": "r", "why": "w", "src": "a.txt:1"}, {"mark": "proven", "title": "p", "why": "w", "src": "a.txt:2"}]}
+        data["cards"] = [data["cards"][0]] + [f(n) for n in list(names)[1:]]
+        ok = lambda p, dd=None: all(not bad for _, bad in check(p, dd or data, d, "HEAD~1", "HEAD"))
+        page = build(data, "HEAD~1", "HEAD", d)
+        assert ok(page)
+        last = f'id="c{list(names)[-1]}"'
+        assert not ok(re.sub(r'<details class="card" ' + last + r'.*?</details>', "", page, count=1, flags=re.S))
+        assert not ok(page + "<pre><span>+DB_PASSWORD=hunter22</span></pre>")
+        assert not ok(page.replace("<b>2</b>", "<b>3</b>", 1))
+        bad_src = json.loads(json.dumps(data)); bad_src["cards"][0]["findings"][0]["src"] = "no/such/file.py:3"
+        assert not ok(page, bad_src)
     assert "s3cretValue" not in mask("+DB_PASSWORD=s3cretValue")
     assert "abc123" not in mask("+  'api_key' => 'abc123xyz',")
     assert "Zx9" not in mask('+$k = "Zx9aQ2mN7pL4kR8tW1yV6bC3";')
@@ -211,16 +320,23 @@ def self_test():
     assert mask("+if user.password == h:") == "+if user.password == h:"
     assert "hunter2" not in mask("+u=postgres://a:hunter2@h/db")
     assert "hunter2" not in mask('+define("DB_PASSWORD", "hunter2");')
-    print("build_page.py self-test ok")
+    print("page.py self-test ok")
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    if "--self-test" in a:
+    ap = argparse.ArgumentParser(prog="page.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--self-test", action="store_true")
+    sub = ap.add_subparsers(dest="cmd")
+    b = sub.add_parser("build"); b.set_defaults(run=cmd_build)
+    b.add_argument("findings"); b.add_argument("base"); b.add_argument("head")
+    b.add_argument("--repo", default="."); b.add_argument("-o", required=True)
+    c = sub.add_parser("check"); c.set_defaults(run=cmd_check)
+    c.add_argument("page"); c.add_argument("findings"); c.add_argument("--repo", default=".")
+    c.add_argument("--base", required=True); c.add_argument("--head", required=True)
+    a = ap.parse_args()
+    if a.self_test:
         self_test()
-    elif not a or a[0] in ("-h", "--help"):
-        print(__doc__)
+    elif a.cmd:
+        a.run(a)
     else:
-        repo = a[a.index("--repo") + 1] if "--repo" in a else "."
-        pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--repo")]
-        sys.stdout.write(build(json.load(open(pos[0], encoding="utf-8")), pos[1], pos[2], repo))
+        ap.print_help()
