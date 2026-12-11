@@ -1,0 +1,23 @@
+README.md
+  s_a78b65d303c009::t_d13e5ac608398e 49-50
+ui/find-a-component/SKILL.md
+  s_a78b65d303c009::t_8f122be2d88c53 14
+ui/review-the-ui/SKILL.md
+  s_a78b65d303c009::t_69d7273895968e 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "80b0ea96514afb248c22ab5e818abe20b787cf7d",
+  "prompts": {},
+  "sessions": {
+    "s_a78b65d303c009": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90630e32-b153-4b2a-9163-a35795c44958",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
