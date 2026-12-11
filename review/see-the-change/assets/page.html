@@ -4,73 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
-<style>
-  :root { --ground:#0A0B0D; --surface:#0F1114; --raised:#111318; --line:#1E2127; --line-strong:#2C3038;
-    --text:#EDEEF0; --text-2:#A3A8B0; --text-3:#868C96; --ok:#7BD88F; --bad:#FF8A80; --warn:#F2C46D; --info:#8AB4F8;
-    --ok-bg:#16301F; --bad-bg:#3A1B1A; --warn-bg:#332A16; --info-bg:#15213A;
-    --sans:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--ground); color:var(--text); font:16px/1.55 var(--sans); }
-  main { max-width:1040px; margin:0 auto; padding:32px 20px 80px; min-width:0; }
-  h1 { font-size:28px; line-height:1.2; margin:8px 0 4px; } h2 { font-size:20px; margin:40px 0 12px; } h3 { font-size:16px; margin:20px 0 8px; }
-  p { margin:8px 0; max-width:72ch; } .meta { color:var(--text-3); font:13px var(--mono); }
-  code, pre { font-family:var(--mono); font-size:13px; } code { background:var(--raised); border:1px solid var(--line); border-radius:6px; padding:1px 5px; overflow-wrap:anywhere; }
-  pre { background:var(--raised); border:1px solid var(--line-strong); border-radius:8px; padding:12px 14px; overflow-x:auto; }
-  .verdict { border-radius:12px; padding:16px 20px; margin:16px 0; border:1px solid; }
-  .verdict b { font-size:20px; display:block; } .approve { background:var(--ok-bg); border-color:var(--ok); }
-  .change { background:var(--warn-bg); border-color:var(--warn); } .block { background:var(--bad-bg); border-color:var(--bad); }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0; }
-  .tile { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
-  .tile b { font-size:22px; display:block; } .tile span { color:var(--text-2); font-size:13px; }
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0; }
-  .card h3 { margin-top:0; }
-  .tw { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:12px 0; }
-  table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--text-2); font-weight:600; background:var(--raised); }
-  .add { color:var(--ok); } .del { color:var(--bad); } .chg { color:var(--warn); } .same { color:var(--text-3); }
-  .tag { display:inline-block; font:12px var(--mono); border-radius:9999px; padding:1px 8px; border:1px solid var(--line-strong); color:var(--text-2); }
-  .tag.high { color:var(--bad); border-color:var(--bad); } .tag.med { color:var(--warn); border-color:var(--warn); } .tag.low { color:var(--ok); border-color:var(--ok); }
-  details { margin:12px 0; } summary { cursor:pointer; color:var(--text-2); }
-  .svg { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px; margin:12px 0; }
-  .svg svg { display:block; min-width:640px; width:100%; height:auto; }
-  @media (max-width:600px) { h1 { font-size:22px; } main { padding:20px 14px 64px; } }
+<style>:root{--ground:#0A0B0D;--surface:#0F1114;--raised:#111318;--line:#1E2127;--line-strong:#2C3038;
+--text:#EDEEF0;--text-2:#A3A8B0;--text-3:#868C96;--accent:#5FB3AA;
+--ok:#7BD88F;--ok-bg:#16301F;--warn:#F2C46D;--warn-bg:#332A16;--bad:#FF8A80;--bad-bg:#3A1B1A;--info:#8AB4F8;--info-bg:#15213A;
+--sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font:15px/1.6 var(--sans)}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;margin:0}
+p{margin:0;max-width:75ch;color:var(--text-2)}
+code{font:12.5px var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--text);overflow-wrap:anywhere}
+.meta{font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--text-3)}
+
+
+
+
+
+
+
+
+
+
+details summary{cursor:pointer;color:var(--text-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+:root{--mv:#B79CFF;--mv-bg:#221a38}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 96px}
+h1{font-size:28px;margin:6px 0 10px}
+.what{font-size:16px;color:var(--text);max-width:80ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px;position:sticky;top:0;background:var(--ground);padding:12px 0;z-index:3;border-bottom:1px solid var(--line)}
+.chip{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--text-2);border:1px solid var(--line-strong);border-radius:999px;padding:4px 12px;text-decoration:none;background:var(--surface)}
+.chip b{font:600 12px var(--mono);color:var(--text)}
+.chip.hit{border-color:var(--accent);color:var(--text)}.chip.hit b{color:var(--accent)}
+.chip.none{opacity:.55}.chip.nc{border-style:dotted}
+.card{border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);margin:14px 0;overflow:hidden}
+.card>summary{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 18px;cursor:pointer}
+.card>summary::-webkit-details-marker{display:none}
+.card .n{font:600 12px var(--mono);color:var(--text-3)}
+.card h2{font-size:17px;color:var(--text)}.card .q{font-size:13px;color:var(--text-3);margin-top:2px}
+.card .body{padding:4px 18px 20px 64px;display:flex;flex-direction:column;gap:14px}
+.state{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:2px 10px;border:1px solid var(--line-strong);color:var(--text-3);white-space:nowrap}
+.state.hit{color:var(--accent);border-color:var(--accent);background:var(--raised)}
+.state.nc{border-style:dotted}
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-left:14px;border-left:2px solid var(--accent)}
+.find b{font-weight:600;color:var(--text)}.find p{font-size:13.5px}.find .src{font:11.5px var(--mono);color:var(--text-3)}
+.svgbox{overflow-x:auto;background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:12px}
+.svgbox svg{display:block;width:100%;min-width:680px;height:auto}
+.rows{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.2fr);gap:12px;padding:9px 12px;border-top:1px solid var(--line);font-size:13.5px;align-items:baseline}
+.row:first-child{border-top:0}
+.tag{font:600 11px var(--mono)}.tag.add{color:var(--ok)}.tag.del{color:var(--bad)}.tag.mod{color:var(--warn)}.tag.mv{color:var(--mv)}.tag.same{color:var(--text-3)}
+s{color:var(--text-3)}
+.new{color:var(--ok)}
+.fold{font-size:13px;color:var(--text-3)}
+h3.sec{font-size:15px;margin:40px 0 8px;color:var(--text-2)}
+.file{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:8px 0}
+.file>summary{display:flex;gap:12px;align-items:center;padding:10px 14px;cursor:pointer;font:12.5px var(--mono);color:var(--text)}
+.file>summary .st{margin-left:auto;color:var(--text-3)}
+.file pre{margin:0;max-height:480px;overflow:auto;font:12px/1.6 var(--mono);padding:8px 0;border-top:1px solid var(--line)}
+.file pre span{display:block;padding:0 14px;white-space:pre}
+.file pre .a{background:#122619;color:var(--ok)}.file pre .d{background:#2a1515;color:var(--bad)}.file pre .h{color:var(--info)}
+.mass{border:1px solid var(--mv);background:var(--mv-bg);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:13.5px}
+@media (max-width:760px){.card .body{padding:4px 14px 18px}.row{grid-template-columns:90px minmax(0,1fr)}.row>:last-child{grid-column:1/-1}}
+.mk{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 6px;margin-right:6px;border:1px solid var(--line-strong);color:var(--text-2)}.mk.proven{color:var(--ok);border-color:var(--ok)}.mk.open{border-style:dotted}
+.svgbox text{font-family:var(--sans)}.svgbox text[font-family*="Mono"],.svgbox tspan[font-family*="Mono"]{font-family:var(--mono)}
 </style>
 </head>
 <body>
 <main>
-<!-- Fill each section from the skill's steps. Delete a section's placeholder line, never the heading, when it has nothing: write "None" instead. -->
-<div class="meta">{{REPO}} · {{RANGE}} · {{DATE}}</div>
-<h1>{{ONE_LINE_WHAT}}</h1>
-<div class="verdict {{VERDICT_CLASS}}"><b>{{VERDICT}}</b>{{VERDICT_REASON}}</div>
-<div class="tiles">{{TILES}}</div>
-
-<h2>Check first</h2>
-{{CHECK_FIRST}}
-
-<h2>Waits on you</h2>
-{{WAITS_ON_YOU}}
-
-<h2>Why this change</h2>
-{{INTENT}}
-
-<h2>What changes, aspect by aspect</h2>
-{{PROJECTIONS}}
-
-<h2>Risk signals</h2>
-{{RISKS}}
-
-<h2>What the tests prove</h2>
-{{TESTS}}
-
-<h2>Read these lines</h2>
-{{READ_THESE}}
-
-<h2>Not checked</h2>
-{{NOT_CHECKED}}
-
-<details><summary>Every file in the change</summary>
-{{FILES}}
-</details>
+<div class="meta">{{META}}</div>
+<h1>{{TITLE}}</h1>
+<p class="what">{{WHAT}}</p>
+<nav class="bar">{{BAR}}<a class="chip" href="#code">Code <b>↓</b></a></nav>
+<!--
+BAR: one chip per card.
+  <a class="chip hit" href="#c1">Behaviour and interface <b>2</b></a>
+  <a class="chip none" href="#c5">Data and stored state <b>–</b></a>
+  <a class="chip nc" href="#c3">Reuse <b>–</b></a>
+CARDS: one details per card, in table order. Open only when it has findings.
+  <details class="card" id="c1" open>
+    <summary><span class="n">01</span><div><h2>Behaviour and interface</h2><div class="q">What does a user or caller see differently?</div></div><span class="state hit">2 to look at</span></summary>
+    <div class="body">
+      VISUAL: <div class="svgbox"><svg viewBox="0 0 960 H">…</svg></div> or rows:
+      <div class="rows"><div class="row"><span class="tag add">+ Added</span><span>name</span><span>detail</span></div></div>
+      tags: add "+ Added", del "− Removed", mod "~ Modified" (old in <s>, new in <span class="new">), mv "→ Moved", same "= Same"
+      FINDING: <div class="find"><b><span class="mk proven">Proven</span>Title</b><p>What it changes.</p><span class="src">file:line · command</span></div>
+      marks: mk proven, mk read, mk open
+    </div>
+  </details>
+  No finding: state none "nothing found" or state nc "not checked"; body <p class="fold">Nothing found: what was checked.</p>
+CODE: one closed details per file.
+  <details class="file"><summary><span class="tag mod">~ Modified</span> path <span class="st">+8 −0</span></summary><pre><span class="h">@@ … @@</span><span class="a">+added</span><span class="d">-removed</span><span>context</span></pre></details>
+  Moved-only files: <div class="mass"><span class="tag mv">→ Moved</span> N files moved with no change: old/ → new/ N · …</div>
+-->
+{{CARDS}}
+<h3 class="sec">Not checked</h3>
+<p>{{NOT_CHECKED}}</p>
+<h3 class="sec" id="code">Code, last</h3>
+{{CODE}}
 </main>
 </body>
 </html>

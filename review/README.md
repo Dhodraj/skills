@@ -17,8 +17,8 @@ You can also name it.
   then interrogate it and write it as an architecture decision record. Product,
   convention and ops decisions go to the spec, rules or infra doc instead.
 - [`see-the-change`](see-the-change/SKILL.md): turn a pull request, branch or
-  commit range into one local page that lets a person approve or stop it
-  without reading the code. A video on request.
+  commit range into one local page that sorts what changed into review cards,
+  each with a picture and its proof, code last. A video on request.
 
 ## User-invoked
 
