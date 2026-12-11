@@ -20,7 +20,15 @@ failure stays open as a discussion, not a change.
 ## Before you open a pull request
 
 1. Read the `SKILL.md` you change from top to bottom.
-2. If you change `ui/design-the-ui`, run its tests:
+2. Run the tests. The browser tests need Playwright's Chromium once:
+
+   ```bash
+   pnpm install
+   pnpm exec playwright install chromium
+   pnpm test
+   ```
+
+   If you change `ui/design-the-ui`, also run:
 
    ```bash
    bash ui/design-the-ui/tests/run.sh
