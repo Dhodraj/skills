@@ -72,10 +72,19 @@ def flow(s, nh=92, gap=22, top=40):
             nid, st, kind, title, sub = (list(nd) + [""])[:5]
             x = 20 + ci * cw; y = y0 + ri * (nh + gap)
             pos[nid] = (x, y, bw); body.append(node(x, y, bw, nh, st, kind, title, sub))
+    edges = []  # drawn first, so boxes sit on top of any line that passes behind them
     for a, b, st in s.get("edges", []):
         if a in pos and b in pos:
-            (xa, ya, wa), (xb, yb, _) = pos[a], pos[b]
-            body.append(edge(xa + wa + 2, ya + nh / 2, xb - 4, yb + nh / 2, st))
+            (xa, ya, wa), (xb, yb, wb) = pos[a], pos[b]
+            ma, mb = ya + nh / 2, yb + nh / 2
+            if xb > xa:    # forward: right side of a to left side of b
+                edges.append(edge(xa + wa + 2, ma, xb - 4, mb, st))
+            elif xb < xa:  # backward: left side of a to right side of b
+                edges.append(edge(xa - 2, ma, xb + wb + 4, mb, st))
+            else:          # same column: loop out on the right
+                r = xa + wa + 30
+                edges.append(f'<path d="M{xa + wa + 2} {ma}C{r} {ma} {r} {mb} {xb + wb + 4} {mb}" class="eg {E(st)}" marker-end="url(#ar)"/>')
+    body[1 if s.get("heading") else 0:0] = edges
     return svg(h, "".join(body), s["label"]), h
 
 
@@ -221,6 +230,10 @@ def self_test():
     long = "PostgreSQL service speaks the same SOAP contract, numbers and dates"
     out = render({"kind": "compare", "label": "c", "left": [["add", long]], "right": [["open", "x"]]}, 960)
     assert out.count("<tspan") >= 2, "long compare text must wrap"
+    back = render({"kind": "flow", "label": "b", "cols": [[["a", "same", "k", "A", ""]], [["b", "same", "k", "B", ""]]], "edges": [["b", "a", ""]]}, 960)
+    m = re.search(r'<path d="M([\d.]+) [\d.]+C[^"]* ([\d.]+) [\d.]+" class="eg', back)
+    assert m and float(m[2]) > 300 and float(m[1]) < 500, "a backward edge runs from B's left side to A's right side"
+    assert back.index('class="eg') < back.index('class="nd'), "edges sit under boxes"
     print("draw.py self-test ok")
 
 
