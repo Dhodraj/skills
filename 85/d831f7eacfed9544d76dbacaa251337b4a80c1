@@ -1,0 +1,41 @@
+shared/docs/research/testing-report.md
+  s_a78b65d303c009::t_5a09a2022fd658 189,214,216-217,220,223,260,262,264,274-275,298,364,371,374,378-381,457-458,497
+shared/docs/guides/install-and-invoke.md
+  s_a78b65d303c009::t_84545a1c47141b 83-84,86-88,96-97,101,175
+shared/docs/guides/examples.md
+  s_a78b65d303c009::t_127c03dd63deda 7-9,20-24,36-38,51,60,69,139,142,148-149,151,172,174
+ui/design-the-ui/scripts/style-gallery.js
+  s_a78b65d303c009::t_409018f0352d0c 230
+ui/design-the-ui/SKILL.md
+  s_a78b65d303c009::t_c3b93c99cddc44 86-87,90
+ui/review-the-ui/SKILL.md
+  s_a78b65d303c009::t_c928d02eb97ff6 146-150,157,286,289
+shared/docs/guides/maintenance.md
+  s_a78b65d303c009::t_689ce2293fd9d0 195-196
+ui/design-the-ui/references/journey-and-states.md
+  s_a78b65d303c009::t_76a55efca5ce36 13-17,90-92,94
+ui/README.md
+  s_a78b65d303c009::t_71fa0f028a1de5 119-120,123,142
+ui/design-the-ui/references/product-thinking.md
+  s_a78b65d303c009::t_d8f8c33499039b 14
+ui/design-the-ui/references/directions.md
+  s_a78b65d303c009::t_9bb8aca71d5937 29,31,198
+shared/docs/decisions/adr-0001-architecture.md
+  s_a78b65d303c009::t_78d917dade8eb4 138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "85d831f7eacfed9544d76dbacaa251337b4a80c1",
+  "prompts": {},
+  "sessions": {
+    "s_a78b65d303c009": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90630e32-b153-4b2a-9163-a35795c44958",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
