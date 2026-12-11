@@ -1,11 +1,12 @@
 ---
 title: "A section that reveals once on scroll is craft, not a slop sign"
 author: Dhodraj
-date: 2026-11-24
+date: 2026-12-11
 branch: main
-id: l-4e779940
+id: l-064b7312
 scope: repo
 status: active
+replaces: l-4e779940
 src: agent
 touches:
   - ui/design-the-ui/references/craft.md
@@ -24,7 +25,7 @@ Skiper UI was added to the curated sources at the user's request on 2026-11-24, 
 - Narrowing the reveal to sections where the order of arrival explains something, and listing the blanket fade as slop. Rejected: the current rule is already restrained.
 - Dropping scroll reveals so only the first screen animates. Rejected for the same reason.
 - Banning Instrument Serif and squircles. Rejected: a ban on one trend ages fast, and the directions step should pick a face and a shape, not a blocklist.
-- Banning cream pages outright. Rejected: the landing test fixture uses a cream page and a serif face on purpose, because its world is paper run sheets.
+- Banning cream pages outright. Rejected: the landing test fixture uses a cream page and a serif face on purpose, because its world is the paper station list a fleet team already keeps.
 - A new line for three feature cards in a row. Rejected: gates rule 27 already covers it, and restating our own rule is out of scope.
 - Banning sections that fade in on scroll. Rejected: craft keeps a single reveal when a section first appears.
 - Listing it under rejected. The instruction review recommended this, but the user chose to keep it visible with a warning.
