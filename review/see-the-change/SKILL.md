@@ -9,16 +9,16 @@ One HTML page a tech lead reads instead of the code. No verdict, no score: the r
 
 ## 1. Collect
 
-- Range: `gh pr view N --json baseRefName,headRefName,title,body,url` and `gh pr diff N`, or a branch's merge base with the default branch. Never check out over the user's tree.
-- Facts: `python3 -I <skill folder>/scripts/change_facts.py BASE HEAD --repo REPO`.
+- Range: pin BASE and HEAD as commit IDs. For a PR, `gh pr view N --json baseRefOid,headRefOid,title,body,url`; BASE is `git merge-base <baseRefOid> <headRefOid>`. If HEAD is not local (a fork), `git fetch origin pull/N/head`. For a branch, use its merge base with the default branch. For a repo's first commit, BASE is `ROOT`. Never check out over the user's tree.
+- Facts: `python3 -I <skill folder>/scripts/change_facts.py BASE HEAD --repo REPO`. Keep the diff and long logs in files; read them by the part you need.
 - Request: PR body, commit messages, linked ticket, and the prompt that made the change if the user names one.
-- Tests: `gh pr checks N`. Or run the suite on BASE and HEAD copies in a temp folder (`git archive`, or `git clone --shared` when it needs `.git`), sandboxed from home and network. Compare failing checks by name. Ask first if the author is not the user or the tests need network or credentials.
+- Tests: `gh pr checks N`. Or run the suite on BASE and HEAD copies in a temp folder (`git archive`, or `git clone --shared` when it needs `.git`), sandboxed from home and network. Compare failing checks by name. Ask first if the author is not the user or the tests need network or credentials. Record which state you got: passed, failed, never ran, or could not be read.
 
-Done when you hold facts, diff, request and a test result (CI or local) or "not run".
+Done when you hold facts, diff, request and a test state.
 
 ## 2. Fill the cards
 
-Fill every card in [references/cards.md](references/cards.md).
+Fill every card in [references/cards.md](references/cards.md) into a findings file. When you delegate this step, use sonnet. Write it in the format `python3 -I <skill folder>/scripts/build_page.py --help` prints.
 
 Each finding: a title, one sentence on its effect, file:line, and a mark:
 
@@ -26,41 +26,34 @@ Each finding: a title, one sentence on its effect, file:line, and a mark:
 - **Read**: the code shows it; nothing ran it.
 - **Open**: needs something you could not see. Say what settles it.
 
-Proven first, then read, then open. Within each mark, changes to interfaces, stored data and data models come first. At most 5 per card. An empty card says "Nothing found: <what you checked>" or "Not checked: <why>". Never pad.
+Cite added and changed lines at HEAD, removed lines at BASE. Within each mark, changes to interfaces, stored data and data models come first. At most 5 per card. An empty card says "Nothing found: <what you checked>" or "Not checked: <why>". Never pad.
 
 Done when every card has findings, "Nothing found" or "Not checked".
 
 ## 3. Draw
 
-Each card with findings gets the picture its row in [references/cards.md](references/cards.md) names, built from `git show BASE:path` and `git show HEAD:path`. Follow its [Before and after](references/cards.md#before-and-after) and [Marks](references/cards.md#marks) rules. Draw with the SVG classes in `assets/page.html`.
+For each card with findings, add the picture its row in [references/cards.md](references/cards.md) names, as a spec in the findings file. `python3 -I <skill folder>/scripts/draw.py --help` lists the kinds. Take both sides from `git show BASE:path` and `git show HEAD:path`. Follow the [Before and after](references/cards.md#before-and-after) and [Marks](references/cards.md#marks) rules.
 
-Done when every card with findings has its picture.
+Done when every card with findings has a picture spec.
 
-## 4. Write
+## 4. Build
 
-Fill `assets/page.html`:
+`python3 -I <skill folder>/scripts/build_page.py FINDINGS.json BASE HEAD --repo REPO > PAGE`. It fills `assets/page.html`, the count bar, the pictures and the code section. Put these header facts in the findings file:
 
-- `{{TITLE}}`: PR title or commit subject.
-- `{{META}}`: range, files, and changed lines without lockfiles and generated files.
-- `{{WHAT}}`: why the change was made, in the author's words, or "No reason given".
-- `{{HEADER}}`: a line for often-changed files (facts `hotspots`, 10 or more changes). A line naming the files with one author (facts `knowledge`, `authors` 1). Leave that line out when every file in `knowledge` has one author. Add whether a plain `git revert` undoes it, or leaves a migration, stored format, sent message or published artifact behind.
-- `{{BAR}}`: one chip per card with its finding count.
-- `{{CARDS}}`: the cards from steps 2 and 3, in table order.
-- `{{NOT_CHECKED}}`: every check this page did not run.
-- `{{CODE}}`: one closed card per file; files with proven findings first, then often-changed files; pure moves folded per folder.
+- often-changed files (facts `hotspots`, 10 or more changes);
+- files with one author (facts `knowledge`), left out when every file has one author;
+- whether a plain `git revert` undoes the change, or leaves a migration, stored format, sent message or published artifact behind.
 
-Save as `review/<PR, branch or short commit>.html`, or where the user says. In a repo, add `review/` to `.git/info/exclude`.
+Save PAGE as `review/<PR, branch or short commit>.html`, or where the user says. In a repo, add `review/` to `.git/info/exclude`.
 
-In every value you fill in, write `{` as `&#123;`.
-
-Done when no `{{` is left in the page.
+Done when the build exits 0.
 
 ## 5. Check
 
-1. Count every number with a command (`jq`, `rg -c`).
-2. Every Proven quotes a command that ran; every file:line exists at HEAD.
-3. A fresh sub-agent reads only the page: what does the change do, what would it check before merging? Fix what it guessed.
-4. Open it at desktop and 390 px (iframe if the browser has a minimum width), in light and dark. Fix clipping.
+1. `python3 -I <skill folder>/scripts/check_page.py PAGE FINDINGS.json --repo REPO --base BASE --head HEAD` prints no FAIL.
+2. Every Proven quotes a command that ran.
+3. A fresh sub-agent reads only the page with the code section closed: what does the change do, what would it check before merging? Fix what it guessed.
+4. Open it at desktop and 390 px (iframe if the browser has a minimum width), in light and dark. Look at the pictures; fix what is unreadable or clipped.
 
 Done when all four pass. Report the page path, findings per card and the not-checked list.
 

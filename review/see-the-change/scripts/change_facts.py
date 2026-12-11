@@ -9,6 +9,8 @@ and missed partners (files that usually change with a touched file but not here)
 """
 import collections, json, os, re, subprocess, sys
 
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # BASE "ROOT" diffs against this
+
 KINDS = [
     ("test", r"(^|/)(tests?|__tests__|spec|e2e|checks)/|[._-](test|spec)\.[a-z]+$|_test\.go$|(^|/)test_[^/]*\.py$"),
     ("lockfile", r"(^|/)(pnpm-lock\.yaml|package-lock\.json|yarn\.lock|Cargo\.lock|poetry\.lock|uv\.lock|go\.sum|Gemfile\.lock|composer\.lock)$"),
@@ -22,7 +24,7 @@ KINDS = [
 
 
 def git(*a, repo):
-    return subprocess.run(["git", "-C", repo, "-c", "core.quotePath=false", *a], capture_output=True, text=True, check=True).stdout
+    return subprocess.run(["git", "-C", repo, "-c", "core.quotePath=false", *a], capture_output=True, encoding="utf-8", errors="replace", check=True).stdout
 
 
 def kind(path):
@@ -34,7 +36,7 @@ def kind(path):
 
 def numstat(rng, repo, *extra):
     """Yield (added, deleted, new path, old path or None) from git diff --numstat, renames resolved."""
-    for line in git("diff", "--numstat", "-M", *extra, rng, repo=repo).splitlines():
+    for line in git("diff", "--numstat", "-M", *extra, *rng, repo=repo).splitlines():
         add, dele, path = line.split("\t", 2)
         old = None
         if " => " in path:  # rename: a/{x => y}/b or x => y
@@ -62,15 +64,23 @@ def main(argv):
         else: pos.append(a)
     base = pos[0] if pos else default_base(repo)
     head = pos[1] if len(pos) > 1 else "HEAD"
-    base = git("merge-base", base, head, repo=repo).strip()  # a base branch that moved on would add its own changes to the diff
-    rng = f"{base}..{head}"
+    for c in (base, head):
+        if c != "ROOT" and subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "-q", f"{c}^{{commit}}"], capture_output=True).returncode:
+            print(f"missing commit {c}: fetch it first (git fetch origin <id>, or pull/<N>/head for a PR)", file=sys.stderr)
+            sys.exit(2)
+    root = base == "ROOT"
+    base = EMPTY_TREE if root else git("merge-base", base, head, repo=repo).strip()  # a base branch that moved on would add its own changes to the diff
+    rng = [base, head]
 
     files = {}
     for add, dele, path, old in numstat(rng, repo):
         binary = add == "-"
         files[path] = {"kind": kind(path), "added": 0 if binary else int(add), "deleted": 0 if binary else int(dele),
                        "binary": binary, **({"renamed_from": old} if old else {})}
-    for line in git("diff", "--name-status", "-M", rng, repo=repo).splitlines():
+    subs = {l.split("\t")[-1] for l in git("diff", "--raw", "-M", *rng, repo=repo).splitlines() if "160000" in l.split()[:2]}
+    for p in subs & files.keys():  # a submodule pointer is not a line of code
+        files[p].update(kind="submodule", added=0, deleted=0)
+    for line in git("diff", "--name-status", "-M", *rng, repo=repo).splitlines():
         st, *paths = line.split("\t")
         if paths[-1] in files:
             files[paths[-1]]["status"] = {"A": "added", "D": "deleted", "M": "modified"}.get(st[0], "renamed" if st[0] == "R" else st)
@@ -79,8 +89,8 @@ def main(argv):
         f["whitespace_only"] = not f["binary"] and (f["added"] + f["deleted"]) > 0 and p not in ws_changed
 
     # history: how often each file changed lately, and which files change together
-    base_time = int(git("show", "-s", "--format=%ct", base, repo=repo).strip())  # window ends at BASE, not today
-    log = git("log", f"--since={base_time - days * 86400}", f"--until={base_time}", "--format=@@%H %ae", "--name-only", "--no-merges", base, repo=repo)
+    base_time = 0 if root else int(git("show", "-s", "--format=%ct", base, repo=repo).strip())  # window ends at BASE, not today
+    log = "" if root else git("log", f"--since={base_time - days * 86400}", f"--until={base_time}", "--format=@@%H %ae", "--name-only", "--no-merges", base, repo=repo)
     commits, cur, who, authors = [], None, None, collections.defaultdict(set)
     for line in log.splitlines():
         if line.startswith("@@"):
@@ -107,7 +117,7 @@ def main(argv):
     kinds = collections.Counter(f["kind"] for f in files.values())
     lines = sum(f["added"] + f["deleted"] for f in files.values() if f["kind"] not in ("lockfile", "generated"))
     out = {
-        "range": rng, "commits": git("log", "--format=%h %s", rng, repo=repo).splitlines(),
+        "range": f"{base}..{head}", "commits": git("log", "--format=%h %s", head if root else f"{base}..{head}", repo=repo).splitlines(),
         "size": {"files": len(files), "lines_changed_excluding_lockfiles_and_generated": lines,
                  "by_kind": dict(kinds)},
         "tests_touched": kinds.get("test", 0) > 0, "source_touched": kinds.get("source", 0) > 0,
