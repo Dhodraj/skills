@@ -12,8 +12,8 @@ user picks.
    real hero picture with `--image` where one exists.
 
    ```bash
-   node scripts/style-gallery.js --name "Lingaasys" --brand "#F05B36" \
-     --font Manrope --out style-gallery.html [--image hero.jpg]
+   node scripts/style-gallery.js --name "Acme" --brand "#2563EB" \
+     --font Inter --out style-gallery.html [--image hero.jpg]
    ```
 
 2. Open it in a browser and look at it before showing it. Then ask, with the
@@ -94,7 +94,7 @@ Retro), Memphis (Neo-brutalist with pattern).
   | `brand-deep` | `brand` mixed towards the ink in 2% steps until it passes 4.5:1 on the darkest light ground the page uses | brand text on light grounds, and a fill under light text |
   | `brand-glow` | `brand` mixed towards the paper until it passes 4.5:1 on the darkest dark ground | brand text on dark grounds |
 
-  A brand orange such as `#F05B36` passes only 3.4:1 under white text. So
+  A brand orange such as `#EA580C` passes only 3.6:1 under white text. So
   either its button carries dark text, or the button takes `brand-deep`. Never
   set white on it and hope.
 - **Text over a picture or a translucent pane** passes 4.5:1 against the
@@ -441,7 +441,7 @@ panes offset to one side; near-white solid buttons.
 **Floor:**
 - Contrast: compute the pane opacity A so the dimmest text passes 4.5:1
   against the pane mixed over the lightest colour behind it. With the pane
-  colour `#10121E` and `#E4E2F0` text, a mid orange such as `#F05B36` needs A =
+  colour `#10121E` and `#E4E2F0` text, a mid orange such as `#EA580C` needs A =
   0.40 and a yellow such as `#FFD400` needs A = 0.60. `style-gallery.js`
   `glassAlpha()` does this. No `saturate()` in the backdrop filter; it
   brightens the colour behind and breaks the measurement.

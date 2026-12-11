@@ -27,8 +27,8 @@ when it audits a codebase. A file written here is understood by all three.
 
 ````markdown
 ---
-name: Acme Data Platform
-description: Operational console for data engineers on call
+name: Acme Bike Share
+description: Fleet board for the operations team on shift
 
 colors:
   primary: "#1A1C1E"
@@ -72,7 +72,7 @@ components:
     backgroundColor: "{colors.primary}"
 ---
 
-# Acme Data Platform
+# Acme Bike Share
 
 ## Overview
 ## Colors

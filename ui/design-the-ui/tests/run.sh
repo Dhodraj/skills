@@ -179,11 +179,11 @@ while read -r verdict name; do
   if [[ "$verdict" == "ok" ]]; then pass=$((pass+1)); else fail=$((fail+1)); printf 'FAIL match-the-prototype: %s\n' "$verdict $name"; fi
 done < <(node "$skill/../match-the-prototype/tests/match.test.js" 2>&1 || echo "FAIL the match-the-prototype test did not finish")
 gallery="$skill/scripts/style-gallery.js"
-out="$(node "$gallery" --name Test --brand "#F05B36" --out "$tmp/gallery.html" 2>&1; echo "exit=$?")"
+out="$(node "$gallery" --name Test --brand "#EA580C" --out "$tmp/gallery.html" 2>&1; echo "exit=$?")"
 has "the gallery writes a page"          "$out" "exit=0"
 has "and says to ask the user"           "$out" "ask the user to pick"
 has "the page names the client"          "$(cat "$tmp/gallery.html" 2>/dev/null)" "Pick a style for Test"
-out="$(node "$gallery" --brand "#F05B36" 2>&1; echo "exit=$?")"
+out="$(node "$gallery" --brand "#EA580C" 2>&1; echo "exit=$?")"
 has "the gallery refuses a missing name" "$out" "exit=1"
 has "and prints its usage"               "$out" "usage: style-gallery.js"
 # The curated flag is not a licence filter, and both files now say so.

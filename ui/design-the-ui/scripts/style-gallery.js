@@ -3,7 +3,7 @@
 // tile, in the client's own name, brand colour and font, so the user picks a
 // style by looking at it.
 //
-//   node style-gallery.js --name Lingaasys --brand "#F05B36" --font Manrope
+//   node style-gallery.js --name Acme --brand "#2563EB" --font Inter
 //        [--headline "..."] [--image hero.jpg] [--out style-gallery.html]
 //
 // Plain Node, no dependencies. Fonts load from Google Fonts; without a network
@@ -85,7 +85,7 @@ const usage = `usage: style-gallery.js --name NAME --brand "#RRGGBB" [--font FAM
 
 const parseArgs = (argv) => {
   const known = ["--name", "--brand", "--font", "--headline", "--image", "--out"];
-  const opts = { font: "Manrope", out: "style-gallery.html" };
+  const opts = { font: "Inter", out: "style-gallery.html" };
   for (let i = 0; i < argv.length; i += 2) {
     if (argv[i] === "--help" || argv[i] === "-h") return { help: true };
     if (!known.includes(argv[i])) throw new Error(`unknown option ${argv[i]}`);
@@ -93,9 +93,9 @@ const parseArgs = (argv) => {
     opts[argv[i].slice(2)] = argv[i + 1];
   }
   if (!opts.name) throw new Error("--name is required");
-  if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(opts.brand || "")) throw new Error("--brand must be a hex colour such as #F05B36");
+  if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(opts.brand || "")) throw new Error("--brand must be a hex colour such as #EA580C");
   // The family goes into a URL and a CSS string, so only plain names pass.
-  if (!/^[A-Za-z0-9 ]{1,40}$/.test(opts.font)) throw new Error("--font must be a plain family name such as Manrope");
+  if (!/^[A-Za-z0-9 ]{1,40}$/.test(opts.font)) throw new Error("--font must be a plain family name such as Inter");
   return opts;
 };
 

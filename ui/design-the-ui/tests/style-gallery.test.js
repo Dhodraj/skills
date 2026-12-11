@@ -8,11 +8,11 @@ const check = (name, ok) => console.log(`${ok ? "ok" : "FAIL"} ${name}`);
 const throws = (fn, text) => { try { fn(); return false; } catch (e) { return e.message.includes(text); } };
 
 check("contrast of black on white is 21", Math.abs(g.contrast("#000000", "#FFFFFF") - 21) < 0.01);
-check("contrast is symmetric", g.contrast("#F05B36", "#FFFFFF") === g.contrast("#FFFFFF", "#F05B36"));
+check("contrast is symmetric", g.contrast("#EA580C", "#FFFFFF") === g.contrast("#FFFFFF", "#EA580C"));
 
 // Every derived colour that carries text must pass 4.5:1 for any brand, the
 // light, dark, mid and saturated ones included.
-for (const brand of ["#F05B36", "#FFD400", "#0047AB", "#111111", "#FFFFFF", "#7F7F7F", "#00FF00"]) {
+for (const brand of ["#EA580C", "#FFD400", "#0047AB", "#111111", "#FFFFFF", "#7F7F7F", "#00FF00"]) {
   const p = g.palette(brand);
   check(`${brand}: text on the brand fill is the better of the two inks`,
     g.contrast(p.onBrand, brand) >= Math.max(g.contrast(g.INK, brand), g.contrast(g.PAPER, brand)) - 0.001);
@@ -25,16 +25,16 @@ for (const brand of ["#F05B36", "#FFD400", "#0047AB", "#111111", "#FFFFFF", "#7F
 }
 check("a brand that already passes is left as it is", g.palette("#0047AB").brandDeep === "#0047AB");
 
-check("a missing name is refused", throws(() => g.parseArgs(["--brand", "#F05B36"]), "--name is required"));
+check("a missing name is refused", throws(() => g.parseArgs(["--brand", "#EA580C"]), "--name is required"));
 check("a colour that is not hex is refused", throws(() => g.parseArgs(["--name", "A", "--brand", "orange"]), "--brand must be"));
 check("a font that could break out of CSS is refused",
-  throws(() => g.parseArgs(["--name", "A", "--brand", "#F05B36", "--font", 'x"}body{']), "--font must be"));
-check("an unknown option is refused", throws(() => g.parseArgs(["--name", "A", "--brand", "#F05B36", "--colour", "x"]), "unknown option"));
+  throws(() => g.parseArgs(["--name", "A", "--brand", "#EA580C", "--font", 'x"}body{']), "--font must be"));
+check("an unknown option is refused", throws(() => g.parseArgs(["--name", "A", "--brand", "#EA580C", "--colour", "x"]), "unknown option"));
 check("an option with no value is refused", throws(() => g.parseArgs(["--name"]), "needs a value"));
 check("an image of an unknown type is refused",
-  throws(() => g.render({ name: "A", brand: "#F05B36", font: "Manrope", image: "hero.gif" }), "--image must be"));
+  throws(() => g.render({ name: "A", brand: "#EA580C", font: "Inter", image: "hero.gif" }), "--image must be"));
 
-const html = g.render({ name: '<script>alert(1)</script>Co', brand: "#F05B36", font: "Manrope" });
+const html = g.render({ name: '<script>alert(1)</script>Co', brand: "#EA580C", font: "Inter" });
 check("the client name is escaped", !html.includes("<script>alert") && html.includes("&lt;script&gt;"));
 const ids = g.tiles({ name: "", headline: "" }).map((t) => t.id);
 check("every tile is rendered", ids.every((id) => html.includes(`class="tile s-${id}"`)));
@@ -45,7 +45,7 @@ check("the page loads no placeholder image service", !/unsplash|placehold|picsum
 const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "gallery-"));
 const svg = path.join(tmp, "hero.svg");
 fs.writeFileSync(svg, '<svg xmlns="http://www.w3.org/2000/svg"/>');
-const withImage = g.render({ name: "A", brand: "#F05B36", font: "Manrope", image: svg });
+const withImage = g.render({ name: "A", brand: "#EA580C", font: "Inter", image: svg });
 check("a local image is embedded as data", withImage.includes("data:image/svg+xml;base64,"));
 check("and the stand-in note is dropped", !withImage.includes("drawn stand-ins"));
 fs.rmSync(tmp, { recursive: true, force: true });
