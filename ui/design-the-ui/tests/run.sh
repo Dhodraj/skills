@@ -4,8 +4,8 @@
 #   ./tests/run.sh            the offline tests: no network, no browser
 #   ./tests/run.sh --network  also search the real registries
 #
-# measure.js runs inside a page, so these tests check its source and the
-# fixtures in tests/fixtures/, not what it returns in a browser.
+# measure.js runs inside a page. Its browser tests are in measure.test.js,
+# run by `pnpm test` from the repo root.
 # No `-e`: a failing assertion must be counted and reported, not abort the run.
 set -uo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -161,48 +161,6 @@ marks="$(grep -o 'class="mark"></span>' "$here/fixtures/dashboard-after.html" | 
 worded="$(grep -o 'class="mark"></span>[A-Za-z]' "$here/fixtures/dashboard-after.html" | wc -l | tr -d ' ')"
 ok "every coloured status mark carries a word" "$worded" "$marks"
 hasnt "no status mark closes with no word" "$after" 'class="mark"></span></span>'
-has   "the before fixture scrolls sideways by design" "$before" 'min-width: 760px'
-has   "the after fixture names its row controls"      "$after"  'aria-label="Actions for run'
-# Every run in the before fixture still has its row control in the after one.
-for id in 000418-GLA 000419-EDI 000420-ABD 000421-INV 000422-GLA; do
-  has "run $id kept its row control" "$after" "Actions for run RUN-2026-10-27-$id"
-done
-
-# The geometry fixture has to carry one of each fault, and the script has to
-# look for all five. What the script returns against it is a browser result;
-# this only keeps the pair in step.
-geometry="$(cat "$here/fixtures/geometry-faults.html")"
-# The pair is the element and the rule that clips it. Testing only the rule
-# left the check green with the overflowing element deleted.
-has "the geometry fixture carries the overflowing avatar" "$geometry" 'class="avatar"'
-has "and its container hides overflow"                    "$geometry" "overflow: hidden"
-has "it carries a 3px inset"        "$geometry" "padding: 16px 3px 16px 3px"
-has "it carries a cramped bottom"   "$geometry" "padding: 28px 20px 6px"
-has "it carries a 2px gap"          "$geometry" "gap: 2px"
-has "it carries a wrapped unit"     "$geometry" "128 GB"
-has "and one with its unit in a span" "$geometry" "64 <span>TB</span>"
-has "and prose that wraps without being a fault" "$geometry" 'class="prose"'
-has "it carries a panel with no fault" "$geometry" 'id="sound"'
-
-measure="$(cat "$skill/scripts/measure.js")"
-# Three checks per detector, because one was not enough: the key in the
-# returned counts, the push that fills it, and a loop that walks the real
-# element list. Emptying the loop to `of []` left the single check green.
-for fault in clipped tightInsets unevenPadding nearTangents wrappedUnits; do
-  has "measure.js reports $fault"      "$measure" "$fault: $fault.length"
-  has "and fills $fault from a render" "$measure" "$fault.push("
-done
-hasnt "no detector loops over an empty list" "$measure" "of \[\])"
-has "the clipped detector walks every element" "$measure" "for (const element of all)"
-has "measure.js exempts a chosen crop" "$measure" 'hasAttribute("data-crop")'
-# Four detector rules, each named by the code that applies it.
-has "contrast composites a translucent ink"   "$measure" "const composite = (foreground, background)"
-has "and measures the composited value"       "$measure" "declared.a < 1 ? composite(declared"
-has "a value attribute names only a button"   "$measure" "buttonish.includes("
-has "a container that hides is not a clip"    "$measure" "hidesFromScreen"
-has "the target floor follows the pointer"    "$measure" "thumbExpected ? 44 : 24"
-has "and a visually hidden control is exempt" "$measure" "visuallyHidden"
-hasnt "no blanket 44px floor is left"         "$measure" "44x44 (Apple HIG comfortable target)"
 
 # covered.js runs against a fake page in node; each line is one case.
 while read -r verdict name; do
