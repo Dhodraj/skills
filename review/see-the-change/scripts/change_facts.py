@@ -80,13 +80,13 @@ def main(argv):
 
     # history: how often each file changed lately, and which files change together
     base_time = int(git("show", "-s", "--format=%ct", base, repo=repo).strip())  # window ends at BASE, not today
-    log = git("log", f"--since={base_time - days * 86400}", f"--until={base_time}", "--format=@@%H", "--name-only", "--no-merges", base, repo=repo)
-    commits, cur = [], None
+    log = git("log", f"--since={base_time - days * 86400}", f"--until={base_time}", "--format=@@%H %ae", "--name-only", "--no-merges", base, repo=repo)
+    commits, cur, who, authors = [], None, None, collections.defaultdict(set)
     for line in log.splitlines():
         if line.startswith("@@"):
-            cur = set(); commits.append(cur)
+            cur = set(); commits.append(cur); who = line.split(" ", 1)[1] if " " in line else ""
         elif line.strip() and cur is not None:
-            cur.add(line.strip())
+            cur.add(line.strip()); authors[line.strip()].add(who)
     freq = collections.Counter(p for c in commits for p in c)
     pair = collections.Counter()
     for c in commits:
@@ -113,6 +113,7 @@ def main(argv):
         "tests_touched": kinds.get("test", 0) > 0, "source_touched": kinds.get("source", 0) > 0,
         "files": files, "hotspots": [{"file": p, "changes_in_window": n} for p, n in hotspots],
         "missed_partners": missed[:10], "history_window_days": days,
+        "knowledge": sorted(({"file": p, "authors": len(authors[p])} for p in touched if authors[p]), key=lambda k: (k["authors"], k["file"]))[:20],
     }
     json.dump(out, sys.stdout, indent=1)
 

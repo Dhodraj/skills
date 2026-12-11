@@ -26,23 +26,24 @@ Each finding: a title, one sentence on its effect, file:line, and a mark:
 - **Read**: the code shows it; nothing ran it.
 - **Open**: needs something you could not see. Say what settles it.
 
-Proven first, then read, then open. At most 5 per card. An empty card says "Nothing found: <what you checked>" or "Not checked: <why>". Never pad.
+Proven first, then read, then open. Within each mark, changes to interfaces, stored data and data models come first. At most 5 per card. An empty card says "Nothing found: <what you checked>" or "Not checked: <why>". Never pad.
 
 Done when every card has findings, "Nothing found" or "Not checked".
 
 ## 3. Draw
 
-Each card with findings gets one visual from `git show BASE:path` and `git show HEAD:path`. Show before and after for versions. Show side by side for two things, such as claim and hunk, or new code and its existing copy. Shapes: flow (SVG nodes and arrows), list (rows), move (old folder to new folder, by file count) or schema (table cards). Mark changes as in [references/cards.md](references/cards.md#marks).
+Each card with findings gets the picture its row in [references/cards.md](references/cards.md) names, built from `git show BASE:path` and `git show HEAD:path`. Follow its [Before and after](references/cards.md#before-and-after) and [Marks](references/cards.md#marks) rules. Draw with the SVG classes in `assets/page.html`.
 
-Done when every card with findings has a visual.
+Done when every card with findings has its picture.
 
 ## 4. Write
 
 Fill `assets/page.html`:
 
 - `{{TITLE}}`: PR title or commit subject.
-- `{{META}}`: range, files, changed lines without lockfiles and generated files, and often-changed files (facts `hotspots` with 10 or more changes).
-- `{{WHAT}}`: what the change does, in the author's words, or "No reason given".
+- `{{META}}`: range, files, and changed lines without lockfiles and generated files.
+- `{{WHAT}}`: why the change was made, in the author's words, or "No reason given".
+- `{{HEADER}}`: a line for often-changed files (facts `hotspots`, 10 or more changes). A line naming the files with one author (facts `knowledge`, `authors` 1). Leave that line out when every file in `knowledge` has one author. Add whether a plain `git revert` undoes it, or leaves a migration, stored format, sent message or published artifact behind.
 - `{{BAR}}`: one chip per card with its finding count.
 - `{{CARDS}}`: the cards from steps 2 and 3, in table order.
 - `{{NOT_CHECKED}}`: every check this page did not run.
@@ -57,7 +58,7 @@ Done when no `{{` is left in the page.
 1. Count every number with a command (`jq`, `rg -c`).
 2. Every Proven quotes a command that ran; every file:line exists at HEAD.
 3. A fresh sub-agent reads only the page: what does the change do, what would it check before merging? Fix what it guessed.
-4. Open it at desktop and 390 px (iframe if the browser has a minimum width). Fix clipping.
+4. Open it at desktop and 390 px (iframe if the browser has a minimum width), in light and dark. Fix clipping.
 
 Done when all four pass. Report the page path, findings per card and the not-checked list.
 
