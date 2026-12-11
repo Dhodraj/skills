@@ -29,6 +29,8 @@
     "./ui/find-a-component",
     "./ui/match-the-prototype",
     "./ui/review-the-ui",
-    "./teaching/explain-it-my-way"
+    "./teaching/explain-it-my-way",
+    "./review/see-the-change",
+    "./workspace/file-it-my-way"
   ]
 }
