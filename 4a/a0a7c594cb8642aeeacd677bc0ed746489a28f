@@ -1,0 +1,25 @@
+teaching/explain-it-my-way/scripts/captions.py
+  s_a78b65d303c009::t_6c596bdeb55bae 1-43
+teaching/explain-it-my-way/scripts/measure.py
+  s_a78b65d303c009::t_fda5e7de78c28c 2,6-8,124,126
+teaching/explain-it-my-way/scripts/narrate.py
+  s_a78b65d303c009::t_5196c41064cccf 15-18,53,92-94
+.gitignore
+  s_a78b65d303c009::t_373efb536c2b4f 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4aa0a7c594cb8642aeeacd677bc0ed746489a28f",
+  "prompts": {},
+  "sessions": {
+    "s_a78b65d303c009": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90630e32-b153-4b2a-9163-a35795c44958",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
