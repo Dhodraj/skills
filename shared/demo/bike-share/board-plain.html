@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fleet board (plain) · Acme Bike Share</title><style>
+[hidden]{display:none!important}
+body{font-family:sans-serif}
+.e{color:red}.f{color:darkorange}.dim{color:gray}
+.m{display:grid;grid-template-columns:1fr 340px}
+svg{width:100%;height:auto;border:1px solid #999}.river{fill:none;stroke:#cde}
+circle.empty{fill:red}circle.full{fill:orange}circle.ok{fill:gray}circle.ring{fill:none;stroke:blue;stroke-width:2}
+svg text{font:13px sans-serif}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}.dot.empty{background:red}.dot.full{background:orange}.dot.ok{background:gray}.dot.sent{outline:2px solid blue}
+aside ol{list-style:none;padding:0}aside li{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){.m{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><b>Acme Bike Share</b><span class="dim">Fleet board · Central zone</span><span class="sp"></span><span class="sample">SAMPLE DATA</span><span class="clock mono">Sat 07:42</span></header>
+<main class="m"><section class="map" aria-labelledby="cap"><h1 class="cap" id="cap"></h1><p class="sub dim" id="sub"></p><svg id="map" role="img"></svg><div class="leg dim mono"><span><i class="dot empty"></i>runs empty</span><span><i class="dot full"></i>runs full</span><span><i class="dot ok"></i>fine</span></div></section>
+<aside aria-labelledby="ah"><h2 id="ah"></h2><p class="note" id="note" hidden></p><ol id="list"></ol><div class="pager" id="pager" hidden><button class="btn" id="prev" type="button">Previous</button><span class="dim mono" id="pg"></span><button class="btn" id="next" type="button">Next</button></div></aside></main>
+<nav class="demo" aria-label="Demo control: board state"><span class="mono dim">DEMO CONTROL · state</span><a href="#normal">Normal</a><a href="#quiet">Quiet</a><a href="#van-offline">Van offline</a><a href="#dense">Dense</a></nav>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+<dialog id="pick" aria-labelledby="pt"><form id="pf"><h2 id="pt"></h2><p class="dim" id="pd"></p><fieldset><legend class="sr">Choose a van</legend><div id="vans"></div></fieldset><div class="acts"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn p" type="submit">Send van</button></div></form></dialog>
+<script>
+(function(){
+const NAMED=[["Ferry Pier",800,396,"full",0,24,24],["Old Market",860,528,"empty",10,1,24],["Glass Works",910,102,"full",15,15,16],["Bridge End",660,96,"empty",20,2,24],["Quayside",410,150,"full",30,14,16],["Mill Lane",330,72,"empty",33,5,12],["Stadium North",630,264,"full",34,16,20],["Riverside Park",170,210,"full",45,9,12]];
+const VANS=[{id:1,home:[250,200],load:12},{id:2,home:[820,300],load:6},{id:3,home:[520,420],load:16},{id:4,home:[560,120],load:9}];
+let seed=7;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+const A=["Elm","Harbour","Kiln","Orchard","Tanner","Mercer","Gate","Wharf","Chapel","Cedar","Fisher","Priory","Anchor","Vine"],B=["Street","Square","Road","Court","Yard","Cross","Hill","Row","Green"];
+const S=[];
+NAMED.forEach(n=>S.push({name:n[0],x:n[1],y:n[2],cap:n[6],bikes:Math.round(n[6]/2),risk:{kind:n[3],mins:n[4],bikes:n[5]}}));
+const named=S.length;
+for(let i=0;S.length<120;i++){const x=40+rnd()*920,y=40+rnd()*520;if(S.some(s=>Math.hypot(s.x-x,s.y-y)<38)||i>5e4)continue;
+ const k=S.length-named,cap=[12,16,20,24][Math.floor(rnd()*4)];
+ S.push({name:A[k%A.length]+" "+B[Math.floor(k/A.length)%B.length],x,y,cap,bikes:Math.round(cap*(.3+rnd()*.4)),risk:null,k});}
+S.forEach((s,i)=>{s.id=i;s.van=VANS.reduce((a,v)=>Math.hypot(v.home[0]-s.x,v.home[1]-s.y)<Math.hypot(a.home[0]-s.x,a.home[1]-s.y)?v:a).id});
+// dense state: the next 32 stations get a risk
+const denseRisk={};S.slice(named,named+32).forEach((s,i)=>{const full=rnd()<.5;denseRisk[s.id]={kind:full?"full":"empty",mins:3+Math.round(i*1.6),bikes:full?s.cap-Math.floor(rnd()*3):1+Math.floor(rnd()*3)}});
+const STATES={normal:"Normal",quiet:"Quiet","van-offline":"Van offline",dense:"Dense"};
+let state="normal",sent={},page=0,opener=null,target=null;
+const $=id=>document.getElementById(id),svg=$("map"),NS="http://www.w3.org/2000/svg";
+const riskOf=s=>state==="quiet"?null:state==="dense"?s.risk||denseRisk[s.id]||null:s.risk;
+const offline=()=>state==="van-offline"?2:0;
+const when=m=>m===0?"now":m+" min",whenL=m=>m===0?"now":"in "+m+" min";
+const atRisk=()=>S.filter(riskOf).sort((a,b)=>riskOf(a).mins-riskOf(b).mins||a.id-b.id);
+const vanMins=(v,s)=>3+Math.round(Math.hypot(v.home[0]-s.x,v.home[1]-s.y)/45);
+const desc=s=>{const r=riskOf(s);return "Runs "+r.kind+" "+whenL(r.mins)+" · "+r.bikes+"/"+s.cap};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function render(){
+ const L=atRisk(),ne=L.filter(s=>riskOf(s).kind==="empty").length,nf=L.length-ne,nv=Object.keys(sent).length;
+ const cap=$("cap");cap.textContent="";
+ if(!L.length)cap.textContent="No station runs empty or full in the next hour";
+ else{const a=el("b","e",ne),b=el("b","f",nf);cap.append(a," empty · ",b," full within the hour")}
+ $("sub").textContent=nv?nv+(nv===1?" van":" vans")+" on the way":"";
+ $("ah").textContent=L.length?"Next to act on":"Nothing to act on";
+ const note=$("note");note.hidden=true;
+ const list=$("list");list.textContent="";const pager=$("pager");pager.hidden=true;
+ if(!L.length){
+  note.hidden=false;note.textContent="Next check 07:57. Watch these three: they are the closest to empty or full, not yet at risk.";
+  const w=S.slice().sort((a,b)=>Math.abs(b.bikes/b.cap-.5)-Math.abs(a.bikes/a.cap-.5)).slice(0,3);
+  w.forEach(s=>{const lo=s.bikes/s.cap<.5,li=el("li");li.append(el("span","dot ok"));const d=el("div");d.append(el("b",null,s.name),el("div","dim mono",s.bikes+"/"+s.cap+" bikes · "+(lo?"low":"high")+", not yet at risk"));li.append(d,el("span"));list.append(li)});
+ }else{
+  if(offline()){const n=L.filter(s=>s.van===2).length;note.hidden=false;note.textContent="Van 2 is offline. "+n+" stations have no van assigned.";}
+  const PS=10,pages=Math.ceil(L.length/PS);page=Math.min(page,pages-1);
+  const rows=L.length>PS?L.slice(page*PS,page*PS+PS):L;
+  rows.forEach(s=>{const r=riskOf(s),li=el("li");li.dataset.id=s.id;
+   li.append(el("span","dot "+r.kind+(sent[s.id]?" sent":"")));
+   const d=el("div");d.append(el("b",null,s.name),el("div","dim mono",desc(s)));
+   if(!sent[s.id]&&s.van===offline())d.append(el("div","flag mono","Unassigned · Van 2 offline"));
+   li.append(d);
+   if(sent[s.id]){const t=el("span","status mono","Van "+sent[s.id].van+" on the way · "+sent[s.id].mins+" min");t.tabIndex=-1;li.append(t)}
+   else{const b=el("button","btn","Send van");b.type="button";b.setAttribute("aria-label","Send van to "+s.name+". "+desc(s).replace("/"," of ")+" bikes.");b.onclick=()=>openPick(s,b);li.append(b)}
+   list.append(li)});
+  if(L.length>PS){pager.hidden=false;$("pg").textContent="Page "+(page+1)+" of "+pages+"";$("prev").disabled=page===0;$("next").disabled=page===pages-1}
+ }
+ document.querySelectorAll(".demo a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+state));
+ drawMap();
+}
+
+function drawMap(){
+ const w=Math.max(280,Math.round(svg.getBoundingClientRect().width)),narrow=innerWidth<=860,h=Math.round(narrow?w*1.5:w*.6);
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.textContent="";
+ const L=atRisk(),rr=narrow?[3.5,6]:[5,8];
+ svg.setAttribute("aria-label","Map of Central zone stations coloured by risk. "+(L.length?L.length+" at risk; the list beside it has each one.":"None at risk."));
+ const rv=document.createElementNS(NS,"path");rv.setAttribute("d","M0,"+.55*h+" C"+.2*w+","+.47*h+" "+.38*w+","+.63*h+" "+.56*w+","+.53*h+" S"+.86*w+","+.42*h+" "+w+","+.5*h);rv.setAttribute("class","river");rv.setAttribute("stroke-width",narrow?16:26);svg.append(rv);
+ const P=s=>({x:s.x/1000*w,y:s.y/600*h}),rad=s=>riskOf(s)?rr[1]:rr[0];
+ const obst=S.map(s=>{const p=P(s),r=rad(s)+(sent[s.id]?5:2);return{x:p.x-r,y:p.y-r,w:2*r,h:2*r,id:s.id}});
+ const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+ const placed=[],hidden=new Set();
+ L.slice(0,8).forEach(s=>{const p=P(s),r=rad(s)+(sent[s.id]?4:0),k=riskOf(s);
+  const t=document.createElementNS(NS,"text");t.textContent=s.name+" · "+(sent[s.id]?"van "+sent[s.id].van:when(k.mins));svg.append(t);
+  const bb=t.getBBox(),tw=bb.width+4,th=bb.height+2;let done=false;
+  // second pass lets a label cover fine stations; those dots are then not drawn (thinned)
+  out:for(const soft of [false,true])for(const g of [r+5,r+14]){
+   const C=[[g,-th/2],[-g-tw,-th/2],[g-3,r+1],[-g-tw+3,r+1],[g-3,-r-1-th],[-g-tw+3,-r-1-th],[-tw/2,g],[-tw/2,-g-th]];
+   for(const [dx,dy] of C){const q={x:p.x+dx,y:p.y+dy,w:tw,h:th};
+    if(q.x<2||q.y<2||q.x+q.w>w-2||q.y+q.h>h-2)continue;
+    if(obst.some(o=>o.id!==s.id&&(!soft||riskOf(S[o.id]))&&hit(q,o))||placed.some(o=>hit(q,o)))continue;
+    if(soft)obst.forEach(o=>{if(!riskOf(S[o.id])&&hit(q,o))hidden.add(o.id)});
+    t.setAttribute("x",q.x+2-bb.x);t.setAttribute("y",q.y+1-bb.y);placed.push(q);done=true;break out}}
+  if(!done)t.remove()});
+ S.filter(s=>!riskOf(s)&&!hidden.has(s.id)).concat(L.slice().reverse()).forEach(s=>{const p=P(s),k=riskOf(s);
+  if(k&&sent[s.id]){const g=document.createElementNS(NS,"circle");g.setAttribute("cx",p.x);g.setAttribute("cy",p.y);g.setAttribute("r",rr[1]+4);g.setAttribute("class","ring");svg.append(g)}
+  const c=document.createElementNS(NS,"circle");c.setAttribute("cx",p.x);c.setAttribute("cy",p.y);c.setAttribute("r",rad(s));c.setAttribute("class",k?k.kind:"ok");svg.append(c)});
+}
+
+function openPick(s,opener_){
+ opener=opener_;target=s;const r=riskOf(s),d=$("pick");
+ $("pt").textContent="Send a van to "+s.name;$("pd").textContent=desc(s)+" bikes";
+ const box=$("vans");box.textContent="";
+ const vs=VANS.map(v=>({v,m:vanMins(v,s)})).sort((a,b)=>(a.v.id===offline())-(b.v.id===offline())||a.m-b.m);
+ let first=true;
+ vs.forEach(({v,m})=>{const off=v.id===offline(),lab=el("label","van"+(off?" off":"")),i=el("input");i.type="radio";i.name="van";i.value=v.id;i.disabled=off;
+  if(!off&&first){i.checked=true;first=false}
+  const late=!off&&m>r.mins?" · "+(m-r.mins)+" min after the limit":"";
+  const tx=el("span",null,"Van "+v.id+" · load "+v.load+"/20 bikes · "+(off?"offline":m+" min away"+late));
+  lab.append(i,tx);box.append(lab)});
+ d.showModal();
+}
+$("pf").onsubmit=e=>{e.preventDefault();const i=document.querySelector("#vans input:checked");if(!i)return;
+ const v=VANS.find(x=>x.id==i.value),m=vanMins(v,target);sent[target.id]={van:v.id,mins:m};
+ $("pick").close();render();
+ $("live").textContent="Van "+v.id+" is on the way to "+target.name+", "+m+" minutes.";
+ const row=document.querySelector('[data-id="'+target.id+'"] .status');if(row)row.focus();};
+$("cancel").onclick=()=>$("pick").close();
+$("pick").addEventListener("close",()=>{if(opener&&document.activeElement===document.body&&opener.isConnected)opener.focus()});
+$("prev").onclick=()=>{page--;render();$("prev").disabled?$("next").focus():$("prev").focus()};
+$("next").onclick=()=>{page++;render();$("next").disabled?$("prev").focus():$("next").focus()};
+function setState(){const h=location.hash.slice(1);state=STATES[h]?h:"normal";sent={};page=0;render()}
+addEventListener("hashchange",setState);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawMap,80)});
+setState();
+})();
+</script></body></html>
