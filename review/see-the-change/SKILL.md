@@ -18,7 +18,7 @@ Done when you hold facts, diff, request and a test state.
 
 ## 2. Fill the cards
 
-Fill every card in [references/cards.md](references/cards.md) into a findings file. When you delegate this step, use sonnet. Write it in the format `python3 -I <skill folder>/scripts/build_page.py --help` prints.
+Fill every card in [references/cards.md](references/cards.md) into a findings file. When you delegate this step, use sonnet. Write it in the format `python3 -I <skill folder>/scripts/page.py --help` prints.
 
 Each finding: a title, one sentence on its effect, file:line, and a mark:
 
@@ -38,7 +38,7 @@ Done when every card with findings has a picture spec.
 
 ## 4. Build
 
-`python3 -I <skill folder>/scripts/build_page.py FINDINGS.json BASE HEAD --repo REPO > PAGE`. It fills `assets/page.html`, the count bar, the pictures and the code section, and masks values after secret-looking names in the diff. Put these header facts in the findings file:
+`python3 -I <skill folder>/scripts/page.py build FINDINGS.json BASE HEAD --repo REPO -o PAGE`. It fills `assets/page.html`, the count bar, the pictures and the code section, and masks values after secret-looking names in the diff, then runs the page checks and writes PAGE only when none fails. Put these header facts in the findings file:
 
 - often-changed files (facts `hotspots`, 10 or more changes);
 - files with one author (facts `knowledge`), left out when every file has one author;
@@ -46,11 +46,11 @@ Done when every card with findings has a picture spec.
 
 Save PAGE as `review/<PR, branch or short commit>.html`, or where the user says. In a repo, add `review/` to `.git/info/exclude`.
 
-Done when the build exits 0.
+Done when the build exits 0. On exit 1 or 2, fix what it prints and build again.
 
 ## 5. Check
 
-1. `python3 -I <skill folder>/scripts/check_page.py PAGE FINDINGS.json --repo REPO --base BASE --head HEAD` prints no FAIL.
+1. After any hand edit to PAGE, `python3 -I <skill folder>/scripts/page.py check PAGE FINDINGS.json --repo REPO --base BASE --head HEAD` prints no FAIL.
 2. Every Proven quotes a command that ran.
 3. A fresh sub-agent reads only the page with the code section closed: what does the change do, what would it check before merging? Fix what it guessed.
 4. Open it at desktop and 390 px (iframe if the browser has a minimum width), in light and dark. Look at the pictures; fix what is unreadable or clipped.
