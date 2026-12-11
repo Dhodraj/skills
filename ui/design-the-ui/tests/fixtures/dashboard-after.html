@@ -3,7 +3,7 @@
   dashboard-before.html after the audit's blocker, critical and warning
   findings were fixed. Every control the first version had is still here and
   still does the same thing: the search field, the two header controls, the
-  per-row menu and the create action. What changed is what the dispatcher can
+  per-row menu and the create action. What changed is what the fleet team can
   see and reach.
 
   tests/run.sh measures both files and asserts that the faults are gone and
@@ -13,7 +13,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dispatch — Overview</title>
+<title>Acme Bike Share — Overview</title>
 <style>
   :root {
     /* One scale, used by everything below. */
@@ -57,7 +57,7 @@
   .sub { color: var(--ink-quiet); font-size: var(--text-1);
          margin: 0 0 var(--space-4); }
 
-  /* One figure dominates: the dispatcher's job is the late runs. */
+  /* One figure dominates: the fleet team's job is the stations running low. */
   .headline { background: var(--surface); border: 1px solid var(--line);
               border-radius: var(--radius); padding: var(--space-4);
               display: flex; align-items: baseline; gap: var(--space-3);
@@ -116,7 +116,7 @@
 
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* At phone widths each run becomes its own block, so nothing scrolls
+  /* At phone widths each station becomes its own block, so nothing scrolls
      sideways and every control stays reachable with a thumb. */
   @media (max-width: 760px) {
     table, thead, tbody, tr, th, td { display: block; }
@@ -133,94 +133,94 @@
 </head>
 <body>
   <div class="top">
-    <span class="brand">Dispatch</span>
+    <span class="brand">Acme Bike Share</span>
     <div class="search">
-      <label for="run-search">Search runs</label>
-      <input id="run-search" type="search" placeholder="Run id or route">
-      <button class="iconbtn" aria-label="Filter runs">Filter</button>
+      <label for="station-search">Search stations</label>
+      <input id="station-search" type="search" placeholder="Station id or area">
+      <button class="iconbtn" aria-label="Filter stations">Filter</button>
       <button class="iconbtn" aria-label="Notifications">Alerts</button>
     </div>
   </div>
 
   <main>
     <h1>Overview</h1>
-    <p class="sub">All regions. Figures from 27 October 2026, 11:34.</p>
+    <p class="sub">All zones. Figures from 27 October 2026, 11:34.</p>
 
     <div class="headline">
       <span class="value">38</span>
-      <span class="label">runs are late</span>
-      <span class="note">6 failed · 12 trucks idle</span>
+      <span class="label">stations are low</span>
+      <span class="note">6 offline · 12 vans idle</span>
     </div>
 
     <h2>Today</h2>
     <ul class="figures">
-      <li><div class="label">Runs</div><div class="value">1,284</div></li>
-      <li><div class="label">On time</div><div class="value">91%</div></li>
-      <li><div class="label">Operators</div><div class="value">47</div></li>
+      <li><div class="label">Stations</div><div class="value">1,284</div></li>
+      <li><div class="label">Healthy</div><div class="value">91%</div></li>
+      <li><div class="label">Fleet team</div><div class="value">47</div></li>
       <li><div class="label">Avg duration</div><div class="value">3h 12m</div></li>
-      <li><div class="label">Reassigns</div><div class="value">19</div></li>
+      <li><div class="label">Rebalances</div><div class="value">19</div></li>
       <li><div class="label">Open tickets</div><div class="value">4</div></li>
     </ul>
 
-    <h2>Runs</h2>
+    <h2>Stations</h2>
     <div class="panel">
       <table>
-        <thead><tr><th>Run</th><th>Route</th><th>Operator</th><th>Status</th><th>Due</th><th>Duration</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Station</th><th>Area</th><th>Fleet lead</th><th>Status</th><th>Due</th><th>Duration</th><th>Actions</th></tr></thead>
         <tbody>
           <tr>
-            <td data-label="Run">RUN-2026-10-27-000418-GLA</td>
-            <td data-label="Route">Glasgow to Carlisle</td>
-            <td data-label="Operator">A. Okonkwo</td>
-            <td data-label="Status"><span class="status late"><span class="mark"></span>Late</span></td>
+            <td data-label="Station">STN-2026-10-27-000418-GLA</td>
+            <td data-label="Area">Harbour city centre</td>
+            <td data-label="Fleet lead">A. Okonkwo</td>
+            <td data-label="Status"><span class="status late"><span class="mark"></span>Low</span></td>
             <td data-label="Due">14:20</td>
             <td data-label="Duration">2h 51m</td>
-            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for run RUN-2026-10-27-000418-GLA">Actions</button></td>
+            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for station STN-2026-10-27-000418-GLA">Actions</button></td>
           </tr>
           <tr>
-            <td data-label="Run">RUN-2026-10-27-000419-EDI</td>
-            <td data-label="Route">Edinburgh to Newcastle</td>
-            <td data-label="Operator">M. Varga</td>
+            <td data-label="Station">STN-2026-10-27-000419-EDI</td>
+            <td data-label="Area">Northgate Riverway area</td>
+            <td data-label="Fleet lead">M. Varga</td>
             <td data-label="Status"><span class="status ok"><span class="mark"></span>On time</span></td>
             <td data-label="Due">15:05</td>
             <td data-label="Duration">1h 40m</td>
-            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for run RUN-2026-10-27-000419-EDI">Actions</button></td>
+            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for station STN-2026-10-27-000419-EDI">Actions</button></td>
           </tr>
           <tr>
-            <td data-label="Run">RUN-2026-10-27-000420-ABD</td>
-            <td data-label="Route">Aberdeen to Dundee</td>
-            <td data-label="Operator">S. Mbeki</td>
-            <td data-label="Status"><span class="status failed"><span class="mark"></span>Failed</span></td>
+            <td data-label="Station">STN-2026-10-27-000420-ABD</td>
+            <td data-label="Area">Eastmoor harbour front</td>
+            <td data-label="Fleet lead">S. Mbeki</td>
+            <td data-label="Status"><span class="status failed"><span class="mark"></span>Offline</span></td>
             <td data-label="Due">13:00</td>
             <td data-label="Duration">not recorded</td>
-            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for run RUN-2026-10-27-000420-ABD">Actions</button></td>
+            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for station STN-2026-10-27-000420-ABD">Actions</button></td>
           </tr>
           <tr>
-            <td data-label="Run">RUN-2026-10-27-000421-INV</td>
-            <td data-label="Route">Inverness to Perth</td>
-            <td data-label="Operator">Not assigned</td>
+            <td data-label="Station">STN-2026-10-27-000421-INV</td>
+            <td data-label="Area">Westbrook river bank</td>
+            <td data-label="Fleet lead">Not assigned</td>
             <td data-label="Status"><span class="status idle"><span class="mark"></span>Waiting</span></td>
             <td data-label="Due">18:30</td>
             <td data-label="Duration">not started</td>
-            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for run RUN-2026-10-27-000421-INV">Actions</button></td>
+            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for station STN-2026-10-27-000421-INV">Actions</button></td>
           </tr>
           <tr>
-            <td data-label="Run">RUN-2026-10-27-000422-GLA</td>
-            <td data-label="Route">Glasgow to Stranraer</td>
-            <td data-label="Operator">J. Fitzpatrick</td>
+            <td data-label="Station">STN-2026-10-27-000422-GLA</td>
+            <td data-label="Area">Harbour West End</td>
+            <td data-label="Fleet lead">J. Fitzpatrick</td>
             <td data-label="Status"><span class="status ok"><span class="mark"></span>On time</span></td>
             <td data-label="Due">16:45</td>
             <td data-label="Duration">3h 05m</td>
-            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for run RUN-2026-10-27-000422-GLA">Actions</button></td>
+            <td data-label="Actions"><button class="rowbtn" aria-label="Actions for station STN-2026-10-27-000422-GLA">Actions</button></td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="cta">
-      <button>Create run</button>
+      <button>Add station</button>
     </div>
 
-    <p class="foot">Dispatch · internal use only</p>
+    <p class="foot">Acme Bike Share · internal use only</p>
   </main>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
-  A fixture, not an example to copy. It is a plausible machine-built freight
-  dispatch dashboard carrying the faults this skill exists to catch: twelve
+  A fixture, not an example to copy. It is a plausible machine-built bike-share
+  fleet dashboard carrying the faults this skill exists to catch: twelve
   equal tiles with nothing dominant, status by colour alone, grey text below
   the contrast floor, icon-only controls with no name, 20px targets, a skipped
   heading level, an image with no reserved space or alt text, a table that
@@ -14,7 +14,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dispatch — Overview</title>
+<title>Acme Bike Share — Overview</title>
 <style>
   :root { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
   * { box-sizing: border-box; }
@@ -62,54 +62,54 @@
 </head>
 <body>
   <div class="top">
-    <span class="brand">Dispatch</span>
-    <input placeholder="Search runs">
+    <span class="brand">Acme Bike Share</span>
+    <input placeholder="Search stations">
     <button class="iconbtn"></button>
     <button class="iconbtn"></button>
   </div>
 
   <main>
     <h1>Overview</h1>
-    <p class="sub">All regions, last 24 hours. Updated a while ago.</p>
+    <p class="sub">All zones, last 24 hours. Updated a while ago.</p>
 
     <h3>Today</h3>
     <div class="tiles">
-      <div class="tile"><div class="label">Runs</div><div class="value">1,284</div><div class="delta up">+2.1%</div></div>
-      <div class="tile"><div class="label">On time</div><div class="value">91%</div><div class="delta up">+0.4%</div></div>
-      <div class="tile"><div class="label">Late</div><div class="value">38</div><div class="delta down">-1.2%</div></div>
-      <div class="tile"><div class="label">Failed</div><div class="value">6</div><div class="delta down">-0.3%</div></div>
-      <div class="tile"><div class="label">Idle trucks</div><div class="value">12</div><div class="delta up">+1.0%</div></div>
-      <div class="tile"><div class="label">Operators</div><div class="value">47</div><div class="delta up">+0.0%</div></div>
+      <div class="tile"><div class="label">Stations</div><div class="value">1,284</div><div class="delta up">+2.1%</div></div>
+      <div class="tile"><div class="label">Healthy</div><div class="value">91%</div><div class="delta up">+0.4%</div></div>
+      <div class="tile"><div class="label">Low</div><div class="value">38</div><div class="delta down">-1.2%</div></div>
+      <div class="tile"><div class="label">Offline</div><div class="value">6</div><div class="delta down">-0.3%</div></div>
+      <div class="tile"><div class="label">Idle vans</div><div class="value">12</div><div class="delta up">+1.0%</div></div>
+      <div class="tile"><div class="label">Fleet team</div><div class="value">47</div><div class="delta up">+0.0%</div></div>
       <div class="tile"><div class="label">Avg duration</div><div class="value">3h 12m</div><div class="delta down">-4m</div></div>
-      <div class="tile"><div class="label">Fuel spend</div><div class="value">£8,402</div><div class="delta up">+3.4%</div></div>
+      <div class="tile"><div class="label">Charging spend</div><div class="value">£8,402</div><div class="delta up">+3.4%</div></div>
       <div class="tile"><div class="label">Distance</div><div class="value">41,209</div><div class="delta up">+2.8%</div></div>
-      <div class="tile"><div class="label">Reassigns</div><div class="value">19</div><div class="delta up">+6.1%</div></div>
+      <div class="tile"><div class="label">Rebalances</div><div class="value">19</div><div class="delta up">+6.1%</div></div>
       <div class="tile"><div class="label">Tickets</div><div class="value">4</div><div class="delta down">-2</div></div>
-      <div class="tile"><div class="label">Depots</div><div class="value">9</div><div class="delta up">+0</div></div>
+      <div class="tile"><div class="label">Zones</div><div class="value">9</div><div class="delta up">+0</div></div>
     </div>
 
     <img class="hero" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20360%20120'%3E%3Crect%20width='360'%20height='120'%20fill='%23dfe3e8'/%3E%3C/svg%3E">
 
-    <h3>Runs</h3>
+    <h3>Stations</h3>
     <div class="panel">
       <table>
-        <thead><tr><th>Run</th><th>Route</th><th>Operator</th><th>Status</th><th>Due</th><th>Duration</th><th></th></tr></thead>
+        <thead><tr><th>Station</th><th>Area</th><th>Fleet lead</th><th>Status</th><th>Due</th><th>Duration</th><th></th></tr></thead>
         <tbody>
-          <tr><td>RUN-2026-10-27-000418-GLA</td><td>Glasgow to Carlisle</td><td>A. Okonkwo</td><td><span class="dot late"></span></td><td>14:20</td><td>2h 51m</td><td><button class="rowbtn">&#8943;</button></td></tr>
-          <tr><td>RUN-2026-10-27-000419-EDI</td><td>Edinburgh to Newcastle</td><td>M. Varga</td><td><span class="dot ok"></span></td><td>15:05</td><td>1h 40m</td><td><button class="rowbtn">&#8943;</button></td></tr>
-          <tr><td>RUN-2026-10-27-000420-ABD</td><td>Aberdeen to Dundee</td><td>S. Mbeki</td><td><span class="dot failed"></span></td><td>13:00</td><td>—</td><td><button class="rowbtn">&#8943;</button></td></tr>
-          <tr><td>RUN-2026-10-27-000421-INV</td><td>Inverness to Perth</td><td>unassigned</td><td><span class="dot idle"></span></td><td>18:30</td><td>—</td><td><button class="rowbtn">&#8943;</button></td></tr>
-          <tr><td>RUN-2026-10-27-000422-GLA</td><td>Glasgow to Stranraer</td><td>J. Fitzpatrick</td><td><span class="dot ok"></span></td><td>16:45</td><td>3h 05m</td><td><button class="rowbtn">&#8943;</button></td></tr>
+          <tr><td>STN-2026-10-27-000418-GLA</td><td>Harbour city centre</td><td>A. Okonkwo</td><td><span class="dot late"></span></td><td>14:20</td><td>2h 51m</td><td><button class="rowbtn">&#8943;</button></td></tr>
+          <tr><td>STN-2026-10-27-000419-EDI</td><td>Northgate Riverway area</td><td>M. Varga</td><td><span class="dot ok"></span></td><td>15:05</td><td>1h 40m</td><td><button class="rowbtn">&#8943;</button></td></tr>
+          <tr><td>STN-2026-10-27-000420-ABD</td><td>Eastmoor harbour front</td><td>S. Mbeki</td><td><span class="dot failed"></span></td><td>13:00</td><td>—</td><td><button class="rowbtn">&#8943;</button></td></tr>
+          <tr><td>STN-2026-10-27-000421-INV</td><td>Westbrook river bank</td><td>unassigned</td><td><span class="dot idle"></span></td><td>18:30</td><td>—</td><td><button class="rowbtn">&#8943;</button></td></tr>
+          <tr><td>STN-2026-10-27-000422-GLA</td><td>Harbour West End</td><td>J. Fitzpatrick</td><td><span class="dot ok"></span></td><td>16:45</td><td>3h 05m</td><td><button class="rowbtn">&#8943;</button></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="cta">
-      <button>Create run</button>
-      <button class="second">New run</button>
+      <button>Add station</button>
+      <button class="second">New station</button>
     </div>
 
-    <p class="foot">Dispatch · internal use only</p>
+    <p class="foot">Acme Bike Share · internal use only</p>
   </main>
 </body>
 </html>

@@ -49,7 +49,7 @@ test("geometry fixture: each of the five faults is reported", async () => {
   assert.equal(r.counts.nearTangents, 2);
   assert.deepEqual(r.nearTangents.map((t) => t.kind).sort(), ["gap across", "left edges miss"]);
   assert.equal(r.counts.wrappedUnits, 2);
-  assert.deepEqual(r.wrappedUnits.map((w) => w.text).sort(), ["128 GB", "64 TB"]);
+  assert.deepEqual(r.wrappedUnits.map((w) => w.text).sort(), ["128 km", "64 km"]);
 });
 
 test("geometry fixture: the sound panel and the wrapping prose are not reported", async () => {
@@ -99,11 +99,11 @@ test("dashboard after at 1440: no fault is reported", async () => {
   }
 });
 
-test("dashboard after keeps a named row control for every run", async () => {
+test("dashboard after keeps a named row control for every station", async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(fixture("dashboard-after"));
   for (const id of ["000418-GLA", "000419-EDI", "000420-ABD", "000421-INV", "000422-GLA"]) {
-    assert.equal(await page.locator(`[aria-label^="Actions for run RUN-2026-10-27-${id}"]`).count(), 1, id);
+    assert.equal(await page.locator(`[aria-label^="Actions for station STN-2026-10-27-${id}"]`).count(), 1, id);
   }
   await page.close();
 });
