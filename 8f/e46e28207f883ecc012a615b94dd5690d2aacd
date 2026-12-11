@@ -1,0 +1,16 @@
+ui/design-the-ui/tests/measure.test.js
+  h_58f6c52efce567 1-169
+ui/design-the-ui/tests/run.sh
+  h_58f6c52efce567 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8fe46e28207f883ecc012a615b94dd5690d2aacd",
+  "prompts": {},
+  "humans": {
+    "h_58f6c52efce567": {
+      "author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
