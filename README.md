@@ -3,8 +3,10 @@
 Your agent says "done". These skills make it prove it.
 
 A coding agent writes code faster than anyone can read it. The bottleneck has
-moved from writing to trusting. These are the rules a tech lead uses to trust
-work they did not write, turned into skills that Claude Code follows on its own.
+moved from writing to trusting. These are the rules for trusting work you did
+not write, turned into skills that Claude Code follows on its own.
+
+Every skill has its own page on [the site](https://dhodraj.github.io/skills/).
 
 ## Eight rules
 
