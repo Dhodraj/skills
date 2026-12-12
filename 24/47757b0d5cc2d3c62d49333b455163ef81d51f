@@ -1,0 +1,61 @@
+README.md
+  s_a78b65d303c009::t_759989e0cdeeb2 6-9
+index.html
+  s_a78b65d303c009::t_a3df1eb684fe57 1-46
+shared/site/build.py
+  s_a78b65d303c009::t_1ccae448553e85 1-142
+shared/site/skills.json
+  s_a78b65d303c009::t_9c83432e4ffd9e 1-907
+skill/check-the-instruction.html
+  s_a78b65d303c009::t_0979f3adfe825c 1-46
+skill/design-the-ui.html
+  s_a78b65d303c009::t_fe2a444fb31b69 1-46
+skill/dhodraj-mode.html
+  s_a78b65d303c009::t_e04287c7fe13cc 1-46
+skill/explain-it-my-way.html
+  s_a78b65d303c009::t_951d4ada899360 1-46
+skill/file-it-my-way.html
+  s_a78b65d303c009::t_9b29557294108e 1-46
+skill/find-a-component.html
+  s_a78b65d303c009::t_919e32875028d0 1-46
+skill/grill-the-implementation.html
+  s_a78b65d303c009::t_10b82bbab37e79 1-46
+skill/keep-a-wiki.html
+  s_a78b65d303c009::t_27a7e92c8c6a45 1-46
+skill/match-the-prototype.html
+  s_a78b65d303c009::t_f65b041d622947 1-46
+skill/pass-the-ticket.html
+  s_a78b65d303c009::t_42dd005658439f 1-46
+skill/remember-my-words.html
+  s_a78b65d303c009::t_9e5567bd886303 1-46
+skill/review-the-ui.html
+  s_a78b65d303c009::t_dbef2c04b8e61e 1-46
+skill/see-the-change.html
+  s_a78b65d303c009::t_fb0ae45e3c5c4e 1-46
+skill/tear-it-apart.html
+  s_a78b65d303c009::t_284d26ac3b6e05 1-46
+skill/tidy-the-instructions.html
+  s_a78b65d303c009::t_76d9c2d6fbd5c8 1-46
+skill/to-adr.html
+  s_a78b65d303c009::t_ca49ccf9cd849e 1-46
+skill/what-now.html
+  s_a78b65d303c009::t_1cafc276cea3d6 1-46
+skill/who-builds.html
+  s_a78b65d303c009::t_32bd531772ddd9 1-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2447757b0d5cc2d3c62d49333b455163ef81d51f",
+  "prompts": {},
+  "sessions": {
+    "s_a78b65d303c009": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90630e32-b153-4b2a-9163-a35795c44958",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
