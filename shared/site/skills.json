@@ -1,5 +1,5 @@
 {
- "lede": "Eighteen Claude Code skills for one way of working, from the first question to the record left behind. Each is an instruction file the agent loads on its own when the work matches.",
+ "lede": "Twenty Claude Code skills for one way of working, from the first question to the record left behind. Each is an instruction file the agent loads on its own when the work matches.",
  "groups": [
   {
    "name": "orchestration",
@@ -37,9 +37,10 @@
   },
   {
    "name": "teaching",
-   "line": "Explain how something works.",
+   "line": "Explain how something works, and tutor until you can do it.",
    "skills": [
-    "explain-it-my-way"
+    "explain-it-my-way",
+    "tutor-me"
    ]
   },
   {
@@ -47,6 +48,13 @@
    "line": "Keep files and folders in order.",
    "skills": [
     "file-it-my-way"
+   ]
+  },
+  {
+   "name": "thinking",
+   "line": "Work a problem or decision that is not code.",
+   "skills": [
+    "work-the-problem"
    ]
   }
  ],
@@ -902,6 +910,78 @@
     "git, when the folder is in a repository"
    ],
    "line": "Reorganises a folder tree by who reads it, and proves no file was lost."
+  },
+  "tutor-me": {
+   "summary": "Tutors you until you can do a task unaided. You attempt first, hints come one at a time, and the solution comes only when you ask.",
+   "without": "The agent explains the answer at once. You follow it, nod, and cannot do it the next day with the chat closed.",
+   "with": "You make each attempt yourself, get the smallest clue that moves you one step, and leave with a question for tomorrow and dated retests.",
+   "steps": [
+    {
+     "title": "Set the task",
+     "text": "Ask for one small task to do unaided, and an answer key you trust: notes, docs or a test."
+    },
+    {
+     "title": "Find the start",
+     "text": "Work back from the task to the skills it needs and give one tiny test per skill."
+    },
+    {
+     "title": "Run rounds",
+     "text": "Your attempt first, then one hint at a time. The full solution only when you ask, followed by a fresh version to solve unaided."
+    },
+    {
+     "title": "Close",
+     "text": "Say what you did unaided, set tomorrow's question and write retest dates further apart each time."
+    }
+   ],
+   "starts": [
+    "You say tutor me, quiz me, test me on or retest me",
+    "You want to learn something without being handed the answer",
+    "A lesson page goes to explain-it-my-way instead"
+   ],
+   "works_with": [
+    "explain-it-my-way"
+   ],
+   "needs": [],
+   "line": "Tutors you with hints, not answers, until you can do it alone."
+  },
+  "work-the-problem": {
+   "summary": "Works a business, money, team, career or life problem or decision from a measured gap to rival explanations, the cheapest test between them and a decision sized to how hard it is to undo.",
+   "without": "You get a tidy list of pros and cons, written from the inside view, with no number to check later.",
+   "with": "The gap has numbers and a date, each explanation states what it predicts, forecasts start from how cases like this usually end, and a tracker lets you score the outcome.",
+   "steps": [
+    {
+     "title": "Write the gap",
+     "text": "From now, to goal, by when, under these constraints, with numbers and a non-goals line."
+    },
+    {
+     "title": "Name the problem",
+     "text": "Well or ill defined, the bottleneck, how costly to undo, and whether the number itself could be wrong."
+    },
+    {
+     "title": "Test the constraints",
+     "text": "Mark each one real, assumed or invented and challenge the invented ones first."
+    },
+    {
+     "title": "Find rivals",
+     "text": "Write two or more explanations with their predictions, then the cheapest check that separates them."
+    },
+    {
+     "title": "Look outside",
+     "text": "Start forecasts from the reference class and draw any feedback loop before a fix."
+    },
+    {
+     "title": "Decide",
+     "text": "Criteria before options. Decide fast when it is cheap to undo; run a premortem when it is not."
+    }
+   ],
+   "starts": [
+    "You bring a business, money, team, career or life problem or decision",
+    "A number fell, or you must choose between paths",
+    "A choice about code, a tool or this setup goes to what-now instead"
+   ],
+   "works_with": [],
+   "needs": [],
+   "line": "Works a problem or decision that is not code, from a measured gap to a scored forecast."
   }
  }
 }
