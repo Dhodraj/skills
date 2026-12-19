@@ -1,0 +1,19 @@
+.claude-plugin/plugin.json
+  s_fd1418d2a4a8c5::t_60b54084541173 34-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2b1c128875c572af976922e4185a1f6bdcef120c",
+  "prompts": {},
+  "sessions": {
+    "s_fd1418d2a4a8c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad128684-0f87-45b4-ad7b-6d5f251451d9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
