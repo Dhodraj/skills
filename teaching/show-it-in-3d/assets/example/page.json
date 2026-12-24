@@ -1,0 +1,46 @@
+{
+  "title": "How a bike-share city runs for a day",
+  "kicker": "Worked example, invented city and numbers",
+  "answer": "Three stations share one pool of 60 bikes. A van moves bikes from the full station to the empty one before the evening rush.",
+  "sections": [
+    {
+      "id": "stations", "nav": "Stations",
+      "title": "Where the bikes stand",
+      "say": "Riders leave Hill in the morning and stop at the Harbour. By noon Hill is almost empty.",
+      "picture": "Three bike stations on a street. A stack of bikes stands at each one, and the stacks change between morning and noon.",
+      "sizes": "The height of a stack is its number of bikes. Colour only tells the stations apart.",
+      "views": [
+        {"id": "morning", "label": "7:00", "table": {"head": ["Station", "Bikes", "What it means"], "rows": [
+          {"key": "hill", "value": 30, "cells": ["Hill", "30", "Ready for the morning rush"]},
+          {"key": "market", "value": 20, "cells": ["Market", "20", "Half full"]},
+          {"key": "harbour", "value": 10, "cells": ["Harbour", "10", "Room for bikes to arrive"]}]}},
+        {"id": "noon", "label": "12:00", "table": {"head": ["Station", "Bikes", "What it means"], "rows": [
+          {"key": "hill", "value": 4, "cells": ["Hill", "4", "Riders find almost none"]},
+          {"key": "market", "value": 18, "cells": ["Market", "18", "Little change"]},
+          {"key": "harbour", "value": 38, "cells": ["Harbour", "38", "Nearly no free dock"]}]}}
+      ]
+    },
+    {
+      "id": "van", "nav": "Van trip",
+      "title": "How the van puts it right",
+      "say": "The van makes one round trip at noon. It carries 20 bikes from the Harbour to Hill.",
+      "picture": "A van depot, the Harbour station and Hill station on a map, with a dot that travels between them.",
+      "sizes": "Sizes and colours have no meaning here. The dot is the van.",
+      "table": {"head": ["Place or step", "What happens"], "rows": [
+        {"key": "depot", "cells": ["Depot", "The van starts and ends here"]},
+        {"key": "harbour", "cells": ["Harbour", "Has too many bikes at noon"]},
+        {"key": "hill", "cells": ["Hill", "Has too few bikes at noon"]},
+        {"from": "depot", "to": "harbour", "cells": ["1. Drive out", "The van leaves empty"]},
+        {"from": "harbour", "to": "hill", "cells": ["2. Carry", "It loads 20 bikes and drives to Hill"]},
+        {"from": "hill", "to": "depot", "cells": ["3. Return", "It unloads and drives back empty"]}]}
+    },
+    {
+      "id": "limits", "nav": "Limits",
+      "title": "What is not known yet",
+      "say": "These two points could change the plan.",
+      "table": {"head": ["Question", "Answer today"], "rows": [
+        {"cells": ["How many bikes are in repair?", "Not confirmed"]},
+        {"cells": ["Does rain change the morning rush?", "Not confirmed"]}]}
+    }
+  ]
+}

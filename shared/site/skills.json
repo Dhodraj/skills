@@ -37,9 +37,10 @@
   },
   {
    "name": "teaching",
-   "line": "Explain how something works, and tutor until you can do it.",
+   "line": "Explain how something works, show a plan in 3D, and tutor until you can do it.",
    "skills": [
     "explain-it-my-way",
+    "show-it-in-3d",
     "tutor-me"
    ]
   },
@@ -871,6 +872,44 @@
     "The video tools in the skill's `references/video.md`, only when you ask for a video"
    ],
    "line": "Explains how something works as a lesson page, with the mechanism drawn."
+  },
+  "show-it-in-3d": {
+   "summary": "Builds one offline HTML page that explains a system, plan or decision. Each topic gets a 3D object that fits it, tied to a short table.",
+   "without": "You get a wall of text, or the same stack of boxes for every topic, and nothing shows whether the picture matches the facts.",
+   "with": "A click on a table row points at its part, and a click on a part finds its row. The page also works on a phone and without 3D.",
+   "steps": [
+    {
+     "title": "Collect the facts",
+     "text": "Write each claim down with its source, and mark what is inferred or not confirmed."
+    },
+    {
+     "title": "Choose the picture",
+     "text": "Pick a 3D object, a flat drawing or a table alone, from what each topic is about."
+    },
+    {
+     "title": "Write the page",
+     "text": "Put the words and tables in one file and the scenes in another, then build one HTML file."
+    },
+    {
+     "title": "Check it",
+     "text": "Try every control at three page sizes and without 3D. Look at the pictures, and have a fresh agent check the claims."
+    }
+   ],
+   "starts": [
+    "You ask for a 3D view, or a page that explains an architecture, plan or comparison",
+    "How one mechanism works goes to `explain-it-my-way` instead",
+    "A page for a PR or commits goes to `see-the-change` instead"
+   ],
+   "works_with": [
+    "explain-it-my-way",
+    "see-the-change"
+   ],
+   "needs": [
+    "python3, and Node 22 or later",
+    "A Chromium browser for the check; set `CHROME` to its path when none is found",
+    "The writing check at `~/.claude/scripts/writing-check.js`"
+   ],
+   "line": "Explains a system, plan or decision with 3D objects tied to short tables."
   },
   "file-it-my-way": {
    "summary": "Reorganises a folder tree around who reads it and what they look for. It plans first, moves nothing until you approve, then proves no file or link was lost.",
