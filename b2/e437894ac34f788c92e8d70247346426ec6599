@@ -1,0 +1,91 @@
+.claude-plugin/plugin.json
+  s_dd98c6324239e6::t_11822d79c7a26e 35
+README.md
+  s_dd98c6324239e6::t_175c5844551a3c 43
+index.html
+  s_dd98c6324239e6::t_a1e99718d57d5e 46
+shared/site/skills.json
+  s_dd98c6324239e6::t_091dfdc0152fa8 40,43,876-913
+skill/check-the-instruction.html
+  s_dd98c6324239e6::t_fafa504be38970 46
+skill/design-the-ui.html
+  s_dd98c6324239e6::t_4a9b5be197baed 46
+skill/dhodraj-mode.html
+  s_dd98c6324239e6::t_2d3f6eb60663d7 46
+skill/explain-it-my-way.html
+  s_dd98c6324239e6::t_0ddcfecbc8a235 46
+skill/file-it-my-way.html
+  s_dd98c6324239e6::t_2810481d9c8484 46
+skill/find-a-component.html
+  s_dd98c6324239e6::t_59a0e249f85115 46
+skill/grill-the-implementation.html
+  s_dd98c6324239e6::t_66eb0a76290ef2 46
+skill/keep-a-wiki.html
+  s_dd98c6324239e6::t_d197cb0dbf54e5 46
+skill/match-the-prototype.html
+  s_dd98c6324239e6::t_d7d55d523240bc 46
+skill/pass-the-ticket.html
+  s_dd98c6324239e6::t_8a995163fbb293 46
+skill/remember-my-words.html
+  s_dd98c6324239e6::t_bc448cc164528a 46
+skill/review-the-ui.html
+  s_dd98c6324239e6::t_c814882cb55efc 46
+skill/see-the-change.html
+  s_dd98c6324239e6::t_7381da74203d23 46
+skill/show-it-in-3d.html
+  s_dd98c6324239e6::t_ba59b72cc0f2b1 1-46
+skill/tear-it-apart.html
+  s_dd98c6324239e6::t_3026d06bc22f6c 46
+skill/tidy-the-instructions.html
+  s_dd98c6324239e6::t_647507d13d9ea3 46
+skill/to-adr.html
+  s_dd98c6324239e6::t_e412bdf855134e 46
+skill/tutor-me.html
+  s_dd98c6324239e6::t_73f6e88c43de95 46
+skill/what-now.html
+  s_dd98c6324239e6::t_5ab57d58f70b79 46
+skill/who-builds.html
+  s_dd98c6324239e6::t_8699bc2d159583 46
+skill/work-the-problem.html
+  s_dd98c6324239e6::t_11d401611605f8 46
+teaching/README.md
+  s_dd98c6324239e6::t_6f3175f8d28675 4
+teaching/show-it-in-3d/SKILL.md
+  s_dd98c6324239e6::t_0091754ce1e9f3 1-56
+teaching/show-it-in-3d/assets/engine.js
+  s_dd98c6324239e6::t_f5fca2042e1818 1-212
+teaching/show-it-in-3d/assets/example/page.json
+  s_dd98c6324239e6::t_c59c36ed46c91e 1-46
+teaching/show-it-in-3d/assets/example/scenes.js
+  s_dd98c6324239e6::t_a2f8cadd3153c8 1-25
+teaching/show-it-in-3d/assets/page.css
+  s_dd98c6324239e6::t_cee9184fa638a2 1-35
+teaching/show-it-in-3d/assets/space-grotesk-OFL.txt
+  s_dd98c6324239e6::t_14677290919f9e 1-93
+teaching/show-it-in-3d/assets/three.js
+  s_dd98c6324239e6::t_2f5a8ea86e1f96 1-4395
+teaching/show-it-in-3d/references/scenes.md
+  s_dd98c6324239e6::t_cebb4bcd83bc89 1-60
+teaching/show-it-in-3d/scripts/build.py
+  s_dd98c6324239e6::t_3513438fd6197d 1-141
+teaching/show-it-in-3d/scripts/check.mjs
+  s_dd98c6324239e6::t_498de2d611a8fe 1-111
+teaching/show-it-in-3d/tests/faults.test.mjs
+  s_dd98c6324239e6::t_ee8f8db4e39105 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b2e437894ac34f788c92e8d70247346426ec6599",
+  "prompts": {},
+  "sessions": {
+    "s_dd98c6324239e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe1c6441-ad18-4b63-a93b-d1d4f1577f05",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
