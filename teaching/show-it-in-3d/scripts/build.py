@@ -105,10 +105,9 @@ def main(src, out):
     bad = check(page)
     if bad:
         sys.exit("NOT BUILT\n" + "\n".join(bad))
-    font = "".join(
-        f'@font-face{{font-family:"Space Grotesk";font-weight:{w};src:url(data:font/woff2;base64,{base64.b64encode((ASSETS / f"space-grotesk-latin-{w}-normal.woff2").read_bytes()).decode()}) format("woff2")}}'
-        for w in (400, 600)
-    )
+    # design.css (fonts, colours, themes, shared by every page skill) then page.css (this skill's layout), fonts inlined
+    style = re.sub(r"url\((fonts/[^)]+)\)", lambda m: "url(data:font/woff2;base64," + base64.b64encode((ASSETS / m[1]).read_bytes()).decode() + ")",
+                   (ASSETS / "design.css").read_text() + (ASSETS / "page.css").read_text())
     data = {"sections": [
         {"id": s["id"], "picture": bool(s.get("picture")), "views": [v["id"] for v in s.get("views", [])], "rows": [{**r, "view": v["id"]} if v else r for v, t in tables_of(s) for r in t["rows"]]}
         for s in page["sections"]
@@ -122,11 +121,17 @@ def main(src, out):
         (ASSETS / "three.js").read_text(), (ASSETS / "engine.js").read_text(),
         "{const {scene,shape,at}=Show;\n" + (src / "scenes.js").read_text() + "\n}", "Show.start();",
     )))
+    # light by default; the button switches the theme and the browser remembers the choice
+    theme = ('<script>(function(){var r=document.documentElement,b=document.querySelector(".theme"),'
+             'set=function(t){r.dataset.theme=t;b.textContent=t=="dark"?"Light theme":"Dark theme";'
+             'b.setAttribute("aria-pressed",t=="dark")};try{set(localStorage.getItem("theme")||"light")}catch(e){set("light")}'
+             'b.onclick=function(){var t=r.dataset.theme=="dark"?"light":"dark";set(t);try{localStorage.setItem("theme",t)}catch(e){}}})()</script>')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
-        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(page["title"])}</title>'
-        f'<style>{font}{(ASSETS / "page.css").read_text()}</style></head><body><canvas id="gl" aria-hidden="true"></canvas>'
+        f'<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(page["title"])}</title>'
+        f'<style>{style}</style></head><body><canvas id="gl" aria-hidden="true"></canvas>'
         + (f'<nav class="top" aria-label="Pages">{top}</nav>' if top else "")
+        + '<div class="bar"><button class="theme" type="button">Dark theme</button></div>' + theme
         + f'<nav class="rail" aria-label="On this page">{rail}</nav><main><header class="hero"><p class="kicker">{esc(page["kicker"])}</p><h1>{esc(page["title"])}</h1>'
         f'<p class="answer">{esc(page["answer"])}</p><p class="how">Drag a picture to turn it. Click a table row to find its part, or click a part to find its row.</p></header>'
         + "".join(section(s, n, src) for n, s in enumerate(page["sections"], 1))

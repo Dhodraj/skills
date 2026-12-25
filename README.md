@@ -41,6 +41,7 @@ Ideas that were weighed and refused are kept, each with its reason, in
 | [orchestration](orchestration/README.md) | `who-builds`, `remember-my-words`, `grill-the-implementation`, `what-now`, `keep-a-wiki`, `pass-the-ticket`, `dhodraj-mode` | Keeping long or parallel agent work honest |
 | [ui](ui/README.md) | `design-the-ui`, `match-the-prototype`, `find-a-component`, `review-the-ui` | Building and reviewing an interface against the running page |
 | [teaching](teaching/README.md) | `explain-it-my-way`, `show-it-in-3d`, `tutor-me` | Explaining how something works, mechanism first, showing a system or plan in 3D, and tutoring until you can do it unaided |
+| [writing](writing/README.md) | `page-it-my-way` | Writing an HTML document for its reader, in one house look |
 | [workspace](workspace/README.md) | `file-it-my-way` | Reorganising a folder without losing a file or a link |
 | [thinking](thinking/README.md) | `work-the-problem` | Working a problem or decision outside code, from a measured gap to a scored forecast |
 

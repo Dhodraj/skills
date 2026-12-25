@@ -18,7 +18,7 @@ or at BASE when "at" is "base" (cite removed lines that way).
 SPEC is a draw.py picture spec. Card names, questions and the card count (N) come from references/cards.md.
 Exits 2 on a bad findings file or an unfilled placeholder.
 """
-import argparse, collections, html, json, os, re, subprocess, sys, tempfile
+import argparse, base64, collections, html, json, os, re, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -178,6 +178,13 @@ def code_section(repo, base, head, proven_src):
     return out + "".join(f[3] for f in sorted(files, key=lambda f: f[:3]))
 
 
+def design():
+    """The shared design.css (fonts, colours, themes) with its fonts inlined, so the page is one file."""
+    assets = os.path.join(HERE, "..", "assets")
+    font = lambda m: "url(data:font/woff2;base64," + base64.b64encode(open(os.path.join(assets, m[1]), "rb").read()).decode() + ")"
+    return re.sub(r"url\((fonts/[^)]+)\)", font, open(os.path.join(assets, "design.css"), encoding="utf-8").read())
+
+
 def build(data, base, head, repo):
     names = load_cards()
     seen = validate(data, names)
@@ -204,7 +211,7 @@ def build(data, base, head, repo):
                 f'<li><a href="#{fid}">{T(x["title"])}</a> <span class="q">{E(name)} · {LABEL[x["mark"]]}</span></li>' for fid, name, x in first) + "</ol>") if first else "",
             "CARDS": "".join(body),
             "NOT_CHECKED": " · ".join(T(x) for x in data.get("not_checked", [])) or "Nothing noted.",
-            "CODE": code_section(repo, base, head, proven)}
+            "CODE": code_section(repo, base, head, proven), "DESIGN": design()}
     tpl = open(os.path.join(HERE, "..", "assets", "page.html"), encoding="utf-8").read()
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: vals[m[1]], tpl)
     if "{{" in out:
@@ -306,6 +313,7 @@ def self_test():
         out = re.sub(r"<!--.*?-->", "", out, flags=re.S)
         assert "{{" not in out and out.count('<details class="card"') == len(names) and out.count('class="file"') == 1
         assert out.index("mk proven") < out.index("mk read")
+        assert "--page:" in out and "data:font/woff2;base64," in out, "the shared design.css and its fonts are inlined"
         assert "Settle before merging" not in out and ">Shown by a run<" in out and '<details class="proof">' in out
         data["cards"][0]["findings"][0]["mark"] = "open"
         out = build(data, "HEAD~1", "HEAD", d)

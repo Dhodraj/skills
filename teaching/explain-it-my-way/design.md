@@ -1,37 +1,42 @@
 # Design
 
-Every page and video uses these tokens and nothing else. `assets/tokens.css` holds them as CSS custom properties; `assets/example-prompt-caching.html` shows them in use.
+Colours, the Space Grotesk font and the light and dark themes come from `assets/design.css`, which every page skill shares. Do not edit that copy. It is copied from `writing/page-it-my-way/design.css` in the skills repo, and a change there reaches every page skill. This file holds only what is this skill's own. `assets/example-prompt-caching.html` shows both in use.
 
 ## Colour
 
-Dark only.
+Use the role tokens of `design.css` and no fixed colours, so a page works in both themes. Light is the default; the theme button switches to dark.
 
-| Token | Value | Use |
-|---|---|---|
-| `--ground` | #0A0B0D | page background |
-| `--surface` | #0F1114 | cards, diagram frames |
-| `--surface-raised` | #111318 | raised cards |
-| `--line` | #1E2127 | dividers |
-| `--line-strong` | #2C3038 | frames, diagram strokes |
-| `--text` | #EDEEF0 | headings, diagram labels |
-| `--text-secondary` | #A3A8B0 | paragraphs |
-| `--text-tertiary` | #868C96 | meta lines, notes |
-| `--accent` | #5FB3AA | "this is the point" |
+| Use | Token |
+|---|---|
+| page background | `--page` |
+| cards, diagram frames | `--surface` |
+| code, hover, raised cells | `--track` |
+| dividers | `--line` |
+| frames, diagram strokes | `--line-strong` |
+| headings | `--heading` |
+| diagram labels, card titles | `--text` |
+| paragraphs | `--text-mute` |
+| meta lines, notes | `--text-faint` |
+| "this is the point": progress, focus | `--accent` |
+| links | `--link` |
+| primary button | `--strong` with `--on-strong` text |
 
 Status pairs, line over fill:
 
 | Meaning | Line | Fill |
 |---|---|---|
-| good, hit, reused | `--ok` #7BD88F | `--ok-fill` #16301F |
-| cost, write, new | `--warn` #F2C46D | `--warn-fill` #332A16 |
-| broken, miss | `--bad` #FF8A80 | `--bad-fill` #3A1B1A |
-| information | `--info` #8AB4F8 | `--info-fill` #15213A |
+| good, hit, reused | `--good` | `--good-fill` |
+| cost, write, new | `--warn` | `--warn-fill` |
+| broken, miss | `--bad` | `--bad-fill` |
+| information | `--info` | `--info-fill` |
 
-Lesson zones colour their label: `--story-1` teal, `--story-2` blue, `--story-3` violet, `--story-4` amber, `--story-5` coral.
+Lesson zones colour their label: Start here `--group-5`, Under the hood `--group-3`, Money `--warn`, Breaks `--group-4`, Check `--group-1`.
+
+In SVG, write a colour as `fill="var(--good)"` or `stroke="var(--line-strong)"`.
 
 ## Type
 
-- Sans: Space Grotesk. Mono: JetBrains Mono, for labels, code chips and K,V-style cells.
+- Sans: Space Grotesk, as `var(--font)`. Mono: JetBrains Mono, as `var(--font-mono)`, for labels, code chips and K,V-style cells.
 - Body 15px, line height 1.6. Titles 32px, weight 600, letter spacing -0.02em. Most labels 13px. Meta labels mono 11px uppercase.
 - Weight 600 is the only bold.
 
@@ -48,12 +53,13 @@ Lesson zones colour their label: `--story-1` teal, `--story-2` blue, `--story-3`
 - **Lesson**: meta line, h2 as a claim or question, content, pager.
 - **Bottom-line card**: `.bluf`, 2px top border in the zone colour, about 19 words.
 - **Stat tile**, **tag pill**, **note line**, **code chip**.
+- **Theme button** at the top of the side column.
 - One lesson on screen; arrow keys move; progress marks in localStorage.
 
 ## Fonts offline
 
-Pages load the two fonts from `../_assets/fonts/` as woff2, never from the web.
+Pages load `design.css` and the fonts from `../_assets/`, never from the web.
 
 ## Video
 
-Same tokens on a 1920x1080 frame: `--ground` background, `--text` captions in Space Grotesk, status pairs for hit and miss, mono for cells.
+A video uses dark colours close to those of `design.css` on a 1920x1080 frame. It has a `--page` background, `--text` captions in Space Grotesk, status pairs for hit and miss, and mono for cells. `assets/video-revideo/src/theme.tsx` holds them as constants, which the sync script does not update.

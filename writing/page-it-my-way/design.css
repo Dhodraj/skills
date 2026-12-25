@@ -1,0 +1,24 @@
+/* The house look of every page skill: the font, the colour roles and the two themes. Each skill keeps its own layout.
+   A rule names what a colour does, never the colour. Light is the default; the page sets html[data-theme=dark]
+   for the dark theme, which applies on screen only, so print is always light. */
+@font-face{font-family:"Space Grotesk";font-weight:400;src:url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
+:root{
+  color-scheme:light;
+  --font:"Space Grotesk",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --page:#F4F7FC;--surface:#FFFFFF;--line:#D3DDEE;--line-strong:#B9C6DE;--text:#0B1B38;--heading:#0D2D6B;--text-mute:#46577A;--text-faint:#5B6B8C;
+  --link:#1F5BD6;--accent:#1F5BD6;--track:#EEF3FB;
+  --strong:#0D2D6B;--on-strong:#FFFFFF;--on-accent:#FFFFFF;
+  --group-1:#6B3FB8;--group-2:#14704F;--group-3:#0B7285;--group-4:#A8326E;--group-5:#3B4FC4;--group-1-fill:#EFE7FA;
+  --good:#14704F;--good-fill:#E2F3EB;--warn:#8F5B00;--warn-fill:#FFF4DF;--bad:#B3261E;--bad-fill:#FFD5CC;--info:#1F5BD6;--info-fill:#DDE8FF;
+  --scale-1:#E2F3EB;--scale-2:#DDE8FF;--scale-3:#FFE9C7;--scale-4:#FFD5CC;
+}
+@media screen{[data-theme=dark]{
+  color-scheme:dark;
+  --page:#0A0B0D;--surface:#0F1114;--line:#2C3038;--line-strong:#3A3F49;--text:#EDEEF0;--heading:#EDEEF0;--text-mute:#A3A8B0;--text-faint:#868C96;
+  --link:#8AB4F8;--accent:#5FB3AA;--track:#15181D;
+  --strong:#15213A;--on-strong:#EDEEF0;--on-accent:#0A0B0D;
+  --group-1:#C9A2F0;--group-2:#7BD88F;--group-3:#5FB3AA;--group-4:#F49AC1;--group-5:#8AB4F8;--group-1-fill:#261C36;
+  --good:#7BD88F;--good-fill:#16301F;--warn:#F2C46D;--warn-fill:#332A16;--bad:#FF8A80;--bad-fill:#3A1B1A;--info:#8AB4F8;--info-fill:#15213A;
+  --scale-1:#16301F;--scale-2:#15213A;--scale-3:#332A16;--scale-4:#3A1B1A;
+}}

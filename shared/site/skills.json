@@ -1,5 +1,5 @@
 {
- "lede": "Twenty Claude Code skills for one way of working, from the first question to the record left behind. Each is an instruction file the agent loads on its own when the work matches.",
+ "lede": "Claude Code skills for one way of working, from the first question to the record left behind. Each is an instruction file the agent loads on its own when the work matches.",
  "groups": [
   {
    "name": "orchestration",
@@ -42,6 +42,13 @@
     "explain-it-my-way",
     "show-it-in-3d",
     "tutor-me"
+   ]
+  },
+  {
+   "name": "writing",
+   "line": "Write a document for its reader, in one house look.",
+   "skills": [
+    "page-it-my-way"
    ]
   },
   {
@@ -896,13 +903,16 @@
     }
    ],
    "starts": [
-    "You ask for a 3D view, or a page that explains an architecture, plan or comparison",
+    "You ask for a 3D view",
+    "It offers itself in one line for a large plan or architecture",
     "How one mechanism works goes to `explain-it-my-way` instead",
-    "A page for a PR or commits goes to `see-the-change` instead"
+    "A page for a PR or commits goes to `see-the-change` instead",
+    "A document without 3D goes to `page-it-my-way` instead"
    ],
    "works_with": [
     "explain-it-my-way",
-    "see-the-change"
+    "see-the-change",
+    "page-it-my-way"
    ],
    "needs": [
     "python3, and Node 22 or later",
@@ -910,6 +920,47 @@
     "The writing check at `~/.claude/scripts/writing-check.js`"
    ],
    "line": "Explains a system, plan or decision with 3D objects tied to short tables."
+  },
+  "page-it-my-way": {
+   "summary": "Builds one HTML document on any subject for a named reader: a summary, plan, estimate, report or decision. The outline follows what the reader must do with it, and every page shares one look, light by default with a dark theme.",
+   "without": "Each page comes in a new style, with long paragraphs and colours that mean two things. The printout cuts boxes in half.",
+   "with": "The answer comes first, and each section opens with a table, timeline or cards. A script checks the page on a phone and a laptop, in both themes and on paper.",
+   "steps": [
+    {
+     "title": "Name the reader",
+     "text": "Write what the reader must do or know after reading, and set the outline in their order."
+    },
+    {
+     "title": "Write the content",
+     "text": "Put the words in one JSON file, with each number in one place, and build the page from it."
+    },
+    {
+     "title": "Check it",
+     "text": "Run the check script, look at its four screenshots and the PDF, and fix what it finds."
+    },
+    {
+     "title": "Read it cold",
+     "text": "A fresh agent reads the page text alone and flags lines that need context and statements that contradict."
+    }
+   ],
+   "starts": [
+    "You ask for a document, report, plan, estimate, summary or decision as HTML",
+    "How something works goes to `explain-it-my-way` instead",
+    "A 3D view goes to `show-it-in-3d` instead",
+    "A PR goes to `see-the-change` instead",
+    "An app screen goes to `design-the-ui` instead"
+   ],
+   "works_with": [
+    "explain-it-my-way",
+    "show-it-in-3d",
+    "see-the-change",
+    "design-the-ui"
+   ],
+   "needs": [
+    "python3, and Node 22 or later",
+    "The playwright package and its Chromium, for the check"
+   ],
+   "line": "Writes an HTML document for its reader, in one house look."
   },
   "file-it-my-way": {
    "summary": "Reorganises a folder tree around who reads it and what they look for. It plans first, moves nothing until you approve, then proves no file or link was lost.",

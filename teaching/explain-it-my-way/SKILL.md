@@ -51,13 +51,14 @@ Done when each lesson names its diagram (or says none) and its facts.
 
 ## 4. Build the page
 
-Copy `assets/example-prompt-caching.html` and keep its `<head>`, `<style>`, side nav, map, pager and `<script>`; replace the map tiles and lessons with your script. Colours, type, spacing and components follow `design.md`; `assets/tokens.css` holds the same tokens as CSS, already inlined in the example. Draw each diagram as hand-written inline SVG following `references/diagrams.md`.
+Copy `assets/example-prompt-caching.html` and keep its `<head>`, `<style>`, theme button, side nav, map, pager and scripts. Replace the map tiles and lessons with your script. In the copy, point the `design.css` link and the `fonts/` URLs at `../_assets/`. Colours, type, spacing and components follow `design.md`; colours and the light and dark themes come from `assets/design.css`. Draw each diagram as hand-written inline SVG following `references/diagrams.md`.
 
 Save the lesson as a bundle at `<project>/docs/explained-my-way/<topic>/`, creating `docs/` if needed. Outside a git repository, ask the user where to save it. The bundle:
 
 ```
 docs/explained-my-way/
   index.html          titled "Explained my way": one card per lesson, rebuilt from every lesson.json
+  _assets/design.css  copied from the skill's `assets/design.css`
   _assets/fonts/      Space Grotesk and JetBrains Mono woff2, copied from the skill's `assets/fonts/`
   <topic>/
     index.html        the lesson page (the video, when there is one, sits near the top)
@@ -68,16 +69,16 @@ docs/explained-my-way/
     _make/            facts, lesson script, video script, captions, scene source; no reader page links here
 ```
 
-Paths are relative, so the folder works opened directly, zipped or served. Pages load fonts only from `../_assets/fonts/`, never from the web. To share a lesson outside the repo, zip the reader files and leave out `_make/`; readers get `sources.html`, not the facts notes. Add `_make/narration/` and `_make/frames/` to the project's `.gitignore`; renders rebuild them. A new version replaces files in place and bumps `version` in `lesson.json`.
+Paths are relative, so the folder works opened directly, zipped or served. Pages load `design.css` and the fonts only from `../_assets/`, never from the web. To share a lesson outside the repo, zip the reader files and leave out `_make/`; readers get `sources.html`, not the facts notes. Add `_make/narration/` and `_make/frames/` to the project's `.gitignore`; renders rebuild them. A new version replaces files in place and bumps `version` in `lesson.json`.
 
 ## 5. Check the page
 
 Run each, and fix what fails:
 
-1. `python3 -I scripts/measure.py prose PAGE` and `... svgs PAGE`: `fail` list empty; one SVG per lesson that names a diagram, each `viewBox="0 0 960 H"`.
+1. `python3 -I scripts/measure.py prose PAGE` and `... svgs PAGE`: `fail` list empty and `fills_literal` empty for every SVG; one SVG per lesson that names a diagram, each `viewBox="0 0 960 H"`.
 2. Extract the visible text to a file and run `node ~/.claude/scripts/writing-check.js FILE`; fix flags in prose (diagram labels joined into one line are not prose).
 3. Give the page text alone, diagram labels included, to a fresh sub-agent. Ask it to explain each transformation step by step and to quote every sentence where it had to guess. Fix each gap.
-4. Open the page with the **ego-browser** skill, check the console is empty, screenshot the map and every lesson, and look at each screenshot: labels inside their boxes, nothing clipped, arrows pointing at what they name.
+4. Open the page with the ego-browser skill and check the console is empty. Screenshot the map and every lesson in both themes, and look at each screenshot.
 
 Done when all four pass and every screenshot has been looked at. Report the page path, the facts file path and the not-confirmed list.
 

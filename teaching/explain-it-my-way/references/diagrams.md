@@ -11,7 +11,7 @@ Every diagram is hand-written inline SVG inside its lesson. The example page sho
 
 ## Colour
 
-Colours, status pairs and type come from `../design.md`. Use only those tokens.
+Colours and status pairs are the role tokens that `../design.md` lists. Write them as `fill="var(--good)"` or `stroke="var(--line-strong)"`, so a diagram works in both themes. Never write a fixed colour.
 
 ## Kind by concept
 

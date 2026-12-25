@@ -1,0 +1,42 @@
+{
+  "facts": {"hires": "6", "cost": "EUR 435,000", "review": "15 July", "support_cost": "EUR 165,000", "eng_cost": "EUR 270,000"},
+  "colours": {"Support": "group-1", "Engineering": "group-2", "Approved": "group-3", "Waits for budget": "warn", "On hold": "hold"},
+  "title": "Q3 hiring plan: support and engineering",
+  "lead": "We plan to hire {hires} people from July to September, at a salary cost of {cost} a year. Two roles are approved; three wait for the budget review on {review}, and one is on hold.",
+  "stats": [
+    ["Hires", "{hires} people", "by the end of September"],
+    ["Salary cost", "{cost} a year", "for all {hires} roles"],
+    ["Time to hire", "7 weeks", "from job post to signed offer"]
+  ],
+  "callout": ["The cost covers salaries only.", "Recruiting fees and equipment are not in the {cost}."],
+  "sections": [
+    {"kind": "terms", "title": "Terms", "terms": [
+      ["Role", "One job we hire one person for."],
+      ["Approved", "The role has a budget, and we can post the job now."],
+      ["Waits for budget", "We post the job only if the budget review on {review} approves it."],
+      ["On hold", "The role stays in the plan, and we post the job only after the team lead confirms the need."],
+      ["Start", "The month the person starts work."]
+    ]},
+    {"kind": "timeline", "title": "Hiring calendar", "intro": "Each bar runs from the job post to the start date.",
+     "periods": [["July", 31], ["August", 31], ["September", 30]],
+     "rows": [["Support lead", "Support", 1, 3], ["Support agents", "Support", 2, 3], ["Engineers", "Engineering", 1, 3]]},
+    {"kind": "cards", "title": "Roles by team", "columns": ["Role", "Status", "Start"], "chip_column": 1, "cards": [
+      {"name": "Support", "group": "Support", "about": "Answers customer questions by chat and email within one working day.", "rows": [
+        ["Support lead, who plans shifts and trains new agents", "Approved", "September"],
+        ["Support agent for the morning shift", "Waits for budget", "September"],
+        ["Support agent for the evening shift", "Waits for budget", "September"]]},
+      {"name": "Engineering", "group": "Engineering", "about": "Builds and runs the customer app and its servers.", "rows": [
+        ["Backend engineer for payments", "Approved", "September"],
+        ["Frontend engineer for the customer app", "Waits for budget", "September"],
+        ["Test engineer who writes automated tests", "On hold", "September"]]}
+    ]},
+    {"kind": "table", "title": "Hires by month", "columns": ["Team", "July", "August", "September"], "rows": [
+      ["Support", "Post 1 job", "Post 2 jobs", "3 people start"],
+      ["Engineering", "Post 3 jobs", "Interviews", "3 people start"]],
+     "note": "A job is posted on the first working day of the month."},
+    {"kind": "table", "title": "Cost by team", "columns": ["Team", "Roles", "Salary cost a year"], "rows": [
+      ["Support", "3", "{support_cost}"],
+      ["Engineering", "3", "{eng_cost}"],
+      ["All teams", "{hires}", "{cost}"]]}
+  ]
+}

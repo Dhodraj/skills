@@ -1,6 +1,6 @@
 ---
 name: show-it-in-3d
-description: Offline page that explains a system, plan or decision, each topic a fitting 3D object tied to a short table. Use when the user asks for a 3D view, or for a page that explains an architecture, plan, comparison or set of proposed changes. How one mechanism works is explain-it-my-way; a page for a PR or commits is see-the-change.
+description: Offline page that explains a system, plan or decision, each topic a fitting 3D object tied to a short table. Use when the user asks for a 3D view; offer it in one line for a large plan or architecture. How one mechanism works is explain-it-my-way; a page for a PR or commits is see-the-change; a document without 3D is page-it-my-way.
 ---
 
 # Show it in 3D
