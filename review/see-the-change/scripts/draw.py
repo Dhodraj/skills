@@ -31,10 +31,11 @@ def svg(h, body, label):
 
 def fit(text, px, char, most=3):
     """Wrap text to the box width; SVG text never wraps itself. char is the average glyph width in px."""
-    lines = textwrap.wrap(str(text), max(int(px / char), 4)) or [""]
+    n = max(int(px / char), 4)
+    lines = textwrap.wrap(str(text), n, break_long_words=False) or [""]  # never split a word across lines
     if len(lines) > most:
-        lines = lines[:most]; lines[-1] = lines[-1][: max(len(lines[-1]) - 1, 1)] + "…"
-    return lines
+        lines = lines[:most]; lines[-1] += "…"
+    return [l if len(l) <= n else l[: n - 1] + "…" for l in lines]
 
 
 def tlines(x, y, lines, cls, lh=18):
@@ -44,13 +45,20 @@ def tlines(x, y, lines, cls, lh=18):
 SANS, MONO, SMALL = 8.2, 8.3, 6.9  # average glyph widths at the page's .t, .mono and .t3 sizes
 
 
-def node(x, y, w, h, state, kind, title, sub=""):
+def node(x, y, w, h, state, kind, title, sub="", most=(2, 1)):
+    """most: the largest number of title and sub lines."""
     s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" class="nd {E(state)}"/>'
     s += f'<text x="{x+14}" y="{y+20}" class="k {E(state)}">{E(kind)}</text>'
-    t = fit(title, w - 28, SANS, 2)
+    t = fit(title, w - 28, SANS, most[0])
     s += tlines(x + 14, y + 40, t, f"t {E(state)}")
-    if sub: s += tlines(x + 14, y + 40 + 18 * len(t) + 2, fit(sub, w - 28, SMALL, 1), "t3")
+    if sub: s += tlines(x + 14, y + 40 + 18 * len(t) + 2, fit(sub, w - 28, SMALL, most[1]), "t3", 16)
     return s
+
+
+def node_h(w, title, sub, most):
+    """Height a node needs to show its title and sub lines without clipping."""
+    t, b = len(fit(title, w - 28, SANS, most[0])), len(fit(sub, w - 28, SMALL, most[1])) if sub else 0
+    return 40 + 18 * (t - 1) + (16 * b + 4 if b else 0) + 16
 
 
 def edge(x1, y1, x2, y2, state=""):
@@ -58,8 +66,12 @@ def edge(x1, y1, x2, y2, state=""):
     return f'<path d="M{x1} {y1}C{mx} {y1} {mx} {y2} {x2} {y2}" class="eg {E(state)}" marker-end="url(#ar)"/>'
 
 
-def flow(s, nh=92, gap=22, top=40):
-    cols = s["cols"]; ncol = len(cols); cw = (W - 40) / ncol; bw = cw - 70
+def flow(s, nh=92, gap=22, top=40, most=(3, 3)):
+    cols = s["cols"]; ncol = len(cols)
+    ag = min(70, max(30, (W - 40) / ncol * 0.25))  # room for the arrow between columns; narrow pictures get less
+    bw = (W - 40 - (ncol - 1) * ag) / ncol; cw = bw + ag
+    nodes = [(list(nd) + [""])[:5] for col in cols for nd in col if nd is not None]
+    nh = max([nh] + [node_h(bw, t, sub, most) for _, _, _, t, sub in nodes])
     pos, body = {}, []
     rows = max(s.get("rows", 0), max(len(c) for c in cols))
     h = top + rows * (nh + gap) + 10
@@ -71,7 +83,7 @@ def flow(s, nh=92, gap=22, top=40):
             if nd is None: continue
             nid, st, kind, title, sub = (list(nd) + [""])[:5]
             x = 20 + ci * cw; y = y0 + ri * (nh + gap)
-            pos[nid] = (x, y, bw); body.append(node(x, y, bw, nh, st, kind, title, sub))
+            pos[nid] = (x, y, bw); body.append(node(x, y, bw, nh, st, kind, title, sub, most))
     edges = []  # drawn first, so boxes sit on top of any line that passes behind them
     for a, b, st in s.get("edges", []):
         if a in pos and b in pos:
@@ -141,21 +153,26 @@ def timeline(s):
 
 def boundary(s):
     inside, outside = s["inside"], s["outside"]
-    nh, gap, top = 70, 18, 54
+    nh, gap, top, lane = 70, 18, 54, 150  # lane: open strip between the zones for arrows and their labels
     n = max(len(inside), len(outside)); h = top + n * (nh + gap) + 24
-    zw = (W - 60) / 2; xo = W - 20 - zw
-    b = [f'<rect x="10" y="10" width="{zw+20}" height="{h-20}" rx="12" class="zone in"/><text x="26" y="36" class="k">{E(s.get("in_label", "Trusted"))}</text>',
-         f'<rect x="{xo-10}" y="10" width="{zw+20}" height="{h-20}" rx="12" class="zone out"/><text x="{xo+6}" y="36" class="k">{E(s.get("out_label", "Outside"))}</text>']
-    pos = {}
-    for x, col in ((20, inside), (xo, outside)):
+    zw = (W - 20 - lane) / 2; xo = W - 10 - zw
+    b = [f'<rect x="10" y="10" width="{zw}" height="{h-20}" rx="12" class="zone in"/><text x="26" y="36" class="k">{E(s.get("in_label", "Trusted"))}</text>',
+         f'<rect x="{xo}" y="10" width="{zw}" height="{h-20}" rx="12" class="zone out"/><text x="{xo+16}" y="36" class="k">{E(s.get("out_label", "Outside"))}</text>']
+    pos, nw = {}, zw - 24
+    for x, col in ((22, inside), (xo + 12, outside)):
         for i, nd in enumerate(col):
             if nd is None: continue
             nid, st, k, t, sub = (list(nd) + [""])[:5]
-            y = top + i * (nh + gap); pos[nid] = (x, y); b.append(node(x, y, zw - 20, nh, st, k, t, sub))
+            y = top + i * (nh + gap); pos[nid] = (x, y); b.append(node(x, y, nw, nh, st, k, t, sub))
     for a, c, t in s.get("crossings", []):
         (xa, ya), (xc, yc) = pos[a], pos[c]
-        b.append(edge(xa + zw - 18, ya + nh / 2, xc - 4, yc + nh / 2, "bad"))
-        b.append(f'<text x="{W/2}" y="{(ya+yc)/2 + nh/2 - 10}" text-anchor="middle" class="t3">{E(t)}</text>')
+        x1, x2 = (xa + nw, xc - 4) if xa < xc else (xa, xc + nw + 4)  # leave by the side that faces the target
+        y1, y2 = ya + nh / 2, yc + nh / 2
+        b.append(edge(x1, y1, x2, y2, "bad"))
+        ls = fit(t, lane - 16, SMALL, 2)
+        lx, anchor = (x2 + 10, "start") if x2 < x1 else (x2 - 10, "end")  # beside the arrowhead, so each label names one arrow
+        ly = y2 + 20 if y1 < y2 else y2 - 8 - 14 * (len(ls) - 1)  # on the side the curve does not arrive from
+        b.append(tlines(lx, ly, ls, "t3", 14).replace("<text ", f'<text text-anchor="{anchor}" ', 1))
     return svg(h, "".join(b), s["label"]), h
 
 
@@ -232,8 +249,16 @@ def self_test():
     assert out.count("<tspan") >= 2, "long compare text must wrap"
     back = render({"kind": "flow", "label": "b", "cols": [[["a", "same", "k", "A", ""]], [["b", "same", "k", "B", ""]]], "edges": [["b", "a", ""]]}, 960)
     m = re.search(r'<path d="M([\d.]+) [\d.]+C[^"]* ([\d.]+) [\d.]+" class="eg', back)
-    assert m and float(m[2]) > 300 and float(m[1]) < 500, "a backward edge runs from B's left side to A's right side"
+    (ax, aw), (bx, _) = [(float(x), float(w)) for x, w in re.findall(r'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', back)]
+    assert m and float(m[1]) == bx - 2 and float(m[2]) == ax + aw + 4, "a backward edge runs from B's left side to A's right side"
     assert back.index('class="eg') < back.index('class="nd'), "edges sit under boxes"
+    four = render({"kind": "flow", "label": "f", "cols": [[[c, "same", "UI", "Reconnect", "lost-ack own message comes back"]] for c in "abcd"]}, 600)
+    assert "Recon<" not in four and ">nect<" not in four, "a narrow flow box keeps words whole"
+    assert "message" in four, "a narrow flow box shows a second sub line"
+    cross = render({"kind": "boundary", "label": "b", "inside": [["i", "same", "K", "t", "s"], ["j", "same", "K", "t", "s"]],
+                    "outside": [["o", "bad", "K", "t", "s"]], "crossings": [["o", "j", "in"], ["i", "o", "out"]]}, 960)
+    for m in re.finditer(r'd="M([\d.]+) [\d.]+C[\d.]+ [\d.]+ [\d.]+ [\d.]+ ([\d.]+) ', cross):
+        assert all(abs(float(v) - 480) < 100 for v in m.groups()), "a crossing runs only in the strip between the zones"
     print("draw.py self-test ok")
 
 

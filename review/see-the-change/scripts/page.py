@@ -11,6 +11,7 @@ FINDINGS.json: {"title", "meta", "what", "header": [..], "not_checked": [..],
   "cards": [{"n": 1..N, "state": "hit|none|nc", "note": "text for none and nc",
              "picture": {"before": SPEC, "after": SPEC} | {"single": SPEC} | {"marked": SPEC, "before": SPEC} | null,
              "findings": [{"mark": "proven|read|open", "title", "why", "src", "at"?}]}]}
+Every Open finding is also listed at the top under "Settle before merging".
 title, meta, what, header, notes, titles and why are page text; write `x` for code.
 src: "path:line", then " · command" for a Proven finding. The path is checked at HEAD,
 or at BASE when "at" is "base" (cite removed lines that way).
@@ -26,6 +27,7 @@ import draw
 
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 MARKS = ["proven", "read", "open"]
+LABEL = {"proven": "Shown by a run", "read": "Seen in code only", "open": "Unconfirmed"}  # what a reader sees for each mark
 HEX = re.compile(r"(?<!&)#[0-9a-fA-F]{3,8}\b")
 
 
@@ -90,9 +92,9 @@ def check_src(data, repo, base, head):
     return bad
 
 
-def finding(x):
-    return (f'<div class="find"><b><span class="mk {x["mark"]}">{x["mark"]}</span>{T(x["title"])}</b>'
-            f'<p class="why">{T(x["why"])}</p><span class="src">{E(x["src"])}</span></div>')
+def finding(x, fid):
+    return (f'<div class="find" id="{fid}"><b><span class="mk {x["mark"]}">{LABEL[x["mark"]]}</span>{T(x["title"])}</b>'
+            f'<p class="why">{T(x["why"])}</p><details class="proof"><summary>Source</summary><span class="src">{E(x["src"])}</span></details></div>')
 
 
 def figure(pic):
@@ -100,8 +102,10 @@ def figure(pic):
     if not pic:
         return "", "wide"
     if "before" in pic and "after" in pic:
-        return ('<div class="ba"><div class="fig"><span class="lbl">Before</span>' + draw.render(pic["before"], 600) +
-                '</div><div class="fig after"><span class="lbl">After</span>' + draw.render(pic["after"], 600) + '</div></div>'), "stack"
+        # the pane label already says Before or After; a heading that repeats it would print twice
+        bare = lambda spec, lbl: {k: v for k, v in spec.items() if not (k == "heading" and str(v).strip().lower() == lbl)}
+        return ('<div class="ba"><div class="fig"><span class="lbl">Before</span>' + draw.render(bare(pic["before"], "before"), 600) +
+                '</div><div class="fig after"><span class="lbl">After</span>' + draw.render(bare(pic["after"], "after"), 600) + '</div></div>'), "stack"
     if "marked" in pic:
         return ('<div class="fig">' + draw.render(pic["marked"], 960) + '<details class="was"><summary>Show before</summary>' +
                 draw.render(pic["before"], 960) + '</details></div>'), "stack"
@@ -177,14 +181,15 @@ def code_section(repo, base, head, proven_src):
 def build(data, base, head, repo):
     names = load_cards()
     seen = validate(data, names)
-    bar, body = [], []
+    bar, body, first = [], [], []
     for i, (name, q) in names.items():
         c = seen[i]; state = c["state"]
         finds = sorted(c.get("findings") or [], key=lambda x: MARKS.index(x["mark"]))
         if state == "hit":
             fig, layout = figure(c.get("picture"))
             cls = " ".join(x for x in ("body", layout) if x)
-            inner = f'<div class="{cls}">{fig}<div class="finds">{"".join(finding(x) for x in finds)}</div></div>'
+            first += [(f"c{i}-{k}", name, x) for k, x in enumerate(finds, 1) if x["mark"] == "open"]
+            inner = f'<div class="{cls}">{fig}<div class="finds">{"".join(finding(x, f"c{i}-{k}") for k, x in enumerate(finds, 1))}</div></div>'
             label, count = f"{len(finds)} to look at", str(len(finds))
         else:
             inner = f'<div class="body wide"><p class="fold">{T(c.get("note") or "Not checked.")}</p></div>'
@@ -194,7 +199,10 @@ def build(data, base, head, repo):
                     f'<div><h2>{E(name)}</h2><div class="q">{E(q)}</div></div><span class="state {state}">{label}</span></summary>{inner}</details>')
     proven = " ".join(x["src"] for c in seen.values() for x in c.get("findings") or [] if x["mark"] == "proven")
     vals = {"TITLE": E(data["title"]), "META": E(data["meta"]), "WHAT": T(data["what"]),
-            "HEADER": "".join(f"<span>{T(h)}</span>" for h in data.get("header", [])), "BAR": "".join(bar), "CARDS": "".join(body),
+            "HEADER": "".join(f"<span>{T(h)}</span>" for h in data.get("header", [])), "BAR": "".join(bar),
+            "FIRST": ('<h3 class="sec">Settle before merging</h3><ol class="first">' + "".join(
+                f'<li><a href="#{fid}">{T(x["title"])}</a> <span class="q">{E(name)} · {LABEL[x["mark"]]}</span></li>' for fid, name, x in first) + "</ol>") if first else "",
+            "CARDS": "".join(body),
             "NOT_CHECKED": " · ".join(T(x) for x in data.get("not_checked", [])) or "Nothing noted.",
             "CODE": code_section(repo, base, head, proven)}
     tpl = open(os.path.join(HERE, "..", "assets", "page.html"), encoding="utf-8").read()
@@ -298,6 +306,11 @@ def self_test():
         out = re.sub(r"<!--.*?-->", "", out, flags=re.S)
         assert "{{" not in out and out.count('<details class="card"') == len(names) and out.count('class="file"') == 1
         assert out.index("mk proven") < out.index("mk read")
+        assert "Settle before merging" not in out and ">Shown by a run<" in out and '<details class="proof">' in out
+        data["cards"][0]["findings"][0]["mark"] = "open"
+        out = build(data, "HEAD~1", "HEAD", d)
+        assert re.search(r'Settle before merging</h3><ol class="first"><li><a href="#c1-2">r</a>', out) and 'id="c1-2"' in out
+        data["cards"][0]["findings"][0]["mark"] = "read"
         for bad in (lambda: data["cards"][0].update(findings=[data["cards"][0]["findings"][0]] * 6),
                     lambda: data["cards"].pop(), lambda: data["cards"][0]["findings"][0].update(mark="x")):
             try: bad(); build(data, "HEAD~1", "HEAD", d); assert False, "no exit"

@@ -2,7 +2,7 @@
 
 | # | Card | Question | Look at | Picture |
 |---|---|---|---|---|
-| 1 | Behaviour and interface | What does a user or caller see differently? | Decision rules in words; routes, flags, exports, outputs, errors; `--help` or schema dump on both sides. Fold structure-only hunks into one line. For one rule repeated across many files, show the rule, one example and the files that differ | Flow (`flow`): event, steps, outputs |
+| 1 | Behaviour and interface | What does a user or caller see differently? | Decision rules in words; routes, flags, exports, outputs, errors; `--help` or schema dump on both sides. Fold structure-only hunks into one line. For one rule repeated across many files, show the rule, one example and the files that differ | Flow (`flow`): what starts it, the steps, what comes out |
 | 2 | Reach | Where else does it run, and what did it miss? | Callers; other entry points to the same write; run kinds and platforms; usual partners left untouched (label them "usual partner · untouched"); new code nothing calls or reads | Ripple (`flow`): changed file first, what depends on it beside |
 | 3 | Design and complexity | Is the shape of the code better or worse? | Interface width; new dependency edges; the same knowledge in two places; new special-case branches; layers skipped; more machinery than the task needs; recorded architecture decisions it touches | Module and dependency graph (`flow`) |
 | 4 | Reuse | Does the repo already do this? | `git grep` at HEAD for the same callee, literal, fields or rule; copies that must now change together | New code beside the existing copy (`compare`) |
@@ -22,6 +22,7 @@
 - Cards 10 and 11 compare two things, not two versions: draw them side by side.
 - A card with no natural Before, such as a new file or a new assumption, uses one panel.
 - The Tests grid already has Before and After columns.
+- The small label above a box is the `kind` slot of a flow or boundary node. It says what the box is to a reader new to the product, such as "screen" or "the person sees". Never put a code role there, such as "event", "caller", "route" or "shown as". Leave it empty when the title already says it.
 
 ## Marks
 

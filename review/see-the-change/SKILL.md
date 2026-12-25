@@ -5,7 +5,7 @@ description: "Review page for a PR, branch or commit range that a person reads i
 
 # See the change
 
-One HTML page a tech lead reads instead of the code. No verdict, no score: the reader decides.
+One HTML page a tech lead reads instead of the code. Write it for a reader new to the repo and the product. No verdict, no score: the reader decides.
 
 ## 1. Collect
 
@@ -20,7 +20,7 @@ Done when you hold facts, diff, request and a test state.
 
 Fill every card in [references/cards.md](references/cards.md) into a findings file. When you delegate this step, use sonnet. Write it in the format `python3 -I <skill folder>/scripts/page.py --help` prints.
 
-Each finding: a title, one sentence on its effect, file:line, and a mark:
+Each finding: a title, one sentence on its effect, file:line, and a mark. Write the title and the effect for a reader new to the product. Say in plain words what changes for a person or a caller. A code name may follow the plain words, never replace them. The marks:
 
 - **Proven**: a command shows it. Quote it.
 - **Read**: the code shows it; nothing ran it.
@@ -38,7 +38,7 @@ Done when every card with findings has a picture spec.
 
 ## 4. Build
 
-`python3 -I <skill folder>/scripts/page.py build FINDINGS.json BASE HEAD --repo REPO -o PAGE`. It fills `assets/page.html`, the count bar, the pictures and the code section, and masks values after secret-looking names in the diff, then runs the page checks and writes PAGE only when none fails. Put these header facts in the findings file:
+`python3 -I <skill folder>/scripts/page.py build FINDINGS.json BASE HEAD --repo REPO -o PAGE`. It fills `assets/page.html`, the count bar, the pictures and the code section, and masks values after secret-looking names in the diff, then runs the page checks and writes PAGE only when none fails. Open `what` with one sentence on what the product and the changed part are. Put these header facts in the findings file, each with why it matters to the reader:
 
 - often-changed files (facts `hotspots`, 10 or more changes);
 - files with one author (facts `knowledge`), left out when every file has one author;
@@ -52,10 +52,11 @@ Done when the build exits 0. On exit 1 or 2, fix what it prints and build again.
 
 1. After any hand edit to PAGE, `python3 -I <skill folder>/scripts/page.py check PAGE FINDINGS.json --repo REPO --base BASE --head HEAD` prints no FAIL.
 2. Every Proven quotes a command that ran.
-3. A fresh sub-agent reads only the page with the code section closed: what does the change do, what would it check before merging? Fix what it guessed.
-4. Open it at desktop and 390 px (iframe if the browser has a minimum width), in light and dark. Look at the pictures; fix what is unreadable or clipped.
+3. A fresh sub-agent reads only the page with the code section closed, as someone new to the repo and the product. It answers: what does the change do, what would it check before merging, and which words would a person new to the product not know? Fix what it guessed; explain or replace each word it lists.
+4. Save the findings file's prose to a file, one paragraph per field: `what`, header facts, notes, finding titles and effects. Run `node ~/.claude/scripts/writing-check.js FILE` on it and fix what it flags.
+5. Open it at desktop and 390 px (iframe if the browser has a minimum width), in light and dark. Look at the pictures; fix what is unreadable or clipped.
 
-Done when all four pass. Report the page path, findings per card and the not-checked list.
+Done when all five pass. Report the page path, findings per card and the not-checked list.
 
 ## Video, on request
 

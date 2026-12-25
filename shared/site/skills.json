@@ -504,7 +504,7 @@
   "see-the-change": {
    "summary": "Turns a pull request, branch or commit range into one local HTML page. It sorts changes into review cards, each with a before and after picture and its proof. Code comes last.",
    "without": "You read the whole diff line by line to learn what a change does. Nothing tells you which claims were run and which were only read.",
-   "with": "You read a page with no verdict and no score. Each finding is marked proven, read or open, and the code section stays closed until you want it.",
+   "with": "You read a page with no verdict and no score. Each finding says how it is known: shown by a run, seen in code only, or unconfirmed. The code section stays closed until you want it.",
    "steps": [
     {
      "title": "Collect",
