@@ -1,0 +1,37 @@
+review/see-the-change/SKILL.md
+  s_45eff2c844b45f::t_36fc538bf25e06 8,23,41,55-57,59
+review/see-the-change/assets/page.html
+  s_45eff2c844b45f::t_7a08b5354742c5 47,49,108-109,119
+review/see-the-change/references/cards.md
+  s_45eff2c844b45f::t_235fcee79f0480 5,25
+review/see-the-change/scripts/draw.py
+  s_d7ee199eebb0d4::t_96343dfd16f8aa 34-35,37-38,48-49,52,54,58-63,69-74,86,156,158-162,166,169-175,252-253,255-261
+review/see-the-change/scripts/page.py
+  s_45eff2c844b45f::t_10c3719cbe6c7e 14,30,95-97,105-108,184,191-192,202-205,309-313
+shared/site/skills.json
+  s_45eff2c844b45f::t_d1167ce7babbcd 507
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b68725ce37c82b570954b8ef53d1e84cdb58254a",
+  "prompts": {},
+  "sessions": {
+    "s_45eff2c844b45f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58219d70-9314-42eb-9877-5e66f072e39a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    },
+    "s_d7ee199eebb0d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0321095-188e-402f-a66c-29e3e86a85d9",
+        "model": "unknown"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
