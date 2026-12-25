@@ -1,0 +1,131 @@
+.claude-plugin/plugin.json
+  s_45eff2c844b45f::t_769f81d51d606c 36
+README.md
+  s_45eff2c844b45f::t_adadfef4bc155d 44
+examples/see-the-change-6eaa38b.html
+  s_45eff2c844b45f::t_4a84bf847ac5d9 2,8-33,35-40,45-48,50,54-56,60,64,67-72,74-80,82-86,88-92,94-100,104,110-113,115,117
+index.html
+  s_45eff2c844b45f::t_1d73f7ef41c7de 1,46
+review/see-the-change/assets/design.css
+  s_bee40ad307c7e2::t_7a96fe48a29739 1-25
+review/see-the-change/assets/page.html
+  s_45eff2c844b45f::t_4ca27dedeccd2d 2,8,10-15,20-23,25,29-31,35,39,42-47,49-55,57-61,63-67,69-75,79,85-88,90,92
+review/see-the-change/scripts/page.py
+  s_45eff2c844b45f::t_dd8548d6f7148d 21,181-187,214,316
+shared/scripts/sync-design.mjs
+  s_bee40ad307c7e2::t_4bf7cb66e2c84c 1-35
+shared/scripts/sync-design.test.mjs
+  s_bee40ad307c7e2::t_34e33220c66eea 1-19
+shared/site/skills.json
+  s_45eff2c844b45f::t_409986315cad0e 2,47-53,906-907,909-910,914-915,924-964
+skill/check-the-instruction.html
+  s_45eff2c844b45f::t_69a7167c4518de 46
+skill/design-the-ui.html
+  s_45eff2c844b45f::t_4acebfd0e8a29e 46
+skill/dhodraj-mode.html
+  s_45eff2c844b45f::t_d47c3b7b17d6a6 46
+skill/explain-it-my-way.html
+  s_45eff2c844b45f::t_f59df918927f17 46
+skill/file-it-my-way.html
+  s_45eff2c844b45f::t_0c1f7b0e80ca56 46
+skill/find-a-component.html
+  s_45eff2c844b45f::t_a16d609b944eb1 46
+skill/grill-the-implementation.html
+  s_45eff2c844b45f::t_b4fbd9362e3687 46
+skill/keep-a-wiki.html
+  s_45eff2c844b45f::t_43a706c7a079df 46
+skill/match-the-prototype.html
+  s_45eff2c844b45f::t_7320ca45b2316e 46
+skill/page-it-my-way.html
+  s_45eff2c844b45f::t_5ff21dd637df4d 1-46
+skill/pass-the-ticket.html
+  s_45eff2c844b45f::t_bf5d548c6cfb57 46
+skill/remember-my-words.html
+  s_45eff2c844b45f::t_d5b7880f59ef54 46
+skill/review-the-ui.html
+  s_45eff2c844b45f::t_f18bf38e4f0738 46
+skill/see-the-change.html
+  s_45eff2c844b45f::t_b6d2c03c22e7d9 46
+skill/show-it-in-3d.html
+  s_45eff2c844b45f::t_8eba7b9cc86db8 46
+skill/tear-it-apart.html
+  s_45eff2c844b45f::t_b003756665621d 46
+skill/tidy-the-instructions.html
+  s_45eff2c844b45f::t_8bee683e86b851 46
+skill/to-adr.html
+  s_45eff2c844b45f::t_32f09b29792021 46
+skill/tutor-me.html
+  s_45eff2c844b45f::t_11cd6cc7464b1c 46
+skill/what-now.html
+  s_45eff2c844b45f::t_818903286852f7 46
+skill/who-builds.html
+  s_45eff2c844b45f::t_b8a2851c20c72d 46
+skill/work-the-problem.html
+  s_45eff2c844b45f::t_5a25b0f83e28e4 46
+teaching/explain-it-my-way/SKILL.md
+  s_45eff2c844b45f::t_81d07023721e4b 54,61,72,78,81
+teaching/explain-it-my-way/assets/design.css
+  s_bee40ad307c7e2::t_2fd2679211a2c7 1-25
+teaching/explain-it-my-way/assets/example-prompt-caching.html
+  s_45eff2c844b45f::t_9352d228a3b218 2,7,9-10,17-19,25-26,31,34-35,40,42,49,51-53,56,59-61,64-65,69-72,76,78,84,99,103,106,141,145,155-158,172-173,175-177,190,192-193,195,198,200,213,216,218-221,240,242,244-245,256,262-265,381
+teaching/explain-it-my-way/assets/fonts/space-grotesk-OFL.txt
+  s_bee40ad307c7e2::t_274d8a06890a47 1-93
+teaching/explain-it-my-way/design.md
+  s_45eff2c844b45f::t_c277ed6f18614c 3,7-22,28-33,35,39,56,61,65
+teaching/explain-it-my-way/references/diagrams.md
+  s_45eff2c844b45f::t_3cbb41cd0101e3 14
+teaching/show-it-in-3d/SKILL.md
+  s_45eff2c844b45f::t_f89b5b48d09156 3
+teaching/show-it-in-3d/assets/design.css
+  s_bee40ad307c7e2::t_2985bb784cd2fb 1-25
+teaching/show-it-in-3d/assets/fonts/space-grotesk-OFL.txt
+  s_bee40ad307c7e2::t_35ff591017ee62 1-93
+teaching/show-it-in-3d/assets/page.css
+  s_45eff2c844b45f::t_2d5f41fa2c2ce1 1,3,5,7-10,15-17,19-21,25-27,29-31,34,36
+teaching/show-it-in-3d/scripts/build.py
+  s_45eff2c844b45f::t_68867ea97d012d 108-110,124-128,131-132,134
+writing/README.md
+  s_45eff2c844b45f::t_721a6d3995ac05 1-3
+writing/page-it-my-way/SKILL.md
+  s_45eff2c844b45f::t_dc201ee4254c0a 1-39
+writing/page-it-my-way/build.py
+  s_45eff2c844b45f::t_ed3a198897a902 1-136
+writing/page-it-my-way/check.mjs
+  s_bee40ad307c7e2::t_ff5c1b7abba9d7 1-565
+writing/page-it-my-way/design.css
+  s_bee40ad307c7e2::t_15fdd31ef43d0a 1-24
+writing/page-it-my-way/example-hiring-plan.json
+  s_45eff2c844b45f::t_e1cfe8713c2b9a 1-42
+writing/page-it-my-way/fonts/space-grotesk-OFL.txt
+  s_45eff2c844b45f::t_7b2b1d7ba1a475 1-93
+writing/page-it-my-way/layout.css
+  s_bee40ad307c7e2::t_6f1f81ae78723b 1-62
+writing/page-it-my-way/read-check.md
+  s_45eff2c844b45f::t_bfab71bc8b59e6 1-40
+writing/page-it-my-way/tests/faults.test.mjs
+  s_bee40ad307c7e2::t_2cf6a3a3fb39bc 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d5ccd6106e7e0e52f10662a6651e7c84c2bac4cc",
+  "prompts": {},
+  "sessions": {
+    "s_45eff2c844b45f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58219d70-9314-42eb-9877-5e66f072e39a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    },
+    "s_bee40ad307c7e2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "490407e9-7dd7-4fc3-8fc1-166bc58776b7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
