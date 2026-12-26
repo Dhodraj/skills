@@ -1,0 +1,91 @@
+.claude-plugin/plugin.json
+  s_45eff2c844b45f::t_feb17d580f04e5 32
+README.md
+  s_45eff2c844b45f::t_4d5225d0c09673 43
+index.html
+  s_45eff2c844b45f::t_64cabd29edc604 46
+review/see-the-change/SKILL.md
+  s_45eff2c844b45f::t_3f87cf99c197ad 63
+shared/scripts/sync-design.mjs
+  s_45eff2c844b45f::t_d364b7f6e7b05f 11
+shared/site/skills.json
+  s_45eff2c844b45f::t_769cb7b722d3e3 40,42,160,163,845-846,872-873,876-878,881-913,915-924,951,956,991,997,1072,1075
+skill/build-a-course.html
+  s_45eff2c844b45f::t_37bb1dbc024465 1-46
+skill/check-the-instruction.html
+  s_45eff2c844b45f::t_b088182e34d408 46
+skill/design-the-ui.html
+  s_45eff2c844b45f::t_1b5cae9857b557 46
+skill/dhodraj-mode.html
+  s_45eff2c844b45f::t_b47e73bc9bb25d 46
+skill/explain-it-my-way.html
+  s_45eff2c844b45f::t_d3c20dc9dc2822 1,46
+skill/file-it-my-way.html
+  s_45eff2c844b45f::t_cf82cd3cebc1c9 46
+skill/find-a-component.html
+  s_45eff2c844b45f::t_658f34f75faa34 46
+skill/grill-the-implementation.html
+  s_45eff2c844b45f::t_bf1e6d1a40d5fd 46
+skill/keep-a-wiki.html
+  s_45eff2c844b45f::t_d1a12c0dac2b35 46
+skill/match-the-prototype.html
+  s_45eff2c844b45f::t_0c004681962cec 46
+skill/page-it-my-way.html
+  s_45eff2c844b45f::t_a0912873b66ff6 46
+skill/pass-the-ticket.html
+  s_45eff2c844b45f::t_b5a9b2f3cb018a 46
+skill/remember-my-words.html
+  s_45eff2c844b45f::t_a754f09e4f2e2f 46
+skill/review-the-ui.html
+  s_45eff2c844b45f::t_dfe60443ffba46 46
+skill/see-the-change.html
+  s_45eff2c844b45f::t_110f9aa4627663 46
+skill/show-it-in-3d.html
+  s_45eff2c844b45f::t_84c0655ec8305c 46
+skill/tear-it-apart.html
+  s_45eff2c844b45f::t_19feaa3276bb7c 46
+skill/tidy-the-instructions.html
+  s_45eff2c844b45f::t_bc1021f33e1c9f 46
+skill/to-adr.html
+  s_45eff2c844b45f::t_3c7040f983d506 46
+skill/tutor-me.html
+  s_45eff2c844b45f::t_17f64dbd0bcc87 46
+skill/what-now.html
+  s_45eff2c844b45f::t_1f0f4ad8294019 46
+skill/who-builds.html
+  s_45eff2c844b45f::t_d4668b5be4f97a 46
+skill/work-the-problem.html
+  s_45eff2c844b45f::t_0be46ed47a6f69 46
+teaching/README.md
+  s_45eff2c844b45f::t_ad3d4e70c7930b 3-4
+teaching/build-a-course/SKILL.md
+  s_45eff2c844b45f::t_228dabb6e6498c 1-83
+teaching/build-a-course/scripts/measure.py
+  s_45eff2c844b45f::t_2129bd819fa60e 1-2,119
+teaching/explain-it-my-way/SKILL.md
+  s_45eff2c844b45f::t_5cfc265dcd460c 3,8,10,12,14,16,18,20,22-25,27,29,31-35,37,39,41,43-51,53,55,57,59-68,70-87,90-94,96,98,100,102,104,106
+teaching/explain-it-my-way/scripts/captions.py
+  s_45eff2c844b45f::t_ba71259d7a775c 1-2,4-5,26-40,53-56,63-64
+teaching/show-it-in-3d/SKILL.md
+  s_45eff2c844b45f::t_6cf22cc5734f4b 3
+teaching/tutor-me/SKILL.md
+  s_45eff2c844b45f::t_2fb6af10b57042 3
+writing/page-it-my-way/SKILL.md
+  s_45eff2c844b45f::t_7b905caf2b3006 3,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8177ded8576ccd512c5f8cdade090c93387277a6",
+  "prompts": {},
+  "sessions": {
+    "s_45eff2c844b45f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58219d70-9314-42eb-9877-5e66f072e39a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
