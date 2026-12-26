@@ -40,7 +40,7 @@ Copy the two files of this skill's `assets/example/` into `_make/` and replace t
 - `page.json`: all the words and tables. `scripts/build.py` refuses a page that misses a required field.
 - `scenes.js`: one `scene()` per section with a `picture`. Read `references/scenes.md` before writing it.
 
-Write whole, plain sentences. A table beside an object has at most 10 rows and 4 columns. Split a section that needs more. `sizes` tells the reader what size and colour mean, or that they mean nothing. Say when an example or a number is invented.
+Write whole, plain sentences. For a system or workflow, order the sections along one job as it moves through it, in the Follow one job style (`~/.claude/styles/follow-one-job.json`). A table beside an object has at most 10 rows and 4 columns. Split a section that needs more. `sizes` tells the reader what size and colour mean, or that they mean nothing. Say when an example or a number is invented.
 
 ```bash
 python3 -I ~/.claude/skills/show-it-in-3d/scripts/build.py docs/shown-in-3d/TOPIC/_make docs/shown-in-3d/TOPIC/index.html

@@ -29,7 +29,7 @@ Stakes, the big question and the head fake are the three moves that run this loo
 ## Write the explanation first
 
 1. **Concept inventory.** List every mechanism claim, one row each, with its fact number: the course's under-the-hood lessons when there is a course, else every step of the worked example from the raw input to what the viewer sees. This list is what the video must teach.
-2. **Explanation script.** Write the whole explanation in whole plain sentences, complete and in the course's lesson order when there is a course, before any story beat. Each chapter opens where the last one ended. Leave out version numbers and release details unless the lesson is about them.
+2. **Explanation script.** Write the whole explanation in whole plain sentences, complete and in the course's lesson order when there is a course, before any story beat. Tell the worked example as one job, in the Follow one job style (`~/.claude/styles/follow-one-job.json`). If the user is in the chat and did not confirm it for the course, tell it to them there. Then render nothing until they say it matches their picture. Each chapter opens where the last one ended. Leave out version numbers and release details unless the lesson is about them.
 3. **Story pass.** Split the explanation into chapters of 60 to 90 seconds, each with its own question and a loop every 6 to 10 seconds inside it, and wrap the stake, big question and head fake around the whole. This pass adds beats; it never removes an explanation step.
 4. **Coverage matrix.** Map each inventory row to the captions that teach it. The script is done when every row has a caption.
 5. **Sync.** While a caption is spoken, the frame shows the same step: the diagram moves with the words.

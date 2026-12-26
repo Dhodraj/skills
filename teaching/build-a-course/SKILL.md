@@ -34,7 +34,7 @@ Done when every claim you plan to make has a fact number or an *inferred* tag.
 One markdown file, one heading per lesson, in this order (drop a lesson only when the topic has nothing for it):
 
 1. **Start here**: the answer as a claim heading, a bottom-line card (one or two sentences) that names the mechanism and where it lives in the reader's own tool, and stat tiles for the key numbers.
-2. **Under the hood**: one or more lessons on the engine from step 1, each with a diagram of the worked example. Walk the example through every transformation, from the raw input to the output the reader sees. For each step, show what goes in, what the step does and what comes out, with real values. A step stated only by its result (for example "the clip becomes a grid of codes") is a gap. This is the lesson the user reads first, so it is never thin.
+2. **Under the hood**: one or more lessons on the engine from step 1, each with a diagram of the worked example. Tell the worked example as one job, in the Follow one job style (`~/.claude/styles/follow-one-job.json`). Tell it in the order it happens, each step as "when this happens, it does that, because". Name each part when the job reaches it. Walk it through every transformation, from the raw input to the output the reader sees. For each step, show what goes in, what the step does and what comes out, with real values. A step stated only by its result (for example "the clip becomes a grid of codes") is a gap. This is the lesson the user reads first, so it is never thin.
 3. **Why not the obvious way**: the naive model, and the fact that breaks it.
 4. **How it is decided or matched**: the rule or algorithm the engine follows, as a decision flow.
 5. **Impact**: the worked example with real numbers and the arithmetic shown.
@@ -45,9 +45,9 @@ One markdown file, one heading per lesson, in this order (drop a lesson only whe
 
 When step 1 found a story, tell it after Start here. Give the problem, the options weighed, why this one won, then what it does for the reader. Under the hood follows. With more than one problem, give each problem its own run, from the problem to its Under the hood.
 
-Write every page in plain English and whole sentences. Keep one idea per sentence, at most 20 words a sentence and at most 2 sentences a paragraph. Never drop articles or write fragments to meet a limit; split the idea or cut a clause instead. Technical terms, numbers, names and code stay exact. Headings are claims or questions. Give every term the reader may not know a one-line meaning where it first appears. Short words never drop the mechanism: depth stays, length goes.
+Write every page in plain English and whole sentences. Keep one idea per sentence, at most 20 words a sentence and at most 2 sentences a paragraph. Never drop articles or write fragments to meet a limit; split the idea or cut a clause instead. Technical terms, numbers, names and code stay exact. Lesson headings are claims or questions. Give every term the reader may not know a one-line meaning where it first appears. Short words never drop the mechanism: depth stays, length goes.
 
-Done when each lesson names its diagram (or says none) and its facts.
+Done when each lesson names its diagram (or says none) and its facts. If the user is in the chat, tell them the Under the hood job there, in that style. Ask for the first step where their picture differs, and build only after they say it matches.
 
 ## 4. Build the page
 
