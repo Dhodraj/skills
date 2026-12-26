@@ -1,0 +1,25 @@
+teaching/build-a-course/SKILL.md
+  s_45eff2c844b45f::t_520091d80e2e2a 37,48,50
+teaching/explain-it-my-way/SKILL.md
+  s_45eff2c844b45f::t_995d3f3910632b 32
+teaching/show-it-in-3d/SKILL.md
+  s_45eff2c844b45f::t_41047b2979212a 43
+writing/page-it-my-way/SKILL.md
+  s_45eff2c844b45f::t_3bc7c53fbc1679 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "49b88a8ab040efb60bf11bc1235d1fdc59fd8836",
+  "prompts": {},
+  "sessions": {
+    "s_45eff2c844b45f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58219d70-9314-42eb-9877-5e66f072e39a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dhodraj <dhodrajsdr192@gmail.com>"
+    }
+  }
+}
