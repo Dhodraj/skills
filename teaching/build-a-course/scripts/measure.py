@@ -1,10 +1,8 @@
-"""Usage: python3 -I measure.py html PAGE | svgs PAGE | prose PAGE | captions FILE   (prints JSON). Reads only; executes nothing."""
-import sys, re, json, pathlib, statistics as st
+"""Usage: python3 -I measure.py html PAGE | svgs PAGE | prose PAGE   (prints JSON). Reads only; executes nothing."""
+import sys, re, json, statistics as st
 from collections import Counter
 from html.parser import HTMLParser
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # python3 -I drops the script folder
-import captions as cap
 
 def pct(xs, p):
     xs = sorted(xs)
@@ -116,19 +114,7 @@ def prose(f):
     return {"limits": {"sentence_words_max": MAX_SENTENCE_WORDS, "sentences_per_paragraph_max": MAX_PARAGRAPH_SENTENCES},
             "all_sentence_words": wstats(allw), "lessons": out, "fail_count": len(fail), "fail": fail}
 
-# ---------- captions: each one whole sentence, at most 16 words ----------
-MAX_CAPTION_WORDS = 16
-
-def captions(f):
-    fail = []
-    for i, text in enumerate(cap.read_captions(f), 1):
-        sents = [x for x in re.split(r'(?<=[.!?])\s+', text.strip()) if x.strip()]
-        n = len(cap.words(text))
-        if len(sents) > 1: fail.append({"line": i, "why": "%d sentences" % len(sents), "text": text})
-        if n > MAX_CAPTION_WORDS: fail.append({"line": i, "why": "%d words" % n, "text": text})
-    return {"limits": {"sentences": 1, "words_max": MAX_CAPTION_WORDS}, "fail_count": len(fail), "fail": fail}
-
 if __name__ == '__main__':
     mode = sys.argv[1]
-    fn = {'html': lambda: html(sys.argv[2]), 'svgs': lambda: svgs(sys.argv[2]), 'prose': lambda: prose(sys.argv[2]), 'captions': lambda: captions(sys.argv[2])}[mode]
+    fn = {'html': lambda: html(sys.argv[2]), 'svgs': lambda: svgs(sys.argv[2]), 'prose': lambda: prose(sys.argv[2])}[mode]
     print(json.dumps(fn(), indent=1, ensure_ascii=False))

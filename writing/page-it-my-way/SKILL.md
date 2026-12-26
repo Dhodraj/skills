@@ -1,6 +1,6 @@
 ---
 name: page-it-my-way
-description: HTML document on any subject for a named reader, in the house look, its outline set by the reader's purpose. Use when the user asks for a document, report, plan, estimate, summary or decision as HTML. How something works is explain-it-my-way; a 3D view is show-it-in-3d; a PR is see-the-change; an app screen is design-the-ui.
+description: HTML document on any subject for a named reader, in the house look, its outline set by the reader's purpose. Use when the user asks for a document, report, plan, estimate, summary or decision as HTML. How something works is build-a-course, or explain-it-my-way for a video; a 3D view is show-it-in-3d; a PR is see-the-change; an app screen is design-the-ui.
 ---
 
 # Page it my way
@@ -36,4 +36,4 @@ Done when check.mjs exits 0, you have looked at all four screenshots and the PDF
 
 Add a section kind to `build.py` that uses the classes in `layout.css`. A new class goes into `layout.css` and uses the role tokens of `design.css`; the page itself holds no colours or sizes.
 
-A new colour role goes into `design.css` in the skills repo, never into a copy. Then run `node shared/scripts/sync-design.mjs`: it copies the file into explain-it-my-way, see-the-change and show-it-in-3d. Before you rename or remove a role, search those three skills for it. Check one page of each after a change.
+A new colour role goes into `design.css` in the skills repo, never into a copy. Then run `node shared/scripts/sync-design.mjs`: it copies the file into build-a-course, see-the-change and show-it-in-3d. Before you rename or remove a role, search those three skills for it. Check one page of each after a change.

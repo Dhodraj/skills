@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const source = 'writing/page-it-my-way';
-export const skills = ['teaching/explain-it-my-way', 'review/see-the-change', 'teaching/show-it-in-3d'];
+export const skills = ['teaching/build-a-course', 'review/see-the-change', 'teaching/show-it-in-3d'];
 const files = ['design.css', 'fonts/space-grotesk-latin-400-normal.woff2', 'fonts/space-grotesk-latin-600-normal.woff2', 'fonts/space-grotesk-OFL.txt'];
 const header = `/* Copied from ${source}/design.css by shared/scripts/sync-design.mjs. Do not edit this copy. */\n`;
 

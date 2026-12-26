@@ -60,4 +60,4 @@ Done when all five pass. Report the page path, findings per card and the not-che
 
 ## Video, on request
 
-Follow `explain-it-my-way` `references/video.md`. Narrate in page order. Save beside the page.
+Follow the `explain-it-my-way` skill with this page in place of a course: the findings file holds the facts, and the cards are the lessons. Narrate in page order. Save beside the page.

@@ -37,8 +37,9 @@
   },
   {
    "name": "teaching",
-   "line": "Explain how something works, show a plan in 3D, and tutor until you can do it.",
+   "line": "Explain how something works as a course or a video, show a plan in 3D, and tutor until you can do it.",
    "skills": [
+    "build-a-course",
     "explain-it-my-way",
     "show-it-in-3d",
     "tutor-me"
@@ -156,10 +157,10 @@
     "href": "shared/demo/find-a-component/index.html"
    }
   ],
-  "explain-it-my-way": [
+  "build-a-course": [
    {
     "label": "Lesson page: prompt caching",
-    "href": "teaching/explain-it-my-way/assets/example-prompt-caching.html"
+    "href": "teaching/build-a-course/assets/example-prompt-caching.html"
    }
   ]
  },
@@ -841,8 +842,8 @@
    ],
    "line": "Audits a live interface by measuring the render and walking the journeys."
   },
-  "explain-it-my-way": {
-   "summary": "Builds one HTML lesson page that explains how something works. It names the real engine and draws it on one worked example. A video comes only on request.",
+  "build-a-course": {
+   "summary": "Builds a course of HTML lesson pages that explain how something works. Each page names the real engine and draws it on one worked example.",
    "without": "You get a polished tour of features and commands that never says what actually happens underneath.",
    "with": "The page teaches the mechanism: the engine by its real name, walked step by step with real values. Every number traces to a source.",
    "steps": [
@@ -868,17 +869,59 @@
     }
    ],
    "starts": [
-    "You ask for a page or lesson on how something works",
-    "You ask for an explainer video on how something works",
+    "You ask for a course, lesson or page on how something works",
+    "An explainer video goes to `explain-it-my-way` instead",
     "A plain question gets a chat answer instead"
    ],
-   "works_with": [],
+   "works_with": [
+    "explain-it-my-way"
+   ],
    "needs": [
     "python3 and node, for the measuring scripts and the writing check at `~/.claude/scripts/writing-check.js`",
-    "The ego-browser skill, to open the page and take screenshots",
-    "The video tools in the skill's `references/video.md`, only when you ask for a video"
+    "The ego-browser skill, to open the page and take screenshots"
    ],
-   "line": "Explains how something works as a lesson page, with the mechanism drawn."
+   "line": "Explains how something works as a course of lesson pages, with the mechanism drawn."
+  },
+  "explain-it-my-way": {
+   "summary": "Makes an explainer video on how something works, narrated in your own voice. It draws the mechanism in motion on one worked example.",
+   "without": "You get a video that tours features with a voice-over and never shows what actually happens underneath.",
+   "with": "The video teaches the mechanism step by step with real values, wrapped in a story that makes you want each answer. Every caption traces to a source.",
+   "steps": [
+    {
+     "title": "Start from the facts",
+     "text": "Reuse the course's facts when one exists, or find the mechanism and collect facts the way build-a-course does."
+    },
+    {
+     "title": "Write the explanation",
+     "text": "List every mechanism claim, then write the whole explanation before any story beat."
+    },
+    {
+     "title": "Write the beat sheet",
+     "text": "Wrap stakes, the big question and the head fake around the explanation, one loop every few seconds."
+    },
+    {
+     "title": "Render and narrate",
+     "text": "Build the scenes in Revideo and narrate each caption in your voice, re-reading any clip the recogniser mishears."
+    },
+    {
+     "title": "Check the video",
+     "text": "Ask a fresh agent the check questions from the captions and frames alone. Look at a frame from every beat."
+    }
+   ],
+   "starts": [
+    "You ask for an explainer video on how something works",
+    "A course of lesson pages goes to `build-a-course` instead"
+   ],
+   "works_with": [
+    "build-a-course",
+    "see-the-change"
+   ],
+   "needs": [
+    "python3, node and pnpm, for Revideo and the caption check",
+    "uv and your own voice samples on this machine, for the narration",
+    "Revideo's bundled ffmpeg and a Playwright headless Chrome, for the render"
+   ],
+   "line": "Explains how something works as a narrated video, with the mechanism drawn in motion."
   },
   "show-it-in-3d": {
    "summary": "Builds one offline HTML page that explains a system, plan or decision. Each topic gets a 3D object that fits it, tied to a short table.",
@@ -905,12 +948,12 @@
    "starts": [
     "You ask for a 3D view",
     "It offers itself in one line for a large plan or architecture",
-    "How one mechanism works goes to `explain-it-my-way` instead",
+    "How one mechanism works goes to `build-a-course` instead",
     "A page for a PR or commits goes to `see-the-change` instead",
     "A document without 3D goes to `page-it-my-way` instead"
    ],
    "works_with": [
-    "explain-it-my-way",
+    "build-a-course",
     "see-the-change",
     "page-it-my-way"
    ],
@@ -945,13 +988,13 @@
    ],
    "starts": [
     "You ask for a document, report, plan, estimate, summary or decision as HTML",
-    "How something works goes to `explain-it-my-way` instead",
+    "How something works goes to `build-a-course` instead",
     "A 3D view goes to `show-it-in-3d` instead",
     "A PR goes to `see-the-change` instead",
     "An app screen goes to `design-the-ui` instead"
    ],
    "works_with": [
-    "explain-it-my-way",
+    "build-a-course",
     "show-it-in-3d",
     "see-the-change",
     "design-the-ui"
@@ -1026,10 +1069,10 @@
    "starts": [
     "You say tutor me, quiz me, test me on or retest me",
     "You want to learn something without being handed the answer",
-    "A lesson page goes to explain-it-my-way instead"
+    "A course of lesson pages goes to build-a-course instead"
    ],
    "works_with": [
-    "explain-it-my-way"
+    "build-a-course"
    ],
    "needs": [],
    "line": "Tutors you with hints, not answers, until you can do it alone."

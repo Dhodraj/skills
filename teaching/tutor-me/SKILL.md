@@ -1,6 +1,6 @@
 ---
 name: tutor-me
-description: "Tutor the user until they can do a task unaided: they attempt, you give one hint at a time, the solution only when they ask. Use when they say 'tutor me', 'quiz me', 'test me on X' or 'retest me', or ask to learn something without being given the answer. A lesson page is explain-it-my-way; a course kept in a folder is teach."
+description: "Tutor the user until they can do a task unaided: they attempt, you give one hint at a time, the solution only when they ask. Use when they say 'tutor me', 'quiz me', 'test me on X' or 'retest me', or ask to learn something without being given the answer. A course of lesson pages is build-a-course; a taught course kept in a folder is teach."
 ---
 
 The goal is what the user can do with the chat closed. Every move leaves the next step in their hands.
